@@ -149,8 +149,8 @@ const response = await fetch('http://localhost:8081/api/auth/login', {
   },
   body: JSON.stringify({
     email: 'john@example.com',
-    password: 'SecurePass123!'
-  })
+    password: 'SecurePass123!',
+  }),
 });
 
 const data = await response.json();
@@ -293,13 +293,13 @@ curl http://localhost:8081/api/auth/health
 
 ## HTTP Status Codes
 
-| Code | Meaning | Usage |
-|------|---------|-------|
-| 200 | OK | Successful GET/POST request |
-| 201 | Created | Successful resource creation (registration) |
-| 400 | Bad Request | Invalid input data or business logic error |
-| 401 | Unauthorized | Invalid credentials or expired token |
-| 500 | Internal Server Error | Unexpected server error |
+| Code | Meaning               | Usage                                       |
+| ---- | --------------------- | ------------------------------------------- |
+| 200  | OK                    | Successful GET/POST request                 |
+| 201  | Created               | Successful resource creation (registration) |
+| 400  | Bad Request           | Invalid input data or business logic error  |
+| 401  | Unauthorized          | Invalid credentials or expired token        |
+| 500  | Internal Server Error | Unexpected server error                     |
 
 ## Error Handling
 
@@ -315,12 +315,12 @@ All endpoints follow consistent error response format:
 
 ### Common Error Messages
 
-| Message | Cause | Solution |
-|---------|-------|----------|
-| "Email already exists" | Duplicate registration | Use different email or login |
-| "Invalid email or password" | Wrong credentials | Check email and password |
-| "Invalid or expired token" | Token expired or malformed | Login again |
-| "Internal server error" | Server-side error | Check backend logs |
+| Message                     | Cause                      | Solution                     |
+| --------------------------- | -------------------------- | ---------------------------- |
+| "Email already exists"      | Duplicate registration     | Use different email or login |
+| "Invalid email or password" | Wrong credentials          | Check email and password     |
+| "Invalid or expired token"  | Token expired or malformed | Login again                  |
+| "Internal server error"     | Server-side error          | Check backend logs           |
 
 ## Security Considerations
 
@@ -355,8 +355,8 @@ localStorage.setItem('authToken', token);
 ```javascript
 fetch('/api/protected-endpoint', {
   headers: {
-    'Authorization': `Bearer ${token}`
-  }
+    Authorization: `Bearer ${token}`,
+  },
 });
 ```
 
@@ -375,8 +375,7 @@ CORS is configured to allow requests from:
 
 **Production:**
 
-- `https://kameravue.com`
-- `https://www.kameravue.com`
+- `https://kameravue.vercel.app`
 
 Allowed methods: `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS`
 Allowed headers: `Authorization`, `Content-Type`, `Accept`, `Origin`, `X-Requested-With`
@@ -527,8 +526,8 @@ const response = await fetch(
   'http://localhost:8081/api/gallery/public?page=0&size=25&sortBy=mostLiked',
   {
     headers: {
-      'Authorization': `Bearer ${token}`
-    }
+      Authorization: `Bearer ${token}`,
+    },
   }
 );
 
@@ -620,12 +619,12 @@ curl "http://localhost:8081/api/gallery/favorited-photos?sortBy=mostFavorited" \
 
 ### Sort Options Details
 
-| sortBy Value | Primary Sort | Secondary Sort | Use Case |
-|--------------|-------------|----------------|----------|
-| `newest` | `createdAt DESC` | N/A | Show latest uploads first (default) |
-| `oldest` | `createdAt ASC` | N/A | Show earliest uploads first |
-| `mostLiked` | `likeCount DESC` | `createdAt DESC` | Popular photos by likes |
-| `mostFavorited` | `favoriteCount DESC` | `createdAt DESC` | Popular photos by favorites |
+| sortBy Value    | Primary Sort         | Secondary Sort   | Use Case                            |
+| --------------- | -------------------- | ---------------- | ----------------------------------- |
+| `newest`        | `createdAt DESC`     | N/A              | Show latest uploads first (default) |
+| `oldest`        | `createdAt ASC`      | N/A              | Show earliest uploads first         |
+| `mostLiked`     | `likeCount DESC`     | `createdAt DESC` | Popular photos by likes             |
+| `mostFavorited` | `favoriteCount DESC` | `createdAt DESC` | Popular photos by favorites         |
 
 **Tiebreaker Logic**: When photos have the same like/favorite count, they are sorted by newest creation date.
 

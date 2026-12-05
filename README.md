@@ -20,11 +20,11 @@ A complete full-stack learning project featuring photo gallery, authentication, 
 
 **Current Phase**: Production Deployed ✅
 **Latest**: Production deployment on DigitalOcean VPS with SSL
-**Live Demo**: [kameravue.com](https://kameravue.com)
+**Live Demo**: [kameravue.vercel.app](https://kameravue.vercel.app)
 
 ### Environments
 
-- **Production**: [kameravue.com](https://kameravue.com) (Frontend) | [api.kameravue.com](https://api.kameravue.com) (Backend)
+- **Production**: [kameravue.vercel.app](https://kameravue.vercel.app) (Frontend) | DigitalOcean Droplet via the frontend's `NEXT_PUBLIC_API_URL` (Backend)
 - **Development**: `localhost:3002` (frontend) and `localhost:8081` (backend)
 
 ---
@@ -120,7 +120,6 @@ Social feature allowing users to like/unlike photos with real-time counter updat
 ### Production Infrastructure
 
 - **Hosting**: DigitalOcean Droplet (Ubuntu 24.04)
-- **Domain**: kameravue.com (Namecheap)
 - **Reverse Proxy**: Nginx with SSL (Let's Encrypt)
 - **Process Manager**: PM2
 - **Database**: PostgreSQL 16
@@ -178,8 +177,8 @@ This project is deployed on a DigitalOcean VPS with full SSL encryption.
 
 ### Live URLs
 
-- **Frontend**: [https://kameravue.com](https://kameravue.com)
-- **Backend API**: [https://api.kameravue.com](https://api.kameravue.com)
+- **Frontend**: [https://kameravue.vercel.app](https://kameravue.vercel.app)
+- **Backend API**: DigitalOcean Droplet, reachable via the frontend's configured `NEXT_PUBLIC_API_URL`
 
 ### Infrastructure Overview
 
@@ -579,7 +578,7 @@ Copyright © 2026 Isnendy Ankp. All rights reserved.
 This project ("IKP Labs" / "Kameravue") is a **portfolio project** created for
 educational and demonstration purposes to showcase full-stack development skills.
 
-**Live at**: [kameravue.com](https://kameravue.com)
+**Live at**: [kameravue.vercel.app](https://kameravue.vercel.app)
 
 This is:
 
