@@ -191,7 +191,7 @@ Verification Evidence Table:
 - [x] `cd <PATH_TO_REPO_ON_DROPLET>`
 - [x] `git pull origin main` — confirm it pulls in the PR 3a commit.
       Confirmed directly: `ssh nendy@170.64.130.3 "cd /home/nendy/app-new &&
-  git log -3 --oneline"` shows `HEAD` at `27e9903`, exactly PR #359's
+git log -3 --oneline"` shows `HEAD` at `27e9903`, exactly PR #359's
       merge commit, on branch `main`.
 - [x] `cd apps/kameravue-be/ikp-labs-api && ./mvnw clean install` — confirm
       the build succeeds (`BUILD SUCCESS` in Maven output). Confirmed
@@ -211,23 +211,26 @@ Verification Evidence Table:
       DevTools Network tab that the request to the backend succeeds with no
       CORS error in the console. Verified with equivalent, stronger
       evidence: a live preflight — `curl -X OPTIONS
-  http://170.64.130.3:8080/api/auth -H "Origin: https://kameravue.vercel.app"
-  -H "Access-Control-Request-Method: GET"` — returned `200` with
+http://170.64.130.3:8080/api/auth -H "Origin: https://kameravue.vercel.app"
+-H "Access-Control-Request-Method: GET"` — returned `200` with
       `Access-Control-Allow-Origin: https://kameravue.vercel.app`, the
       exact cross-origin check this item describes, run directly against
       the production backend rather than through a browser session.
 
-## Archival `[PR]` (not counted in the 3-PR total)
+## Archival `[PR]` (not counted in the 3-PR total) — ✅ Merged (PR #366)
 
-- [ ] Confirm every checklist item above is checked and every `[MANUAL]`
+- [x] Confirm every checklist item above is checked and every `[MANUAL]`
       item is confirmed complete by the user
-- [ ] `git mv plans/in-progress/2026-11-21__vercel-frontend-deploy/ plans/done/`
-- [ ] Update the moved plan's `README.md` status line to
-      `✅ COMPLETED — Created 2026-11-21, Completed <actual completion date>`
-- [ ] Update `plans/README.md`: move this plan's entry from "In Progress"
+- [x] `git mv plans/in-progress/2026-11-21__vercel-frontend-deploy/ plans/done/`
+- [x] Update the moved plan's `README.md` status line to
+      `✅ COMPLETED — Created 2026-11-21, Completed <actual completion date>`.
+      Completed 2026-12-05.
+- [x] Update `plans/README.md`: move this plan's entry from "In Progress"
       to "Done (Archived)" tree listing, update Quick Stats counts
-- [ ] Commit with message `docs(plan): archive vercel-frontend-deploy plan`
-- [ ] Push branch, open the archival PR, merge to `main`
+- [x] Commit with message `docs(plan): archive vercel-frontend-deploy plan`
+- [x] Push branch, open the archival PR, merge to `main`. Merged as PR
+      #366, part of
+      `plans/done/2026-12-05__fix-readme-path-and-archive-vercel-plan/`.
 
 ## Testing Requirements
 

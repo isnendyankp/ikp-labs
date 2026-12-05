@@ -2,7 +2,14 @@
 
 ## Status
 
-🚧 **IN PROGRESS** — Created 2026-12-05
+✅ **COMPLETED** — Created 2026-12-05, Completed 2026-12-05
+
+**Result**: All 5 PRs merged — Setup (PR 363), PR 1 (PR 364, README fix),
+PR 2 (PR 365, checklist correction), PR 3 (PR 366, archival of the Vercel
+plan), and this plan's own archival PR. `README.md`'s `cd frontend` path is
+fixed; `plans/done/2026-11-21__vercel-frontend-deploy/` is fully archived
+with its checklist genuinely reflecting completed work; `plans/README.md`'s
+index and Completed Projects count (now 28) are both updated.
 
 ## Overview
 
