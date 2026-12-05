@@ -147,6 +147,11 @@ done/
 │   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
+├── 2026-11-21__vercel-frontend-deploy/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
 └── 2026-12-05__fix-stale-deployment-docs/
     ├── README.md
     ├── requirements.md
@@ -165,6 +170,7 @@ in-progress/
 > Note: `2026-07-03__taskly-be-task-crud/` moved to `done/` on 2026-07-03.
 > Note: `2026-07-06__taskly-be-e2e/` moved to `done/` on 2026-07-07.
 > Note: `2026-12-05__fix-stale-deployment-docs/` moved to `done/` on 2026-12-05.
+> Note: `2026-11-21__vercel-frontend-deploy/` moved to `done/` on 2026-12-05.
 
 ### Backlog
 
@@ -300,8 +306,9 @@ For **permanent** documentation, see:
 
 ## 📊 Quick Stats
 
-**Completed Projects**: 26
+**Completed Projects**: 27
 
+- Vercel Frontend Deployment (Nov 26, 2026)
 - Fix Three Confirmed Small Bugs (Nov 19, 2026)
 - Fix Plans README Stale Index (Nov 13, 2026)
 - Programming Shell Skill (Nov 7, 2026)

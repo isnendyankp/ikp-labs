@@ -2,13 +2,26 @@
 
 ## Status
 
-🚧 **IN PROGRESS** — Created 2026-11-21
+✅ **COMPLETED** — Created 2026-11-21, Completed 2026-12-05
 
-**Progress**: Phase 0 (plan setup, PR #353), Phase 1a (Next.js CVE patch,
-PR #354), and Phase 1b (stale lockfile removal, PR #355) are merged to
-`main`. Execution is **paused at Phase 2**, pending the user's own
-interactive Vercel dashboard setup — see `checklist.md` for the exact
-walkthrough.
+**Result**: All phases closed out. Phase 0 (plan setup, PR 353), Phase 1a
+(Next.js CVE patch, PR 354), and Phase 1b (stale lockfile removal, PR 355)
+merged to `main`. Phase 2 (Vercel project setup) completed interactively —
+`https://kameravue.vercel.app` is live, built from `apps/kameravue-fe` with
+`NEXT_PUBLIC_API_URL` baked to `http://170.64.130.3:8080`. Phase 3a (CORS
+origin addition) merged as PR 359. Phase 3b (manual Droplet redeploy)
+completed and independently re-verified live: a CORS preflight against the
+Droplet backend returns `Access-Control-Allow-Origin:
+https://kameravue.vercel.app`, and the Droplet's deployed repo is on
+`main` at commit `27e9903`, exactly PR 359's merge commit.
+
+This plan's own checklist had fallen out of sync with that real-world
+progress — most of Phase 2 and Phase 3b were still shown as unchecked `[ ]`
+even though the underlying work was done. That gap was closed by
+`plans/done/2026-12-05__fix-readme-path-and-archive-vercel-plan/`, whose PR
+2 independently re-verified and checked off every remaining item (with an
+inline verification note per item — see `checklist.md`), and whose PR 3 is
+this archival move.
 
 ## Overview
 

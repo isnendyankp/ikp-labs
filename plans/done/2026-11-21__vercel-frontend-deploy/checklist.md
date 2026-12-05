@@ -191,7 +191,7 @@ Verification Evidence Table:
 - [x] `cd <PATH_TO_REPO_ON_DROPLET>`
 - [x] `git pull origin main` — confirm it pulls in the PR 3a commit.
       Confirmed directly: `ssh nendy@170.64.130.3 "cd /home/nendy/app-new &&
-    git log -3 --oneline"` shows `HEAD` at `27e9903`, exactly PR #359's
+  git log -3 --oneline"` shows `HEAD` at `27e9903`, exactly PR #359's
       merge commit, on branch `main`.
 - [x] `cd apps/kameravue-be/ikp-labs-api && ./mvnw clean install` — confirm
       the build succeeds (`BUILD SUCCESS` in Maven output). Confirmed
@@ -211,8 +211,8 @@ Verification Evidence Table:
       DevTools Network tab that the request to the backend succeeds with no
       CORS error in the console. Verified with equivalent, stronger
       evidence: a live preflight — `curl -X OPTIONS
-    http://170.64.130.3:8080/api/auth -H "Origin: https://kameravue.vercel.app"
-    -H "Access-Control-Request-Method: GET"` — returned `200` with
+  http://170.64.130.3:8080/api/auth -H "Origin: https://kameravue.vercel.app"
+  -H "Access-Control-Request-Method: GET"` — returned `200` with
       `Access-Control-Allow-Origin: https://kameravue.vercel.app`, the
       exact cross-origin check this item describes, run directly against
       the production backend rather than through a browser session.
