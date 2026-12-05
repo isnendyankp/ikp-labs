@@ -2,7 +2,13 @@
 
 ## Status
 
-🚧 **IN PROGRESS** — Created 2026-12-05
+✅ **COMPLETED** — Created 2026-12-05, Completed 2026-12-05
+
+**Result**: Phase 0 (PR #360), Phase 1 (PR #361), and this archival PR all
+merged to `main`. Post-merge verification on `main` confirmed: zero
+remaining `kameravue\.com`/`api\.kameravue\.com` references in `README.md`
+or `docs/reference/api-endpoints.md`; zero references to the backend's
+bare IP in either file; `https://kameravue.vercel.app/` returns HTTP 200.
 
 ## Overview
 
