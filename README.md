@@ -194,7 +194,7 @@ This project is deployed on a DigitalOcean VPS with full SSL encryption.
 **For Linux VPS** (one-time setup after clone):
 
 ```bash
-cd frontend
+cd apps/kameravue-fe
 npm run setup:linux  # Install native Linux binaries
 npm run build
 ```
