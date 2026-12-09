@@ -529,8 +529,9 @@ For **permanent** documentation, see:
 
 ## 📊 Quick Stats
 
-**Completed Projects**: 28
+**Completed Projects**: 61
 
+- Fix Stale Deployment Docs (Vercel Migration) (Dec 5, 2026)
 - Fix README Deploy Path and Archive Vercel Plan (Dec 5, 2026)
 - Vercel Frontend Deployment (Nov 26, 2026)
 - Fix Three Confirmed Small Bugs (Nov 19, 2026)
@@ -538,27 +539,59 @@ For **permanent** documentation, see:
 - Programming Shell Skill (Nov 7, 2026)
 - Fix Stale Plan Path References (Oct 30, 2026)
 - Tooling: Nx Workspace Work (Oct 28, 2026)
+- Repo: Defining Multi-Agent Workflows (Oct 23, 2026)
 - Fix Claude Agents Catalog Doc (Oct 15, 2026)
+- Claude Governance Gap Round 5 (Oct 6, 2026)
+- Claude Governance Gap Round 4 (Aug 4, 2026)
+- Taskly Backend E2E Test Suite (Jul 7, 2026)
+- Taskly Backend Task CRUD (Jul 3, 2026)
+- Taskly Backend Go Auth (Jun 20, 2026)
+- Claude Governance Gap Round 3 (Jun 20, 2026)
+- Claude SWE Agents — High Priority
+- Claude Low Priority Agents
+- Claude README Directories
+- Claude Settings Hardening
+- Claude Hooks as Shell Scripts
+- Claude Skills Subdirectory Restructure
+- Claude Agents Maker/Checker/Fixer Triad
+- Add CI Markdown Gate
+- Fix Markdown Violations (May 8, 2026)
+- Add Quality Gates (May 4, 2026)
+- Governance Restructuring
+- Nx-Native Test Structure Migration (Apr 22, 2026)
+- Project Governance (Apr 21, 2026)
+- Fix E2E Helper Import Paths After Nx Migration
+- Rename Workflows to Kameravue-Specific Names
+- Nx Monorepo Migration (Mar 29, 2026)
+- Add Missing Feature Files to specs/README.md (Mar 22, 2026)
+- Fix specs/README.md Scenario Counts (Mar 21, 2026)
+- Add Claude Validators to README
+- Update Claude Validator Agents
+- Public Gallery Feature (Mar 12, 2026)
+- E2E Test Fixes (Public Gallery Follow-up)
+- Fix E2E Validation Tests Properly (Mar 2, 2026)
+- Fix E2E page.blur() API Issue (Mar 2, 2026)
+- Fix Test Cleanup & Mobile Dropdown Toggle Bugs (Mar 1, 2026)
+- Fix Mobile Dropdown Toggle Bug (Mar 1, 2026)
+- Fix Gallery Sorting E2E Tests (Feb 28, 2026)
+- CI/CD Pipeline (Feb 23, 2026)
+- Frontend Unit Tests (Feb 11, 2026)
+- DRY Violations Fix
+- Bug Analysis & Testing Coverage (Feb 8, 2026)
+- Mobile UX Improvements
+- Auth UX Improvements
+- Landing Page (Jan 25, 2026)
+- UX Improvements (Jan 18, 2026)
+- Claude Agents Infrastructure (Jan 11, 2026)
+- Gallery Sorting Feature (Jan 4, 2026)
+- E2E Test Fixes (Dec 27, 2024)
+- Gallery-Centric Navigation (Dec 27, 2024)
+- Photo Favorites Feature
+- Photo Likes Feature (Dec 10, 2024)
+- E2E Gallery Tests (Dec 6, 2024)
+- Photo Gallery Feature (Nov 24, 2024)
 - Unit Testing (Nov 4, 2024)
 - Profile Picture E2E (Nov 4, 2024)
-- Photo Gallery Feature (Nov 24, 2024)
-- Photo Likes Feature (Dec 10, 2024)
-- Photo Favorites Feature (Dec 18, 2024)
-- E2E Gallery Tests (Dec 16, 2024)
-- Gallery-Centric Navigation (Dec 22, 2024)
-- E2E Test Fixes (Dec 27, 2024)
-- Gallery Sorting Feature (Jan 5, 2026)
-- Claude Agents Infrastructure (Jan 11, 2026)
-- UX Improvements (Jan 13, 2026)
-- Landing Page (Jan 19, 2026)
-- Auth UX Improvements (Jan 26, 2026)
-- Mobile UX Improvements (Jan 29, 2026)
-- Bug Analysis & Testing Coverage (Feb 2, 2026)
-- DRY Violations Fix (Feb 8, 2026)
-- Claude Governance Gap Round 3 (Jun 20, 2026)
-- Taskly Backend Go Auth (Jun 20, 2026)
-- Taskly Backend Task CRUD (Jul 3, 2026)
-- Taskly Backend E2E Test Suite (Jul 7, 2026)
 
 **In Progress**: 0
 
