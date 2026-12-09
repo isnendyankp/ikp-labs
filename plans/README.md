@@ -87,17 +87,221 @@ All plans follow date-based naming:
 
 ```text
 done/
+├── 2024-11-04__profile-picture-e2e/
+│   └── profile-picture-e2e-test-plan.md
 ├── 2024-11-04__unit-testing/
 │   ├── unit-test-checklist.md
 │   └── unit-test-java-implementation-plan.md
-├── 2024-11-04__profile-picture-e2e/
-│   └── profile-picture-e2e-test-plan.md
 ├── 2024-11-24__photo-gallery-feature/
 │   ├── photo-gallery-feature-plan.md
 │   ├── photo-gallery-feature-summary.md
 │   ├── photo-gallery-progress-checklist.md
 │   └── photo-gallery-test-plan.md
+├── 2024-12-08__e2e-gallery-tests/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
 ├── 2024-12-10__photo-likes-feature/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2024-12-18__photo-favorites-feature/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2024-12-22__gallery-centric-navigation/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2024-12-27__test-fixes-e2e-frontend-unit/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2024-12-28__gallery-sorting-feature/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2025-01-05__claude-agents-infrastructure/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-01-12__cicd-pipeline/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-01-13__ux-improvements/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-01-19__landing-page/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-01-26__auth-ux-improvements/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-01-29__mobile-ux-improvements/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-02-02__bug-analysis-testing-coverage/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-02-08__dry-violations-fe-be/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-02-11__frontend-unit-tests/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-02-28__gallery-sorting-tests/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-03-01__mobile-dropdown-proper-fix/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-03-01__test-cleanup-and-mobile-dropdown/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-03-02__fix-e2e-page-blur-api/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-03-02__fix-e2e-validation-tests-proper/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-03-10__public-gallery/
+│   ├── README.md
+│   ├── requirement.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-03-11__e2e-test-fixes/
+│   ├── README.md
+│   └── checklist.md
+├── 2026-03-18__update-validators/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-03-19__add-validators-to-readme/
+│   ├── README.md
+│   └── checklist.md
+├── 2026-03-21__fix-specs-readme/
+│   ├── README.md
+│   ├── requirement.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-03-22__add-missing-specs/
+│   ├── README.md
+│   ├── requirement.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-03-25__nx-migration/
+│   ├── README.md
+│   ├── requirement.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-04-01__rename-workflows-kameravue/
+│   ├── README.md
+│   ├── requirement.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-04-07__nx-native-test-structure/
+│   ├── README.md
+│   ├── requirement.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-04-15__fix-e2e-helper-imports/
+│   ├── README.md
+│   └── checklist.md
+├── 2026-04-18__project-governance/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-04-25__governance-restructuring/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-05-04__add-quality-gates/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-05-06__fix-markdown-violations/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-05-10__add-ci-markdown-gate/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-05-19__claude-agents-triad/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-05-20__claude-skills-restructure/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-05-21__claude-hooks-as-scripts/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-05-22__claude-settings-hardening/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-05-23__claude-readme-directories/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-05-25__claude-low-priority-agents/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-05-26__claude-swe-agents/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-06-02__claude-governance-gap-round-3/
 │   ├── README.md
 │   ├── requirements.md
 │   ├── technical-design.md
@@ -107,17 +311,32 @@ done/
 │   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
-└── 2026-07-03__taskly-be-task-crud/
-    ├── README.md
-    ├── requirements.md
-    ├── technical-design.md
-    └── checklist.md
+├── 2026-07-03__taskly-be-task-crud/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
 ├── 2026-07-06__taskly-be-e2e/
 │   ├── README.md
 │   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
+├── 2026-07-10__claude-governance-gap-round-4/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-08-05__claude-governance-gap-round-5/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
 ├── 2026-10-08__fix-claude-agents-catalog-doc/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+├── 2026-10-16__repo-defining-multi-agent-workflows/
 │   ├── README.md
 │   ├── requirements.md
 │   ├── technical-design.md
@@ -152,12 +371,12 @@ done/
 │   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
-├── 2026-12-05__fix-stale-deployment-docs/
+├── 2026-12-05__fix-readme-path-and-archive-vercel-plan/
 │   ├── README.md
 │   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
-└── 2026-12-05__fix-readme-path-and-archive-vercel-plan/
+└── 2026-12-05__fix-stale-deployment-docs/
     ├── README.md
     ├── requirements.md
     ├── technical-design.md
@@ -171,7 +390,6 @@ in-progress/
 └── README.md
 ```
 
-> Note: `2026-06-02__claude-governance-gap-round-3/` moved to `done/` on 2026-06-20.
 > Note: `2026-07-03__taskly-be-task-crud/` moved to `done/` on 2026-07-03.
 > Note: `2026-07-06__taskly-be-e2e/` moved to `done/` on 2026-07-07.
 > Note: `2026-12-05__fix-stale-deployment-docs/` moved to `done/` on 2026-12-05.
@@ -311,8 +529,9 @@ For **permanent** documentation, see:
 
 ## 📊 Quick Stats
 
-**Completed Projects**: 28
+**Completed Projects**: 61
 
+- Fix Stale Deployment Docs (Vercel Migration) (Dec 5, 2026)
 - Fix README Deploy Path and Archive Vercel Plan (Dec 5, 2026)
 - Vercel Frontend Deployment (Nov 26, 2026)
 - Fix Three Confirmed Small Bugs (Nov 19, 2026)
@@ -320,27 +539,59 @@ For **permanent** documentation, see:
 - Programming Shell Skill (Nov 7, 2026)
 - Fix Stale Plan Path References (Oct 30, 2026)
 - Tooling: Nx Workspace Work (Oct 28, 2026)
+- Repo: Defining Multi-Agent Workflows (Oct 23, 2026)
 - Fix Claude Agents Catalog Doc (Oct 15, 2026)
+- Claude Governance Gap Round 5 (Oct 6, 2026)
+- Claude Governance Gap Round 4 (Aug 4, 2026)
+- Taskly Backend E2E Test Suite (Jul 7, 2026)
+- Taskly Backend Task CRUD (Jul 3, 2026)
+- Taskly Backend Go Auth (Jun 20, 2026)
+- Claude Governance Gap Round 3 (Jun 20, 2026)
+- Claude SWE Agents — High Priority
+- Claude Low Priority Agents
+- Claude README Directories
+- Claude Settings Hardening
+- Claude Hooks as Shell Scripts
+- Claude Skills Subdirectory Restructure
+- Claude Agents Maker/Checker/Fixer Triad
+- Add CI Markdown Gate
+- Fix Markdown Violations (May 8, 2026)
+- Add Quality Gates (May 4, 2026)
+- Governance Restructuring
+- Nx-Native Test Structure Migration (Apr 22, 2026)
+- Project Governance (Apr 21, 2026)
+- Fix E2E Helper Import Paths After Nx Migration
+- Rename Workflows to Kameravue-Specific Names
+- Nx Monorepo Migration (Mar 29, 2026)
+- Add Missing Feature Files to specs/README.md (Mar 22, 2026)
+- Fix specs/README.md Scenario Counts (Mar 21, 2026)
+- Add Claude Validators to README
+- Update Claude Validator Agents
+- Public Gallery Feature (Mar 12, 2026)
+- E2E Test Fixes (Public Gallery Follow-up)
+- Fix E2E Validation Tests Properly (Mar 2, 2026)
+- Fix E2E page.blur() API Issue (Mar 2, 2026)
+- Fix Test Cleanup & Mobile Dropdown Toggle Bugs (Mar 1, 2026)
+- Fix Mobile Dropdown Toggle Bug (Mar 1, 2026)
+- Fix Gallery Sorting E2E Tests (Feb 28, 2026)
+- CI/CD Pipeline (Feb 23, 2026)
+- Frontend Unit Tests (Feb 11, 2026)
+- DRY Violations Fix
+- Bug Analysis & Testing Coverage (Feb 8, 2026)
+- Mobile UX Improvements
+- Auth UX Improvements
+- Landing Page (Jan 25, 2026)
+- UX Improvements (Jan 18, 2026)
+- Claude Agents Infrastructure (Jan 11, 2026)
+- Gallery Sorting Feature (Jan 4, 2026)
+- E2E Test Fixes (Dec 27, 2024)
+- Gallery-Centric Navigation (Dec 27, 2024)
+- Photo Favorites Feature
+- Photo Likes Feature (Dec 10, 2024)
+- E2E Gallery Tests (Dec 6, 2024)
+- Photo Gallery Feature (Nov 24, 2024)
 - Unit Testing (Nov 4, 2024)
 - Profile Picture E2E (Nov 4, 2024)
-- Photo Gallery Feature (Nov 24, 2024)
-- Photo Likes Feature (Dec 10, 2024)
-- Photo Favorites Feature (Dec 18, 2024)
-- E2E Gallery Tests (Dec 16, 2024)
-- Gallery-Centric Navigation (Dec 22, 2024)
-- E2E Test Fixes (Dec 27, 2024)
-- Gallery Sorting Feature (Jan 5, 2026)
-- Claude Agents Infrastructure (Jan 11, 2026)
-- UX Improvements (Jan 13, 2026)
-- Landing Page (Jan 19, 2026)
-- Auth UX Improvements (Jan 26, 2026)
-- Mobile UX Improvements (Jan 29, 2026)
-- Bug Analysis & Testing Coverage (Feb 2, 2026)
-- DRY Violations Fix (Feb 8, 2026)
-- Claude Governance Gap Round 3 (Jun 20, 2026)
-- Taskly Backend Go Auth (Jun 20, 2026)
-- Taskly Backend Task CRUD (Jul 3, 2026)
-- Taskly Backend E2E Test Suite (Jul 7, 2026)
 
 **In Progress**: 0
 
