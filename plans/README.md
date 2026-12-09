@@ -390,7 +390,6 @@ in-progress/
 └── README.md
 ```
 
-> Note: `2026-06-02__claude-governance-gap-round-3/` moved to `done/` on 2026-06-20.
 > Note: `2026-07-03__taskly-be-task-crud/` moved to `done/` on 2026-07-03.
 > Note: `2026-07-06__taskly-be-e2e/` moved to `done/` on 2026-07-07.
 > Note: `2026-12-05__fix-stale-deployment-docs/` moved to `done/` on 2026-12-05.
