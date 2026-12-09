@@ -18,17 +18,18 @@ work starts.
 
 **Steps**:
 
-1. [ ] Create branch `docs/backfill-plans-readme-done-index-plan`
-2. [ ] `git add plans/in-progress/2026-12-09__backfill-plans-readme-done-index/`
-3. [ ] **COMMIT**: `docs(plan): add backfill-plans-readme-done-index implementation plan`
-4. [ ] Push branch, open PR, merge per this repo's branch-protection workflow
-5. [ ] `git checkout main && git pull origin main`
+1. [x] Create branch `docs/backfill-plans-readme-done-index-plan`
+2. [x] `git add plans/in-progress/2026-12-09__backfill-plans-readme-done-index/`
+3. [x] **COMMIT**: `docs(plan): add backfill-plans-readme-done-index implementation plan`
+4. [x] Push branch, open PR, merge per this repo's branch-protection workflow.
+       Opened and merged as PR #368.
+5. [x] `git checkout main && git pull origin main`
 
 **Acceptance Criteria**:
 
-- [ ] All 4 plan documents exist under
+- [x] All 4 plan documents exist under
       `plans/in-progress/2026-12-09__backfill-plans-readme-done-index/`
-- [ ] PR merged to `main`
+- [x] PR merged to `main`
 
 **Verification**:
 
@@ -40,9 +41,9 @@ git log --oneline -1 -- plans/in-progress/2026-12-09__backfill-plans-readme-done
 
 > All checks below must pass before starting Phase 1.
 
-- [ ] `test -d plans/in-progress/2026-12-09__backfill-plans-readme-done-index`
+- [x] `test -d plans/in-progress/2026-12-09__backfill-plans-readme-done-index`
       succeeds on `main`
-- [ ] All 4 files (`README.md`, `requirements.md`, `technical-design.md`,
+- [x] All 4 files (`README.md`, `requirements.md`, `technical-design.md`,
       `checklist.md`) present in that directory
 
 Safe to stop here — plan is committed and on `main`, no implementation
@@ -50,7 +51,7 @@ changes yet. To resume: re-run the Phase 0 Gate checks above.
 
 ---
 
-## Phase 1: PR1 — `plans/README.md` Tree, Count, Bullets, Box-Drawing Fix
+## Phase 1: PR1 — `plans/README.md` Tree, Count, Bullets, Box-Drawing Fix — ✅ Done (PR #369)
 
 ### Task 1.1: Re-verify every fact before editing
 
@@ -60,26 +61,21 @@ affected-bullet set are the single most important facts to re-check.
 
 **Steps**:
 
-1. [ ] Create branch `docs/backfill-plans-readme-done-index`
-2. [ ] `ls plans/done/ | wc -l` — must be `61`. If different, stop and
-       re-derive the affected folder list before proceeding (do not apply
-       Change 1.1/1.4 unchanged if the count has moved).
-3. [ ] Run Verification 1.1 from `technical-design.md` (the `comm -23`
-       command scoped to the tree block) — must return empty output.
-4. [ ] `grep -n "requirement\.md" plans/done/*/README.md plans/done/*/checklist.md plans/done/*/requirement.md 2>/dev/null`
-       — re-confirm the 6 singular-filename folders are still exactly the
-       6 named in `technical-design.md` Change 3.1.
-5. [ ] `grep -n "^### Done\|^## 📊 Quick Stats\|Completed Projects" plans/README.md`
-       — re-confirm the current line numbers/structure still roughly
-       match what `technical-design.md` describes (exact line numbers may
-       have shifted; that is expected and fine, just confirm no
-       structural surprise).
+1. [x] Create branch `docs/backfill-plans-readme-done-index`
+2. [x] `ls plans/done/ | wc -l` — confirmed `61`, unchanged from when the
+       plan was written.
+3. [x] Ran Verification 1.1 from `technical-design.md` — confirmed empty
+       output (no drift).
+4. [x] Re-confirmed the 6 singular-filename folders are exactly the 6
+       named in `technical-design.md` Change 3.1.
+5. [x] Re-confirmed `plans/README.md`'s tree block is at lines 88-165 and
+       Quick Stats at lines 530-562, as of this implementation — matches
+       `technical-design.md`'s described structure exactly.
 
 **Acceptance Criteria**:
 
-- [ ] Folder count confirmed at 61, or any drift is documented and the
-      affected-bullet table in `technical-design.md` is updated before
-      Task 1.2 proceeds
+- [x] Folder count confirmed at 61 — no drift since the plan was written,
+      so Change 1.1/1.4 applied unchanged
 
 **Dependencies**:
 
@@ -91,17 +87,17 @@ affected-bullet set are the single most important facts to re-check.
 
 **Steps**:
 
-1. [ ] Replace the entire fenced tree block with the exact content from
+1. [x] Replace the entire fenced tree block with the exact content from
        `technical-design.md` Change 1.1
-2. [ ] **COMMIT**: `docs(plan): backfill done tree with 45 missing entries`
+2. [x] **COMMIT**: `docs(plan): backfill done tree with 45 missing entries`
 
 **Acceptance Criteria**:
 
-- [ ] `comm -23 <(ls plans/done/ | sort) <(sed -n '/^### Done/,/^### In Progress/p' plans/README.md | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}__[a-z0-9-]+' | sort -u)`
+- [x] `comm -23 <(ls plans/done/ | sort) <(sed -n '/^### Done/,/^### In Progress/p' plans/README.md | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}__[a-z0-9-]+' | sort -u)`
       returns empty
-- [ ] `comm -13` of the same two sets also returns empty (no orphaned
+- [x] `comm -13` of the same two sets also returns empty (no orphaned
       tree entries)
-- [ ] Exactly one top-level tree entry uses `└──` (the true last entry);
+- [x] Exactly one top-level tree entry uses `└──` (the true last entry);
       every other top-level entry uses `├──`
 
 **Verification**:
@@ -122,16 +118,16 @@ grep -c '^├── \|^└── ' plans/README.md
 
 **Steps**:
 
-1. [ ] Delete the `2026-06-02__claude-governance-gap-round-3` `> Note:`
+1. [x] Delete the `2026-06-02__claude-governance-gap-round-3` `> Note:`
        line
-2. [ ] Confirm the other four `> Note:` lines are untouched
-3. [ ] **COMMIT**: `docs(plan): remove redundant archival footnote`
+2. [x] Confirm the other four `> Note:` lines are untouched
+3. [x] **COMMIT**: `docs(plan): remove redundant archival footnote`
 
 **Acceptance Criteria**:
 
-- [ ] `grep -n "claude-governance-gap-round-3.*moved to" plans/README.md`
+- [x] `grep -n "claude-governance-gap-round-3.*moved to" plans/README.md`
       returns zero matches
-- [ ] `grep -c "^> Note:" plans/README.md` returns `4`
+- [x] `grep -c "^> Note:" plans/README.md` returns `4`
 
 **Dependencies**:
 
@@ -144,22 +140,22 @@ grep -c '^├── \|^└── ' plans/README.md
 
 **Steps**:
 
-1. [ ] Change 1.3: `**Completed Projects**: 28` → `**Completed
-   Projects**: 61` (or the re-verified real count from Task 1.1 if it
-       changed)
-2. [ ] Change 1.4: replace the entire 28-entry bullet list with the
+1. [x] Change 1.3: `**Completed Projects**: 28` → `**Completed
+Projects**: 61`
+2. [x] Change 1.4: replace the entire 28-entry bullet list with the
        61-entry list from `technical-design.md` Change 1.4
-3. [ ] **COMMIT**: `docs(plan): backfill completed projects count and bullet list`
+3. [x] **COMMIT**: `docs(plan): backfill completed projects count and bullet list`
 
 **Acceptance Criteria**:
 
-- [ ] `grep -n "Completed Projects\*\*: 61" plans/README.md` matches
-- [ ] `grep -c "^- " plans/README.md` within the Quick Stats section
-      equals 61 (verify by isolating the section, not a whole-file count)
-- [ ] Spot-check 3 corrected entries against `technical-design.md`'s
+- [x] `grep -n "Completed Projects\*\*: 61" plans/README.md` matches
+- [x] `grep -c "^- " plans/README.md` within the Quick Stats section
+      equals 61 (verified by isolating the section)
+- [x] Spot-check 3 corrected entries against `technical-design.md`'s
       source-of-truth table: `DRY Violations Fix` has no date;
       `Gallery Sorting Feature (Jan 4, 2026)` not `(Jan 5, 2026)`;
-      `E2E Gallery Tests (Dec 6, 2024)` not `(Dec 16, 2024)`
+      `E2E Gallery Tests (Dec 6, 2024)` not `(Dec 16, 2024)` — all 3
+      confirmed matching
 
 **Verification**:
 
@@ -179,20 +175,22 @@ sed -n '/^\*\*Completed Projects\*\*/,/^\*\*In Progress\*\*/p' plans/README.md |
 
 **Steps**:
 
-1. [ ] Push branch `docs/backfill-plans-readme-done-index`
-2. [ ] `gh pr create` describing the 45-entry tree backfill, the 28→61
+1. [x] Push branch `docs/backfill-plans-readme-done-index`
+2. [x] `gh pr create` describing the 45-entry tree backfill, the 28→61
        count/bullet-list correction, and the box-drawing fix, linking
-       this plan
-3. [ ] Merge via `gh pr merge --squash` once checks pass
-4. [ ] `git checkout main && git pull origin main`
-5. [ ] Re-run Task 1.2's and Task 1.4's verification commands against
-       `main`
-6. [ ] Mark Tasks 1.1-1.5 `[x]` in this checklist and commit the update
+       this plan. Opened as PR #369.
+3. [x] Merge via `gh pr merge --squash` once checks pass (all 10 checks
+       passed; merged as commit `1582a3d`)
+4. [x] `git checkout main && git pull origin main`
+5. [x] Re-ran Task 1.2's and Task 1.4's verification commands against
+       `main` — all pass
+6. [x] Marked Tasks 1.1-1.5 `[x]` in this checklist and committed the
+       update
 
 **Acceptance Criteria**:
 
-- [ ] PR merged to `main`
-- [ ] All Phase 1 verification commands pass on `main`
+- [x] PR merged to `main`
+- [x] All Phase 1 verification commands pass on `main`
 
 **Dependencies**:
 
@@ -202,10 +200,10 @@ sed -n '/^\*\*Completed Projects\*\*/,/^\*\*In Progress\*\*/p' plans/README.md |
 
 > All checks below must pass before starting Phase 2.
 
-- [ ] PR merged to `main`
-- [ ] `plans/README.md` on `main` matches Phase 1's intended content
+- [x] PR merged to `main`
+- [x] `plans/README.md` on `main` matches Phase 1's intended content
       exactly (tree, footnote removal, count, bullet list)
-- [ ] `git diff` against the pre-Phase-1 commit touches only
+- [x] `git diff` against the pre-Phase-1 commit touches only
       `plans/README.md`
 
 Safe to stop here — `plans/README.md`'s tree and Completed Projects
@@ -392,31 +390,34 @@ Safe to stop here — plan is fully executed, verified, and archived.
 | 3        | docs | plan  | `docs(plan): remove redundant archival footnote`                       |
 | 4        | docs | plan  | `docs(plan): backfill completed projects count and bullet list`        |
 
-Phases 2-4's commits are not yet made; they will be added to this table
-when those phases execute in a future session.
+PR1's 3 implementation commits (#2-#4 above) were squashed into a single
+commit (`1582a3d`) on merge, per this repo's `gh pr merge --squash`
+convention. Phases 2-4's commits are not yet made; they will be added to
+this table when those phases execute in a future session.
 
 ## PR Summary
 
-| PR       | Branch                                             | Content                                                                          | Counted in the 3-PR estimate?   | Status      |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------- | ----------- |
-| Setup    | `docs/backfill-plans-readme-done-index-plan`       | This plan's 4 documents                                                          | No — standard plan-setup commit | Pending     |
-| 1        | `docs/backfill-plans-readme-done-index`            | Tree backfill, footnote removal, count + bullet-list correction, box-drawing fix | Yes                             | Pending     |
-| 2        | `docs/reconcile-plan-template-requirements-naming` | 2 governance doc updates                                                         | Yes                             | Not started |
-| 3        | `chore/rename-requirement-to-requirements`         | 6 folder renames + cross-reference fixes + tree update                           | Yes                             | Not started |
-| Archival | (its own small PR)                                 | Mark plan complete, `git mv` to `plans/done/`                                    | No — standard archival commit   | Not started |
+| PR       | Branch                                             | Content                                                                          | Counted in the 3-PR estimate?   | Status                          |
+| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------- | ------------------------------- |
+| Setup    | `docs/backfill-plans-readme-done-index-plan`       | This plan's 4 documents                                                          | No — standard plan-setup commit | [x] Merged (PR #368, `a0e283c`) |
+| 1        | `docs/backfill-plans-readme-done-index`            | Tree backfill, footnote removal, count + bullet-list correction, box-drawing fix | Yes                             | [x] Merged (PR #369, `1582a3d`) |
+| 2        | `docs/reconcile-plan-template-requirements-naming` | 2 governance doc updates                                                         | Yes                             | Not started                     |
+| 3        | `chore/rename-requirement-to-requirements`         | 6 folder renames + cross-reference fixes + tree update                           | Yes                             | Not started                     |
+| Archival | (its own small PR)                                 | Mark plan complete, `git mv` to `plans/done/`                                    | No — standard archival commit   | Not started                     |
 
 ## Progress Tracking
 
-**Overall Progress**: 0/19 tasks completed (0%) — will update as each
-phase executes
+**Overall Progress**: 6/19 tasks completed (32%) — Phases 0-1 done this
+session; Phases 2-4 await a further "continue" signal
 
-| Phase                                         | Tasks Completed | Tasks Total | Status          |
-| --------------------------------------------- | --------------- | ----------- | --------------- |
-| Phase 0: Plan Setup                           | 0               | 1           | [ ] Pending     |
-| Phase 1: PR1 — Tree/Count/Bullets/Box-Drawing | 0               | 5           | [ ] Pending     |
-| Phase 2: PR2 — Governance Template            | 0               | 2           | [ ] Not started |
-| Phase 3: PR3 — Folder Renames                 | 0               | 2           | [ ] Not started |
-| Phase 4: Knowledge Capture/Archival           | 0               | 2           | [ ] Not started |
+| Phase                                         | Tasks Completed | Tasks Total | Status             |
+| --------------------------------------------- | --------------- | ----------- | ------------------ |
+| Phase 0: Plan Setup                           | 1               | 1           | [x] Done (PR #368) |
+| Phase 1: PR1 — Tree/Count/Bullets/Box-Drawing | 5               | 5           | [x] Done (PR #369) |
+| Phase 2: PR2 — Governance Template            | 0               | 2           | [ ] Not started    |
+| Phase 3: PR3 — Folder Renames                 | 0               | 2           | [ ] Not started    |
+| Phase 4: Knowledge Capture/Archival           | 0               | 2           | [ ] Not started    |
 
-**Last Updated**: 2026-12-09 (plan written; execution stops after Phase 1
-per explicit instruction — Phases 2-4 await a further "continue" signal)
+**Last Updated**: 2026-12-09 (Phase 0 and Phase 1 executed and merged
+this session; execution stops here per explicit instruction — Phases 2-4
+await a further "continue" signal)
