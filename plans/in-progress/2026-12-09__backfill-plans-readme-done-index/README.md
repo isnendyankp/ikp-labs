@@ -100,8 +100,8 @@ Full detail in [`requirements.md`](./requirements.md).
 
 | PR       | Content                                                                                                          | Status (this session) |
 | -------- | ---------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Setup    | Plan setup commit (this plan) — not counted below                                                                | Pending               |
-| 1        | `plans/README.md`: 45-entry tree backfill, box-drawing fix, footnote removal, 28→61 count/bullet-list correction | Pending               |
+| Setup    | Plan setup commit (this plan) — not counted below                                                                | ✅ Merged (PR #368)   |
+| 1        | `plans/README.md`: 45-entry tree backfill, box-drawing fix, footnote removal, 28→61 count/bullet-list correction | ✅ Merged (PR #369)   |
 | 2        | 2 governance doc updates (`requirement.md` → `requirements.md` wording)                                          | Not started           |
 | 3        | 6 folder renames (`requirement.md` → `requirements.md` on disk) + tree update                                    | Not started           |
 | Archival | Mark this plan complete, move to `plans/done/` — not counted                                                     | Not started           |
