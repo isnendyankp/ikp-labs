@@ -10,13 +10,13 @@
 
 Before starting any work, consult the governance layer relevant to your decision:
 
-| Question | Document |
-|----------|----------|
-| Why does this project exist? | `governance/vision/ikp-labs.md` |
-| Which approach aligns with project values? | `governance/principles/general.md` |
-| What naming/format should I use? | `governance/conventions/development.md` |
-| How should I structure this workflow? | `governance/development/workflow/implementation.md` (this file) |
-| How should I structure a plan? | `plans/README.md` |
+| Question                                   | Document                                                        |
+| ------------------------------------------ | --------------------------------------------------------------- |
+| Why does this project exist?               | `governance/vision/ikp-labs.md`                                 |
+| Which approach aligns with project values? | `governance/principles/general.md`                              |
+| What naming/format should I use?           | `governance/conventions/development.md`                         |
+| How should I structure this workflow?      | `governance/development/workflow/implementation.md` (this file) |
+| How should I structure a plan?             | `plans/README.md`                                               |
 
 See `governance/repository-governance-architecture.md` for the full 6-layer governance model.
 
@@ -24,12 +24,12 @@ See `governance/repository-governance-architecture.md` for the full 6-layer gove
 
 ## Quick Reference: Task Types
 
-| Task Type | Test Local? | Deploy? | Examples |
-|-----------|-------------|---------|----------|
-| 🔴 **Code Changes** | ✅ Ya | ✅ Ya | Feature, bugfix, refactor |
-| 🟡 **Config Changes** | ⚠️ Partial | ✅ Ya | CORS, environment, API endpoints |
-| 🟢 **Meta Changes** | ❌ Tidak | ❌ Tidak | .gitignore, docs, comments |
-| 🔵 **Infra Changes** | ❌ Tidak | ⚠️ Manual | Nginx, SSL, database setup |
+| Task Type             | Test Local? | Deploy?   | Examples                         |
+| --------------------- | ----------- | --------- | -------------------------------- |
+| 🔴 **Code Changes**   | ✅ Ya       | ✅ Ya     | Feature, bugfix, refactor        |
+| 🟡 **Config Changes** | ⚠️ Partial  | ✅ Ya     | CORS, environment, API endpoints |
+| 🟢 **Meta Changes**   | ❌ Tidak    | ❌ Tidak  | .gitignore, docs, comments       |
+| 🔵 **Infra Changes**  | ❌ Tidak    | ⚠️ Manual | Nginx, SSL, database setup       |
 
 ---
 
@@ -61,7 +61,7 @@ git checkout -b feature/deskripsi-fitur
   ```text
   plans/in-progress/YYYY-MM-DD__nama-fitur/
   ├── README.md           # Overview & scope
-  ├── requirement.md      # Requirements & acceptance criteria
+  ├── requirements.md     # Requirements & acceptance criteria
   ├── technical-design.md # Technical approach
   └── checklist.md        # Task checklist
   ```
@@ -142,7 +142,7 @@ npm run test:e2e      # E2E tests (optional)
 > **Setelah implementasi selesai dan di-merge:** Jangan lupa pindahkan plan ke `plans/done/` dan commit. Ini sering terlupa!
 
 ### 6. Commit Strategy
->
+
 > Lebih banyak commit = lebih baik untuk GitHub activity
 >
 > **Plan files = bagian dari commit!** Setiap code change harus disertai update plan.
@@ -166,10 +166,11 @@ git commit -m "feat: add NewFeature API integration"
 
 ```markdown
 ## Checklist
-- [x] Create NewFeature component      ← baru selesai
-- [x] Add useNewFeature hook           ← baru selesai
-- [ ] Integrate with API               ← belum
-- [ ] Write unit tests                 ← belum
+
+- [x] Create NewFeature component ← baru selesai
+- [x] Add useNewFeature hook ← baru selesai
+- [ ] Integrate with API ← belum
+- [ ] Write unit tests ← belum
 ```
 
 **Commit Message Format:**
