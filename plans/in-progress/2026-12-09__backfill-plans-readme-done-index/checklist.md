@@ -213,25 +213,26 @@ remain fully specified and ready to execute in a future session.
 
 ---
 
-## Phase 2: PR2 — Governance Template Reconciliation (not yet executed)
+## Phase 2: PR2 — Governance Template Reconciliation — ✅ Done (PR #371)
 
 ### Task 2.1: Re-verify and apply Changes 2.1 and 2.2
 
 **Steps**:
 
-1. [ ] Create branch `docs/reconcile-plan-template-requirements-naming`
-2. [ ] `grep -n "requirement\.md" .workflow-template.md governance/development/workflow/implementation.md`
+1. [x] Create branch `docs/reconcile-plan-template-requirements-naming`
+2. [x] `grep -n "requirement\.md" .workflow-template.md governance/development/workflow/implementation.md`
        — re-confirm both still show the singular wording at (or near)
-       line 64
-3. [ ] Apply Change 2.1 to `.workflow-template.md`
-4. [ ] Apply Change 2.2 to `governance/development/workflow/implementation.md`
-5. [ ] **COMMIT**: `docs(governance): use plural requirements.md in plan template`
+       line 64. Confirmed: both at line 64, unchanged since the plan was
+       written.
+3. [x] Apply Change 2.1 to `.workflow-template.md`
+4. [x] Apply Change 2.2 to `governance/development/workflow/implementation.md`
+5. [x] **COMMIT**: `docs(governance): use plural requirements.md in plan template`
 
 **Acceptance Criteria**:
 
-- [ ] `grep -rn "requirement\.md" .workflow-template.md governance/development/workflow/implementation.md`
+- [x] `grep -rn "requirement\.md" .workflow-template.md governance/development/workflow/implementation.md`
       returns zero matches
-- [ ] `grep -rn "requirements\.md" .workflow-template.md governance/development/workflow/implementation.md`
+- [x] `grep -rn "requirements\.md" .workflow-template.md governance/development/workflow/implementation.md`
       returns one match each
 
 **Dependencies**:
@@ -244,23 +245,36 @@ remain fully specified and ready to execute in a future session.
 
 **Steps**:
 
-1. [ ] Push branch, open PR citing Decision #2b's full reasoning chain
-       (discovery, evidence, decision) from `requirements.md`
-2. [ ] Merge via `gh pr merge --squash` once checks pass
-3. [ ] `git checkout main && git pull origin main`
-4. [ ] Re-run Task 2.1's verification on `main`
-5. [ ] Mark Tasks 2.1-2.2 `[x]` and commit the update
+1. [x] Push branch, open PR citing Decision #2b's full reasoning chain
+       (discovery, evidence, decision) from `requirements.md`. Opened as
+       PR #371.
+2. [x] Merge via `gh pr merge --rebase --delete-branch` once checks pass
+       (this plan's own earlier draft said `--squash`; corrected to
+       `--rebase --delete-branch` to match this repo's actual documented
+       convention in `AGENTS.md`/`.workflow-template.md` — more commits
+       visible in `main`'s history, consistent with every other PR this
+       session). All 10 checks passed (including `Vercel`/`Vercel Preview
+   Comments`, confirming the Vercel-linked preview build is unaffected
+       by doc-only changes).
+3. [x] `git checkout main && git pull origin main`
+4. [x] Re-run Task 2.1's verification on `main`. Both checks pass
+       identically on `main` post-merge.
+5. [x] Mark Tasks 2.1-2.2 `[x]` and commit the update
 
 **Acceptance Criteria**:
 
-- [ ] PR merged to `main`
+- [x] PR merged to `main`
 
 ### Phase 2 Gate
 
-- [ ] PR merged to `main`
-- [ ] Both governance docs say `requirements.md`
+- [x] PR merged to `main`
+- [x] Both governance docs say `requirements.md`
 
 Safe to stop here — governance template now matches the live convention.
+**Per explicit instruction, execution stops here until a further
+"continue" signal is given.** Phases 3-4 (PR3's folder renames, and this
+plan's own archival) remain fully specified and ready to execute in a
+future session.
 
 ---
 
@@ -407,17 +421,17 @@ this table when those phases execute in a future session.
 
 ## Progress Tracking
 
-**Overall Progress**: 6/19 tasks completed (32%) — Phases 0-1 done this
-session; Phases 2-4 await a further "continue" signal
+**Overall Progress**: 8/19 tasks completed (42%) — Phases 0-2 done; Phases
+3-4 await a further "continue" signal
 
 | Phase                                         | Tasks Completed | Tasks Total | Status             |
 | --------------------------------------------- | --------------- | ----------- | ------------------ |
 | Phase 0: Plan Setup                           | 1               | 1           | [x] Done (PR #368) |
 | Phase 1: PR1 — Tree/Count/Bullets/Box-Drawing | 5               | 5           | [x] Done (PR #369) |
-| Phase 2: PR2 — Governance Template            | 0               | 2           | [ ] Not started    |
+| Phase 2: PR2 — Governance Template            | 2               | 2           | [x] Done (PR #371) |
 | Phase 3: PR3 — Folder Renames                 | 0               | 2           | [ ] Not started    |
 | Phase 4: Knowledge Capture/Archival           | 0               | 2           | [ ] Not started    |
 
-**Last Updated**: 2026-12-09 (Phase 0 and Phase 1 executed and merged
-this session; execution stops here per explicit instruction — Phases 2-4
-await a further "continue" signal)
+**Last Updated**: 2026-12-10 (Phase 0, Phase 1, and Phase 2 executed and
+merged; execution stops here per explicit instruction — Phases 3-4 await
+a further "continue" signal)
