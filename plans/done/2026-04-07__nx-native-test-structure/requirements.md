@@ -86,7 +86,7 @@
 ### Phase 0: Planning
 
 - [x] Plan directory created di `plans/in-progress/2026-04-07__nx-native-test-structure/`
-- [ ] README.md, requirement.md, technical-design.md, checklist.md created
+- [ ] README.md, requirements.md, technical-design.md, checklist.md created
 - [ ] PR created dan merged ke main
 
 ### Phase 1: Create Centralized Specs

@@ -13,7 +13,7 @@
 
 - [x] Create plan directory `plans/in-progress/2026-04-07__nx-native-test-structure/`
 - [x] Create README.md
-- [x] Create requirement.md
+- [x] Create requirements.md
 - [x] Create technical-design.md
 - [x] Create checklist.md
 

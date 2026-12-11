@@ -17,7 +17,7 @@
 - [x] Create work branch `docs/nx-migration-plan` from main
 - [x] Create plan directory `plans/in-progress/2026-03-25__nx-migration/`
 - [x] Write README.md (overview & scope)
-- [x] Write requirement.md (requirements & acceptance criteria)
+- [x] Write requirements.md (requirements & acceptance criteria)
 - [x] Write technical-design.md (technical approach)
 - [x] Write checklist.md (this file)
 - [x] Commit plan files
