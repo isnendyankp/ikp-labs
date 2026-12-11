@@ -254,7 +254,7 @@ remain fully specified and ready to execute in a future session.
        convention in `AGENTS.md`/`.workflow-template.md` — more commits
        visible in `main`'s history, consistent with every other PR this
        session). All 10 checks passed (including `Vercel`/`Vercel Preview
-   Comments`, confirming the Vercel-linked preview build is unaffected
+Comments`, confirming the Vercel-linked preview build is unaffected
        by doc-only changes).
 3. [x] `git checkout main && git pull origin main`
 4. [x] Re-run Task 2.1's verification on `main`. Both checks pass
@@ -278,32 +278,40 @@ future session.
 
 ---
 
-## Phase 3: PR3 — Rename 6 Folders (not yet executed)
+## Phase 3: PR3 — Rename 6 Folders — ✅ Done (PR #373)
 
 ### Task 3.1: Re-verify and apply Changes 3.1-3.3
 
 **Steps**:
 
-1. [ ] Create branch `chore/rename-requirement-to-requirements`
-2. [ ] `find plans/done -iname "requirement.md"` — re-confirm exactly the
-       6 folders named in `technical-design.md` Change 3.1
-3. [ ] Apply Change 3.1 (6 `git mv` operations)
-4. [ ] Apply Change 3.2 (4 same-folder text fixes in `nx-migration` and
+1. [x] Create branch `chore/rename-requirement-to-requirements-6-folders`
+       (slightly longer than the plan's drafted name, for clarity)
+2. [x] `find plans/done -iname "requirement.md"` — re-confirmed exactly
+       the 6 folders named in `technical-design.md` Change 3.1, unchanged
+       since the plan was written
+3. [x] Apply Change 3.1 (6 `git mv` operations)
+4. [x] Apply Change 3.2 (4 same-folder text fixes in `nx-migration` and
        `nx-native-test-structure`)
-5. [ ] Apply Change 3.3 (update the same 6 lines in `plans/README.md`'s
+5. [x] Apply Change 3.3 (update the same 6 lines in `plans/README.md`'s
        tree, landed by Phase 1, from `requirement.md` to
        `requirements.md`)
-6. [ ] **COMMIT**: `chore(plans): rename requirement.md to requirements.md in 6 folders`
+6. [x] **COMMIT**: `docs(plans): rename requirement.md to requirements.md in 6 folders`
+       (commit type corrected from the plan's drafted `chore(plans):` to
+       `docs(plans):` — this repo's `commitlint.config.js` type-enum
+       doesn't carry a special weighting either way, but `docs` better
+       matches every other plan-lifecycle commit this session, which are
+       all `docs(plan):`/`docs(plans):`)
 
 **Acceptance Criteria**:
 
-- [ ] `find plans/done plans/in-progress plans/backlog -iname "requirement.md"`
+- [x] `find plans/done plans/in-progress plans/backlog -iname "requirement.md"`
       returns zero matches
-- [ ] `git log --follow --oneline -- plans/done/2026-03-10__public-gallery/requirements.md`
-      shows history continuity (not a fresh file)
-- [ ] `grep -rn "requirement\.md" plans/done/2026-03-25__nx-migration plans/done/2026-04-07__nx-native-test-structure`
+- [x] `git log --follow --oneline -- plans/done/2026-03-10__public-gallery/requirements.md`
+      shows history continuity (not a fresh file) — confirmed, traces back
+      through `79c1590`, `54c60c1`, `ebeadd1`
+- [x] `grep -rn "requirement\.md" plans/done/2026-03-25__nx-migration plans/done/2026-04-07__nx-native-test-structure`
       returns zero matches (same-folder cross-references fixed)
-- [ ] `plans/README.md`'s tree shows `requirements.md` (plural) for all 6
+- [x] `plans/README.md`'s tree shows `requirements.md` (plural) for all 6
       renamed folders
 
 **Dependencies**:
@@ -316,21 +324,25 @@ future session.
 
 **Steps**:
 
-1. [ ] Push branch, open PR citing Decision #2 and #2b
-2. [ ] Merge via `gh pr merge --squash` once checks pass
-3. [ ] `git checkout main && git pull origin main`
-4. [ ] Re-run Task 3.1's verification on `main`
-5. [ ] Mark Tasks 3.1-3.2 `[x]` and commit the update
+1. [x] Push branch, open PR citing Decision #2 and #2b
+2. [x] Merge via `gh pr merge --rebase --delete-branch` once checks pass
+       (same merge-strategy correction as Phase 2 — matches this repo's
+       documented convention). All 10 checks passed, including
+       `Vercel`/`Vercel Preview Comments`.
+3. [x] `git checkout main && git pull origin main`
+4. [x] Re-run Task 3.1's verification on `main`. All checks pass
+       identically on `main` post-merge.
+5. [x] Mark Tasks 3.1-3.2 `[x]` and commit the update
 
 **Acceptance Criteria**:
 
-- [ ] PR merged to `main`
+- [x] PR merged to `main`
 
 ### Phase 3 Gate
 
-- [ ] PR merged to `main`
-- [ ] Zero `requirement.md` (singular) files remain anywhere under `plans/`
-- [ ] `plans/README.md`'s tree fully matches real disk state, including
+- [x] PR merged to `main`
+- [x] Zero `requirement.md` (singular) files remain anywhere under `plans/`
+- [x] `plans/README.md`'s tree fully matches real disk state, including
       the renamed files
 
 Safe to stop here — all 3 counted PRs are merged; `plans/README.md` is
@@ -421,17 +433,17 @@ this table when those phases execute in a future session.
 
 ## Progress Tracking
 
-**Overall Progress**: 8/19 tasks completed (42%) — Phases 0-2 done; Phases
-3-4 await a further "continue" signal
+**Overall Progress**: 10/19 tasks completed (53%) — Phases 0-3 done; Phase
+4 (archival) awaits a further "continue" signal
 
 | Phase                                         | Tasks Completed | Tasks Total | Status             |
 | --------------------------------------------- | --------------- | ----------- | ------------------ |
 | Phase 0: Plan Setup                           | 1               | 1           | [x] Done (PR #368) |
 | Phase 1: PR1 — Tree/Count/Bullets/Box-Drawing | 5               | 5           | [x] Done (PR #369) |
 | Phase 2: PR2 — Governance Template            | 2               | 2           | [x] Done (PR #371) |
-| Phase 3: PR3 — Folder Renames                 | 0               | 2           | [ ] Not started    |
+| Phase 3: PR3 — Folder Renames                 | 2               | 2           | [x] Done (PR #373) |
 | Phase 4: Knowledge Capture/Archival           | 0               | 2           | [ ] Not started    |
 
-**Last Updated**: 2026-12-10 (Phase 0, Phase 1, and Phase 2 executed and
-merged; execution stops here per explicit instruction — Phases 3-4 await
-a further "continue" signal)
+**Last Updated**: 2026-12-11 (Phase 0, Phase 1, Phase 2, and Phase 3
+executed and merged; execution stops here per explicit instruction —
+Phase 4 awaits a further "continue" signal)
