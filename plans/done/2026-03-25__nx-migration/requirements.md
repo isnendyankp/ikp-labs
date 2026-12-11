@@ -64,7 +64,7 @@
 ### Phase 0: Planning
 
 - [ ] Plan directory created di `plans/in-progress/2026-03-25__nx-migration/`
-- [ ] README.md, requirement.md, technical-design.md, checklist.md created
+- [ ] README.md, requirements.md, technical-design.md, checklist.md created
 - [ ] PR merged ke main
 
 ### Phase 1: Setup Nx Workspace

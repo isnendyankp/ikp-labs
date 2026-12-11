@@ -199,7 +199,7 @@ done/
 │   └── checklist.md
 ├── 2026-03-10__public-gallery/
 │   ├── README.md
-│   ├── requirement.md
+│   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
 ├── 2026-03-11__e2e-test-fixes/
@@ -215,27 +215,27 @@ done/
 │   └── checklist.md
 ├── 2026-03-21__fix-specs-readme/
 │   ├── README.md
-│   ├── requirement.md
+│   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
 ├── 2026-03-22__add-missing-specs/
 │   ├── README.md
-│   ├── requirement.md
+│   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
 ├── 2026-03-25__nx-migration/
 │   ├── README.md
-│   ├── requirement.md
+│   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
 ├── 2026-04-01__rename-workflows-kameravue/
 │   ├── README.md
-│   ├── requirement.md
+│   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
 ├── 2026-04-07__nx-native-test-structure/
 │   ├── README.md
-│   ├── requirement.md
+│   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
 ├── 2026-04-15__fix-e2e-helper-imports/
