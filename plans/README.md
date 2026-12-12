@@ -376,7 +376,12 @@ done/
 │   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
-└── 2026-12-05__fix-stale-deployment-docs/
+├── 2026-12-05__fix-stale-deployment-docs/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+└── 2026-12-09__backfill-plans-readme-done-index/
     ├── README.md
     ├── requirements.md
     ├── technical-design.md
@@ -529,8 +534,9 @@ For **permanent** documentation, see:
 
 ## 📊 Quick Stats
 
-**Completed Projects**: 61
+**Completed Projects**: 62
 
+- Backfill plans/README.md Done Index (Dec 12, 2026)
 - Fix Stale Deployment Docs (Vercel Migration) (Dec 5, 2026)
 - Fix README Deploy Path and Archive Vercel Plan (Dec 5, 2026)
 - Vercel Frontend Deployment (Nov 26, 2026)

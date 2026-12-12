@@ -2,7 +2,7 @@
 
 ## Status
 
-🚧 **IN PROGRESS** — Created 2026-12-09
+✅ **COMPLETED** — Created 2026-12-09, Completed 2026-12-12
 
 ## Overview
 
@@ -119,8 +119,21 @@ re-deriving anything.
 
 ## Knowledge Capture
 
-To be completed at Phase 4 (after PR2 and PR3 land). Current expectation:
-the durable artifacts are the governance-doc fix itself (Phase 2) and the
-corrected plan-filename convention (Phase 3) — both land directly in
-their permanent home when those phases execute, so no separate write-up
-is anticipated.
+No generalizable learnings beyond what was already routed to its
+permanent home. The two durable artifacts this plan produced — the
+governance-doc fix (Phase 2, `.workflow-template.md` and
+`governance/development/workflow/implementation.md` now say
+`requirements.md`) and the corrected plan-filename convention (Phase 3,
+all 61 archived plan folders now consistently use `requirements.md`) —
+were written directly into their correct permanent locations during those
+phases. There is no separate pattern, convention, or gotcha to
+additionally write up elsewhere.
+
+One item was deliberately surfaced but NOT acted on, recorded here so it
+isn't silently dropped: `technical-design.md`'s Doc-Staleness
+Observations Log lists several archived plan folders whose internal
+`README.md`/`checklist.md` status text contradicts their genuinely
+shipped work (e.g. a checklist showing 0% complete for a feature that
+demonstrably exists in `apps/kameravue-fe/src/`). Fixing those individual
+folders' internal docs is explicitly out of scope for this plan — a
+candidate for a future, separately-scoped plan.
