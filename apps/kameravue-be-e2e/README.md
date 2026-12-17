@@ -49,7 +49,7 @@ npx playwright test tests/api/ --reporter=line
 
 ### Core Authentication
 
-**[auth.api.spec.ts](auth.api.spec.ts)** - Authentication endpoints
+**[auth.api.spec.ts](tests/api/auth.api.spec.ts)** - Authentication endpoints
 
 - ✅ POST `/api/auth/register` - User registration
 - ✅ POST `/api/auth/login` - User login (returns JWT)
@@ -59,7 +59,7 @@ npx playwright test tests/api/ --reporter=line
 - ✅ Password validation
 - ✅ JWT token generation
 
-**[protected.api.spec.ts](protected.api.spec.ts)** - Protected endpoints (requires JWT)
+**[protected.api.spec.ts](tests/api/protected.api.spec.ts)** - Protected endpoints (requires JWT)
 
 - ✅ GET `/api/profile` - User profile
 - ✅ GET `/api/dashboard` - User dashboard
@@ -70,7 +70,7 @@ npx playwright test tests/api/ --reporter=line
 
 ### User Management
 
-**[users.api.spec.ts](users.api.spec.ts)** - User CRUD operations
+**[users.api.spec.ts](tests/api/users.api.spec.ts)** - User CRUD operations
 
 - ✅ GET `/api/users` - List all users
 - ✅ GET `/api/users/{id}` - Get user by ID
@@ -83,7 +83,7 @@ npx playwright test tests/api/ --reporter=line
 
 ### Gallery & Photos
 
-**[gallery.api.spec.ts](gallery.api.spec.ts)** - Photo gallery endpoints
+**[gallery.api.spec.ts](tests/api/gallery.api.spec.ts)** - Photo gallery endpoints
 
 - ✅ GET `/api/photos` - List all photos (paginated)
 - ✅ GET `/api/photos/{id}` - Get photo details
@@ -94,7 +94,7 @@ npx playwright test tests/api/ --reporter=line
 - ✅ Authorization (can only delete own photos)
 - ✅ File upload handling
 
-**[photo-likes.api.spec.ts](photo-likes.api.spec.ts)** - Photo likes feature
+**[photo-likes.api.spec.ts](tests/api/photo-likes.api.spec.ts)** - Photo likes feature
 
 - ✅ POST `/api/photos/{photoId}/like` - Like a photo
 - ✅ DELETE `/api/photos/{photoId}/like` - Unlike a photo
@@ -105,7 +105,7 @@ npx playwright test tests/api/ --reporter=line
 
 ### Error Handling
 
-**[error-handling.api.spec.ts](error-handling.api.spec.ts)** - Error scenarios
+**[error-handling.api.spec.ts](tests/api/error-handling.api.spec.ts)** - Error scenarios
 
 - ✅ 400 Bad Request - Invalid data
 - ✅ 401 Unauthorized - Missing/invalid token
@@ -115,7 +115,7 @@ npx playwright test tests/api/ --reporter=line
 
 ### Health Check
 
-**[health.api.spec.ts](health.api.spec.ts)** - API health monitoring
+**[health.api.spec.ts](tests/api/health.api.spec.ts)** - API health monitoring
 
 - ✅ GET `/api/health` - Health check endpoint
 - ✅ Response time validation
@@ -475,9 +475,9 @@ npx playwright show-report
 
 ## 🔗 Related Documentation
 
-- [Main Testing Guide](../README.md) - Overview of all test types
-- [E2E Testing Guide](../e2e/README.md) - Browser-based tests
-- [Gherkin/BDD Guide](../gherkin/README.md) - Business-friendly specs
+- [Main Testing Guide](../../README.md) - Overview of all test types
+- [E2E Testing Guide](../kameravue-fe-e2e/README.md) - Browser-based tests
+- [Gherkin/BDD Guide](../../specs/README.md) - Business-friendly specs
 - [API Testing Guide](../../docs/how-to/api-testing.md) - Complete guide
 - [Playwright API Testing Docs](https://playwright.dev/docs/api-testing) - Official docs
 
@@ -530,4 +530,4 @@ const response = await request.get('http://localhost:8081/api/profile', {
 
 Happy API Testing! 🔌
 
-For questions or issues, check the [main testing guide](../README.md) or refer to the [complete API testing documentation](../../docs/how-to/api-testing.md).
+For questions or issues, check the [main testing guide](../../README.md) or refer to the [complete API testing documentation](../../docs/how-to/api-testing.md).
