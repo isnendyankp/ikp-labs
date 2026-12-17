@@ -62,7 +62,7 @@ npx playwright test tests/e2e/ --project=chromium --project=firefox --project=we
 
 ### Core Authentication
 
-**[login.spec.ts](login.spec.ts)** - Login flow tests
+**[login.spec.ts](tests/login.spec.ts)** - Login flow tests
 
 - ✅ Successful login with valid credentials
 - ✅ Failed login with invalid password
@@ -71,7 +71,7 @@ npx playwright test tests/e2e/ --project=chromium --project=firefox --project=we
 - ✅ Empty form submission
 - ✅ CORS configuration
 
-**[registration.spec.ts](registration.spec.ts)** - Registration flow tests
+**[registration.spec.ts](tests/registration.spec.ts)** - Registration flow tests
 
 - ✅ Successful registration
 - ✅ Duplicate email validation
@@ -79,13 +79,7 @@ npx playwright test tests/e2e/ --project=chromium --project=firefox --project=we
 - ✅ Form validation errors
 - ✅ Database persistence checks
 
-**[registration-with-tracker.spec.ts](registration-with-tracker.spec.ts)** - Registration with Test Plan Tracker
-
-- ✅ Smart test user cleanup
-- ✅ Test plan progress tracking
-- ✅ Failed test data preservation
-
-**[auth-flow.spec.ts](auth-flow.spec.ts)** - Complete authentication flow
+**[auth-flow.spec.ts](tests/auth-flow.spec.ts)** - Complete authentication flow
 
 - ✅ End-to-end registration → login → logout flow
 - ✅ Session management
@@ -93,7 +87,7 @@ npx playwright test tests/e2e/ --project=chromium --project=firefox --project=we
 
 ### Landing Page
 
-**[landing-page.spec.ts](landing-page.spec.ts)** - Landing page E2E tests
+**[landing-page.spec.ts](tests/landing-page.spec.ts)** - Landing page E2E tests
 
 - ✅ Navigation button tests (3 tests)
   - Hero "Get Started Free" button → `/login`
@@ -144,7 +138,7 @@ npx playwright test tests/e2e/ --project=chromium --project=firefox --project=we
 
 ### Gallery & Photo Features
 
-**[gallery.spec.ts](gallery.spec.ts)** - Photo gallery tests (Week 12)
+**[gallery.spec.ts](tests/gallery.spec.ts)** - Photo gallery tests (Week 12)
 
 - ✅ Gallery page loads with photos
 - ✅ Pagination works correctly
@@ -154,7 +148,7 @@ npx playwright test tests/e2e/ --project=chromium --project=firefox --project=we
 - ✅ Cannot delete others' photos
 - ✅ Responsive design verification
 
-**[photo-likes.spec.ts](photo-likes.spec.ts)** - Photo likes feature (Week 13)
+**[photo-likes.spec.ts](tests/photo-likes.spec.ts)** - Photo likes feature (Week 13)
 
 - ✅ Like/unlike other users' photos
 - ✅ Cannot like own photos
@@ -164,7 +158,7 @@ npx playwright test tests/e2e/ --project=chromium --project=firefox --project=we
 - ✅ Multi-user testing (User A likes User B's photo)
 - ✅ Pagination on liked photos page
 
-**[profile-picture.spec.ts](profile-picture.spec.ts)** - Profile picture tests
+**[profile-picture.spec.ts](tests/profile-picture.spec.ts)** - Profile picture tests
 
 - ✅ Upload profile picture
 - ✅ Update existing profile picture
@@ -172,7 +166,7 @@ npx playwright test tests/e2e/ --project=chromium --project=firefox --project=we
 - ✅ Image validation
 - ✅ Display in navbar
 
-**[photo-favorites.spec.ts](photo-favorites.spec.ts)** - Photo favorites feature
+**[photo-favorites.spec.ts](tests/photo-favorites.spec.ts)** - Photo favorites feature
 
 - ✅ Favorite/unfavorite other users' photos
 - ✅ Cannot favorite own photos
@@ -181,7 +175,7 @@ npx playwright test tests/e2e/ --project=chromium --project=firefox --project=we
 - ✅ Multi-user testing
 - ✅ Pagination on favorited photos page
 
-**[gallery-sorting.spec.ts](gallery-sorting.spec.ts)** - Gallery sorting & filtering
+**[gallery-sorting.spec.ts](tests/gallery-sorting.spec.ts)** - Gallery sorting & filtering
 
 - ✅ Sort by newest/oldest
 - ✅ Sort by most liked/favorited
@@ -190,7 +184,7 @@ npx playwright test tests/e2e/ --project=chromium --project=firefox --project=we
 
 ### UX-Specific Tests
 
-**[ux-validation.spec.ts](ux-validation.spec.ts)** - Form Validation UX
+**[ux-validation.spec.ts](tests/ux-validation.spec.ts)** - Form Validation UX
 
 - ✅ Email format validation on blur
 - ✅ Password strength validation on blur
@@ -201,7 +195,7 @@ npx playwright test tests/e2e/ --project=chromium --project=firefox --project=we
 - ✅ Error icons with messages
 - ✅ Success icons with messages
 
-**[ux-confirmations.spec.ts](ux-confirmations.spec.ts)** - Confirmation Dialogs
+**[ux-confirmations.spec.ts](tests/ux-confirmations.spec.ts)** - Confirmation Dialogs
 
 - ✅ Delete confirmation appears before action
 - ✅ Cancel button closes dialog
@@ -211,7 +205,7 @@ npx playwright test tests/e2e/ --project=chromium --project=firefox --project=we
 - ✅ Focus trap within dialog
 - ✅ Proper ARIA attributes
 
-**[ux-empty-states.spec.ts](ux-empty-states.spec.ts)** - Empty State UX
+**[ux-empty-states.spec.ts](tests/ux-empty-states.spec.ts)** - Empty State UX
 
 - ✅ Empty gallery shows helpful message
 - ✅ Empty liked photos with CTA
@@ -220,7 +214,7 @@ npx playwright test tests/e2e/ --project=chromium --project=firefox --project=we
 - ✅ Transition from empty to populated
 - ✅ Empty state disappears when photos exist
 
-**[ux-story-journey.spec.ts](ux-story-journey.spec.ts)** - UX Story Journey (LinkedIn Demo)
+**[ux-story-journey.spec.ts](tests/ux-story-journey.spec.ts)** - UX Story Journey (LinkedIn Demo)
 
 - ✅ Register new account
 - ✅ Gallery shows photos from ALL users
@@ -230,12 +224,12 @@ npx playwright test tests/e2e/ --project=chromium --project=firefox --project=we
 
 ### Demo & Utilities
 
-**[demo-screenshot-capture.spec.ts](demo-screenshot-capture.spec.ts)** - Screenshot testing demo
+**[demo-screenshot-capture.spec.ts](tests/demo-screenshot-capture.spec.ts)** - Screenshot testing demo
 
 - Shows how to capture screenshots during tests
 - Useful for visual regression testing
 
-**[demo-video-recording.spec.ts](demo-video-recording.spec.ts)** - Video recording demo
+**[demo-video-recording.spec.ts](tests/demo-video-recording.spec.ts)** - Video recording demo
 
 - Shows how to record videos of test runs
 - Useful for debugging failed tests
@@ -480,9 +474,9 @@ npx playwright show-trace
 
 ## 🔗 Related Documentation
 
-- [Main Testing Guide](../README.md) - Overview of all test types
-- [API Testing Guide](../api/README.md) - Backend contract tests
-- [Gherkin/BDD Guide](../gherkin/README.md) - Business-friendly specs
+- [Main Testing Guide](../../README.md) - Overview of all test types
+- [API Testing Guide](../kameravue-be-e2e/README.md) - Backend contract tests
+- [Gherkin/BDD Guide](../../specs/README.md) - Business-friendly specs
 - [Playwright Documentation](https://playwright.dev) - Official docs
 - [Playwright Best Practices](https://playwright.dev/docs/best-practices) - Tips & tricks
 
@@ -535,4 +529,4 @@ test.setTimeout(60000); // 60 seconds
 
 Happy Testing! 🎭
 
-For questions or issues, check the [main testing guide](../README.md) or refer to [Playwright documentation](https://playwright.dev).
+For questions or issues, check the [main testing guide](../../README.md) or refer to [Playwright documentation](https://playwright.dev).
