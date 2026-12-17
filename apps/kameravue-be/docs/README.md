@@ -170,9 +170,9 @@ Dokumentasi lengkap untuk backend API IKP Labs - Photo Gallery Application.
 ## Related Documentation
 
 - [Backend README](../README.md) - Quick start guide
-- [Frontend Documentation](../../frontend/docs/) - Frontend docs
-- [Project README](../../README.md) - Main project overview
-- [Deployment Guide](../../deployment/deployment-guide.md) - Production deployment
+- [Frontend Documentation](../../kameravue-fe/docs/) - Frontend docs
+- [Project README](../../../README.md) - Main project overview
+- [Deployment Guide](../../../deployment/deployment-guide.md) - Production deployment
 
 ---
 

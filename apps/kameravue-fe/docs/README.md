@@ -62,9 +62,9 @@ This folder contains all frontend-related documentation for the IKP Labs photo g
 
 ## Related Documentation
 
-- [Backend Documentation](../../backend/docs/) - Backend API docs
-- [Plans](../../plans/README.md) - Implementation plans & tracking
-- [Project README](../../README.md) - Project overview
+- [Backend Documentation](../../kameravue-be/docs/) - Backend API docs
+- [Plans](../../../plans/README.md) - Implementation plans & tracking
+- [Project README](../../../README.md) - Project overview
 
 ---
 
