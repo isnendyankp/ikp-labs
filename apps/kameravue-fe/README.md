@@ -266,8 +266,8 @@ npm run test:e2e     # Run E2E tests (Playwright)
 
 - [Frontend Plan](docs/FRONTEND_PLAN.md) - Testing & integration plan
 - [UX Components](docs/UX_COMPONENTS.md) - UX component documentation
-- [Main README](../README.md) - Project overview
-- [Plans](../plans/README.md) - Implementation plans & feature tracking
+- [Main README](../../README.md) - Project overview
+- [Plans](../../plans/README.md) - Implementation plans & feature tracking
 
 ---
 
