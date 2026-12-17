@@ -64,9 +64,9 @@ Feature: User Login
 
 ## Related Documentation
 
-- [Gherkin Testing Guide](../tests/gherkin/README.md) - How to write and run Gherkin tests
-- [E2E Testing](../tests/e2e/) - End-to-end test implementation
-- [API Testing](../tests/api/) - API contract test implementation
+- [Running E2E Tests](../docs/how-to/run-e2e-tests.md) - How to run Playwright tests derived from these specs
+- [Frontend E2E Tests](../apps/kameravue-fe-e2e/) - End-to-end test implementation
+- [Backend API Tests](../apps/kameravue-be-e2e/) - API contract test implementation
 
 ---
 

@@ -387,7 +387,7 @@ ikp-labs/
 └── plans/                 # Project planning
 ```
 
-**📁 Complete structure**: [docs/reference/project-structure.md](docs/reference/project-structure.md)
+**📁 More reference docs**: [docs/reference/README.md](docs/reference/README.md)
 
 ---
 
