@@ -1,7 +1,26 @@
 # Fix Broken Links: Domain Migration and Relative-Path Bugs
 
-**Status**: 🚧 IN PROGRESS
-**Created**: 2026-12-16
+**Status**: ✅ **COMPLETED**
+**Created**: 2026-12-16, **Completed**: 2026-12-17
+
+## Outcome
+
+All 3 implementation PRs merged to `main`: PR-A (#377), PR-B1 (#378),
+PR-B2 (#379). Plan-setup PR #376 and this archival PR close out the
+lifecycle.
+
+Two corrections surfaced during implementation (both recorded in detail
+in `checklist.md`'s Task 1.3/1.4 and Task 3.3 notes):
+
+- **PR-A scope corrected from 4 files to 2.** `deployment/README.md`
+  and `deployment/deployment-guide.md` are fully covered by
+  `.gitignore` (`deployment/` — contains sensitive server info) and
+  were never git-tracked. They were fixed on local disk for the user's
+  own reference, but could not be committed to a public PR — doing so
+  would have pushed a file the repo owner deliberately excluded.
+- **PR-B2's backend-E2E prefix corrected from `tests/` to `tests/api/`.**
+  The plan assumed the same spec-file layout for both E2E apps; the
+  backend app's spec files actually live one directory level deeper.
 
 ## Summary
 
