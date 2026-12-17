@@ -381,7 +381,12 @@ done/
 │   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
-└── 2026-12-09__backfill-plans-readme-done-index/
+├── 2026-12-09__backfill-plans-readme-done-index/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+└── 2026-12-16__fix-broken-links-domain-and-paths/
     ├── README.md
     ├── requirements.md
     ├── technical-design.md
@@ -534,8 +539,9 @@ For **permanent** documentation, see:
 
 ## 📊 Quick Stats
 
-**Completed Projects**: 62
+**Completed Projects**: 63
 
+- Fix Broken Links: Domain Migration and Relative-Path Bugs (Dec 17, 2026)
 - Backfill plans/README.md Done Index (Dec 12, 2026)
 - Fix Stale Deployment Docs (Vercel Migration) (Dec 5, 2026)
 - Fix README Deploy Path and Archive Vercel Plan (Dec 5, 2026)
