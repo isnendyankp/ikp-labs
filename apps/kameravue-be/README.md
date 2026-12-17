@@ -230,7 +230,7 @@ CREATE TABLE photo_favorites (
 
 Production deployment guide available in:
 
-- [deployment/deployment-guide.md](../deployment/deployment-guide.md)
+- [deployment/deployment-guide.md](../../deployment/deployment-guide.md)
 
 Production URL: <https://api.kameravue.com>
 
@@ -239,8 +239,8 @@ Production URL: <https://api.kameravue.com>
 ## Related Documentation
 
 - [Backend Documentation](docs/README.md) - Detailed development docs
-- [Frontend README](../frontend/README.md) - Frontend documentation
-- [Main README](../README.md) - Project overview
+- [Frontend README](../kameravue-fe/README.md) - Frontend documentation
+- [Main README](../../README.md) - Project overview
 
 ---
 
