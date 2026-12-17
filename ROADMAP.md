@@ -6,7 +6,7 @@ IKP-Labs is a full-stack learning platform built around real applications. Each 
 
 ## Phase 1 — KameraVue (Photo Gallery) ✅ Live
 
-> **Status**: Production deployed at [kameravue.com](https://kameravue.com)
+> **Status**: Production deployed at [kameravue.vercel.app](https://kameravue.vercel.app)
 
 A full-stack photo gallery application demonstrating modern web development practices.
 
@@ -80,4 +80,4 @@ See [`governance/README.md`](governance/README.md) for the full model.
 ---
 
 **Last Updated**: April 2026
-**Live**: [kameravue.com](https://kameravue.com) · **Repo**: [github.com/isnendyankp/ikp-labs](https://github.com/isnendyankp/ikp-labs)
+**Live**: [kameravue.vercel.app](https://kameravue.vercel.app) · **Repo**: [github.com/isnendyankp/ikp-labs](https://github.com/isnendyankp/ikp-labs)

@@ -2,10 +2,10 @@
 
 ## Supported Versions
 
-| Version | Supported |
-|---------|-----------|
-| Latest (main) | ✅ |
-| Older branches | ❌ |
+| Version        | Supported |
+| -------------- | --------- |
+| Latest (main)  | ✅        |
+| Older branches | ❌        |
 
 Only the latest version on `main` receives security fixes.
 
@@ -13,7 +13,7 @@ Only the latest version on `main` receives security fixes.
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in IKP-Labs or the live application at [kameravue.com](https://kameravue.com), **please do not open a public GitHub issue.**
+If you discover a security vulnerability in IKP-Labs or the live application at [kameravue.vercel.app](https://kameravue.vercel.app), **please do not open a public GitHub issue.**
 
 ### How to Report
 
@@ -66,4 +66,4 @@ This project follows **Principle 7: Security by Default** from [`governance/prin
 ---
 
 **Contact**: <isnendyankp@gmail.com>
-**Live App**: [kameravue.com](https://kameravue.com)
+**Live App**: [kameravue.vercel.app](https://kameravue.vercel.app)
