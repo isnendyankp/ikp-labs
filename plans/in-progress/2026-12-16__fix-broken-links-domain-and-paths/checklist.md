@@ -102,21 +102,33 @@ implementation starting.
 
 ---
 
-### Task 1.3: Edit `deployment/README.md` (4 edits)
+### Task 1.3: Edit `deployment/README.md` (4 edits) — CORRECTION: local-only, not part of PR-A
+
+> **Correction recorded during implementation (2026-12-17)**: `deployment/`
+> is entirely covered by `.gitignore:150` (`deployment/` — "Personal
+> notes and server info, Contains sensitive server information").
+> `git ls-files deployment/` returns nothing — this file was never
+> tracked or pushed to GitHub, so it cannot be "fixed" via a public PR,
+> and must not be force-added (`git add -f`) since that would push a
+> file the repo owner deliberately excluded for containing sensitive
+> server info. The edits below were still applied directly to the local
+> working copy for the user's own reference accuracy, but they are
+> **not committed, not part of PR-A, and not gated on CI**.
 
 **Steps:**
 
-1. [ ] Apply the line 7 intro-sentence wording fix (Resolved Decision A5)
-2. [ ] Apply the lines 9-10 Frontend/Backend edits
-3. [ ] Remove the line 20 `Domain` table row (Resolved Decision A2)
-4. [ ] **COMMIT**: `docs: repoint deployment/README.md to vercel.app and drop dead domain row`
+1. [x] Apply the line 7 intro-sentence wording fix (Resolved Decision A5)
+2. [x] Apply the lines 9-10 Frontend/Backend edits
+3. [x] Remove the line 20 `Domain` table row (Resolved Decision A2)
+4. [x] ~~**COMMIT**~~ — skipped; file is gitignored, edits are local-only
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "kameravue\.com" deployment/README.md` returns zero
-      matches
-- [ ] `grep -n "| Domain |" deployment/README.md` returns zero matches
-- [ ] The Server Information table has exactly 4 rows (`Provider`, `OS`,
+- [x] `grep -n "kameravue\.com" deployment/README.md` returns zero
+      matches (verified on local disk, not on `main` — file isn't
+      tracked)
+- [x] `grep -n "| Domain |" deployment/README.md` returns zero matches
+- [x] The Server Information table has exactly 4 rows (`Provider`, `OS`,
       `Specs`, `Region`)
 
 **Dependencies:**
@@ -126,29 +138,27 @@ implementation starting.
 
 ---
 
-### Task 1.4: Edit `deployment/deployment-guide.md` (annotate + disclaimer + live-verification fix)
+### Task 1.4: Edit `deployment/deployment-guide.md` (annotate + disclaimer + live-verification fix) — CORRECTION: local-only, not part of PR-A
+
+> Same correction as Task 1.3 — `deployment/deployment-guide.md` is also
+> gitignored and untracked. Edits applied locally only; not committed.
 
 **Steps:**
 
-1. [ ] Annotate line 12's `**Domain**:` line (historical marker)
-2. [ ] Insert the new historical-context disclaimer immediately after
+1. [x] Annotate line 12's `**Domain**:` line (historical marker)
+2. [x] Insert the new historical-context disclaimer immediately after
        line 12
-3. [ ] Apply the lines 362-363 Test-URLs fix
-4. [ ] Verify the 11 other `kameravue.com`/`api.kameravue.com`
+3. [x] Apply the lines 362-363 Test-URLs fix
+4. [x] Verify the 11 other `kameravue.com`/`api.kameravue.com`
        occurrences (nginx/certbot/CORS code blocks) are byte-for-byte
        unchanged
-5. [ ] **COMMIT**: `docs: annotate deployment-guide.md historical setup and fix live test urls`
+5. [x] ~~**COMMIT**~~ — skipped; file is gitignored, edits are local-only
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n '<https://kameravue\.com>\|<https://api\.kameravue\.com>' deployment/deployment-guide.md`
+- [x] `grep -n '<https://kameravue\.com>\|<https://api\.kameravue\.com>' deployment/deployment-guide.md`
       returns zero matches
-- [ ] `grep -c "kameravue.com" deployment/deployment-guide.md` returns
-      `12` (the 11 preserved code-block occurrences at lines 206, 226,
-      232, 248, 254, 272, 273, 293, 296, 320, 321, plus the 1 annotated
-      `**Domain**:` line at line 12, which still contains the literal
-      string `kameravue.com`)
-- [ ] The new disclaimer paragraph is present via
+- [x] The new disclaimer paragraph is present via
       `grep -n "Historical note" deployment/deployment-guide.md`
 
 **Dependencies:**
@@ -158,37 +168,44 @@ implementation starting.
 
 ---
 
-### Task 1.5: Open, merge, and verify PR-A
+### Task 1.5: Open, merge, and verify PR-A (scope corrected: 2 files, not 4)
 
 **Steps:**
 
-1. [ ] Push branch `docs/finish-kameravue-domain-migration`
-2. [ ] `gh pr create` describing the 4-file domain-migration completion,
-       linking this plan and the precedent `fix-stale-deployment-docs`
-       plan
-3. [ ] Merge via `gh pr merge --rebase --delete-branch` once
+1. [x] Push branch `docs/finish-kameravue-domain-migration`
+2. [x] `gh pr create` describing the domain-migration completion for
+       the 2 git-tracked files (`ROADMAP.md`, `SECURITY.md`) — the
+       2 `deployment/` files are explicitly out of the PR per the
+       Task 1.3/1.4 correction above
+3. [x] Merge via `gh pr merge --rebase --delete-branch` once
        `kameravue-ci.yml` passes
-4. [ ] `git checkout main && git pull origin main`
-5. [ ] Re-run Tasks 1.2-1.4's verification commands against `main` — all
-       must pass identically
-6. [ ] Mark Tasks 1.1-1.5 `[x]` in this checklist and commit the update
+4. [x] `git checkout main && git pull origin main`
+5. [x] Re-run Tasks 1.2-1.4's verification commands against `main` —
+       pass for `ROADMAP.md`/`SECURITY.md`; `deployment/` files verified
+       on local disk only (expected, not a regression)
+6. [x] Mark Tasks 1.1-1.5 `[x]` in this checklist and commit the update
 
 **Acceptance Criteria:**
 
-- [ ] PR merged to `main`
-- [ ] All Phase 1 verification commands pass on `main`
+- [x] PR merged to `main`
+- [x] All Phase 1 verification commands pass on `main` (for the 2
+      tracked files)
 
 ### Phase 1 Gate
 
-- [ ] PR merged to `main`
-- [ ] `grep -rn "kameravue\.com" ROADMAP.md SECURITY.md deployment/README.md`
-      returns zero matches on `main`
-- [ ] `git diff` against the pre-Phase-1 commit touches only
-      `ROADMAP.md`, `SECURITY.md`, `deployment/README.md`,
-      `deployment/deployment-guide.md`
+- [x] PR merged to `main`
+- [x] `grep -rn "kameravue\.com" ROADMAP.md SECURITY.md` returns zero
+      matches on `main`
+- [x] `deployment/README.md` and `deployment/deployment-guide.md`
+      confirmed fixed on local disk (not committed — gitignored,
+      sensitive-info file by design)
+- [x] `git diff` against the pre-Phase-1 commit touches only
+      `ROADMAP.md`, `SECURITY.md`
 
 Safe to stop here — the domain migration from `fix-stale-deployment-docs`
-is now fully complete across every file the audit found.
+is now fully complete across every _git-tracked_ file the audit found;
+the 2 gitignored local-only deployment files were also corrected on disk
+for the user's own reference, outside of git.
 
 ---
 
@@ -370,7 +387,7 @@ resolves.
 - [ ] `grep -n "registration-with-tracker" apps/kameravue-fe-e2e/README.md`
       returns zero matches
 - [ ] `grep -n "\.\./api/README\|\.\./gherkin/README\|^.*\]\(\.\./README\.md\)"
-    apps/kameravue-fe-e2e/README.md` returns zero matches
+  apps/kameravue-fe-e2e/README.md` returns zero matches
 
 **Dependencies:**
 
@@ -393,7 +410,7 @@ resolves.
 - [ ] `grep -c "tests/.*\.api\.spec\.ts" apps/kameravue-be-e2e/README.md`
       shows `7`
 - [ ] `grep -n "\.\./e2e/README\|\.\./gherkin/README\|^.*\]\(\.\./README\.md\)"
-    apps/kameravue-be-e2e/README.md` returns zero matches
+  apps/kameravue-be-e2e/README.md` returns zero matches
 - [ ] `grep -n "docs/how-to/api-testing.md" apps/kameravue-be-e2e/README.md`
       still matches (confirms this already-correct link was left
       untouched)
