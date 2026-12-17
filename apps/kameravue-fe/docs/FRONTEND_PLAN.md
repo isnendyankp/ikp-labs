@@ -836,10 +836,10 @@ export default defineConfig({
 
 ## 🔗 Related Documents
 
-- [`backend/docs/BACKEND_PLAN.md`](../../backend/docs/BACKEND_PLAN.md) - Backend development progress
-- [`backend/docs/TESTING_STEP_5.3.md`](../../backend/docs/TESTING_STEP_5.3.md) - Registration testing results (completed)
-- [`backend/docs/TESTING_STEP_5.4.md`](../../backend/docs/TESTING_STEP_5.4.md) - Login testing results (in progress)
-- [`README.md`](../../README.md) - Project overview
+- [`kameravue-be/docs/BACKEND_PLAN.md`](../../kameravue-be/docs/BACKEND_PLAN.md) - Backend development progress
+- [`kameravue-be/docs/TESTING_STEP_5.3.md`](../../kameravue-be/docs/TESTING_STEP_5.3.md) - Registration testing results (completed)
+- [`kameravue-be/docs/TESTING_STEP_5.4.md`](../../kameravue-be/docs/TESTING_STEP_5.4.md) - Login testing results (in progress)
+- [`README.md`](../../../README.md) - Project overview
 
 ---
 
