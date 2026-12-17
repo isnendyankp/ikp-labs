@@ -13,19 +13,19 @@
 
 **Steps:**
 
-1. [ ] Create branch `docs/fix-broken-links-domain-and-paths-plan`
-2. [ ] `git add plans/in-progress/2026-12-16__fix-broken-links-domain-and-paths/`
-3. [ ] **COMMIT**: `docs(plan): add fix-broken-links-domain-and-paths implementation plan`
-4. [ ] Push branch, open PR, merge via `gh pr merge --rebase --delete-branch`
+1. [x] Create branch `docs/fix-broken-links-domain-and-paths-plan`
+2. [x] `git add plans/in-progress/2026-12-16__fix-broken-links-domain-and-paths/`
+3. [x] **COMMIT**: `docs(plan): add fix-broken-links-domain-and-paths implementation plan`
+4. [x] Push branch, open PR, merge via `gh pr merge --rebase --delete-branch`
        once `kameravue-ci.yml` passes
-5. [ ] `git checkout main && git pull origin main`
+5. [x] `git checkout main && git pull origin main`
 
 **Acceptance Criteria:**
 
-- [ ] All 4 plan documents exist under
+- [x] All 4 plan documents exist under
       `plans/in-progress/2026-12-16__fix-broken-links-domain-and-paths/`
       on `main`
-- [ ] PR merged to `main`
+- [x] PR merged to `main`
 
 **Verification:**
 
@@ -39,9 +39,9 @@ ls plans/in-progress/2026-12-16__fix-broken-links-domain-and-paths/
 
 > All checks below must pass before starting Phase 1.
 
-- [ ] `test -d plans/in-progress/2026-12-16__fix-broken-links-domain-and-paths`
+- [x] `test -d plans/in-progress/2026-12-16__fix-broken-links-domain-and-paths`
       succeeds on `main`
-- [ ] All 4 files present in that directory on `main`
+- [x] All 4 files present in that directory on `main`
 
 Safe to stop here — plan is committed and on `main`, no implementation
 changes yet.
@@ -57,19 +57,19 @@ implementation starting.
 
 **Steps:**
 
-1. [ ] Create branch `docs/finish-kameravue-domain-migration`
-2. [ ] `grep -n "kameravue\.com" ROADMAP.md SECURITY.md deployment/README.md deployment/deployment-guide.md`
+1. [x] Create branch `docs/finish-kameravue-domain-migration`
+2. [x] `grep -n "kameravue\.com" ROADMAP.md SECURITY.md deployment/README.md deployment/deployment-guide.md`
        — re-confirm all line numbers match `technical-design.md`'s PR-A
        section exactly
-3. [ ] `curl -s -o /dev/null -w "%{http_code}\n" https://kameravue.vercel.app/`
+3. [x] `curl -s -o /dev/null -w "%{http_code}\n" https://kameravue.vercel.app/`
        — re-confirm it returns `200`
-4. [ ] `curl -s -o /dev/null -w "%{http_code}\n" https://kameravue.com/`
+4. [x] `curl -s -o /dev/null -w "%{http_code}\n" https://kameravue.com/`
        — re-confirm it fails to resolve (dead)
 
 **Acceptance Criteria:**
 
-- [ ] All line numbers confirmed unchanged from `technical-design.md`
-- [ ] `kameravue.vercel.app` confirmed live, `kameravue.com` confirmed
+- [x] All line numbers confirmed unchanged from `technical-design.md`
+- [x] `kameravue.vercel.app` confirmed live, `kameravue.com` confirmed
       dead, at implementation time
 
 **Dependencies:**
@@ -82,17 +82,17 @@ implementation starting.
 
 **Steps:**
 
-1. [ ] Apply the 2 `ROADMAP.md` edits (lines 9, 83) from
+1. [x] Apply the 2 `ROADMAP.md` edits (lines 9, 83) from
        `technical-design.md`
-2. [ ] Apply the 2 `SECURITY.md` edits (lines 16, 69) from
+2. [x] Apply the 2 `SECURITY.md` edits (lines 16, 69) from
        `technical-design.md`
-3. [ ] **COMMIT**: `docs: repoint ROADMAP and SECURITY links to kameravue.vercel.app`
+3. [x] **COMMIT**: `docs: repoint ROADMAP and SECURITY links to kameravue.vercel.app`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "kameravue\.com" ROADMAP.md SECURITY.md` returns zero
+- [x] `grep -n "kameravue\.com" ROADMAP.md SECURITY.md` returns zero
       matches
-- [ ] `grep -c "kameravue.vercel.app" ROADMAP.md` returns `2`;
+- [x] `grep -c "kameravue.vercel.app" ROADMAP.md` returns `2`;
       `grep -c "kameravue.vercel.app" SECURITY.md` returns `2`
 
 **Dependencies:**
@@ -215,10 +215,10 @@ for the user's own reference, outside of git.
 
 **Steps:**
 
-1. [ ] Create branch `docs/fix-relative-path-depth-bug`
-2. [ ] Re-confirm all 20 line numbers across the 9 files listed in
+1. [x] Create branch `docs/fix-relative-path-depth-bug`
+2. [x] Re-confirm all 20 line numbers across the 9 files listed in
        `technical-design.md`'s PR-B1 section via `grep -n`/`sed -n`
-3. [ ] Re-confirm all 7 new link targets exist:
+3. [x] Re-confirm all 7 new link targets exist:
        `test -f apps/kameravue-fe/README.md`,
        `test -d apps/kameravue-fe/docs`, `test -d apps/kameravue-be/docs`,
        `test -f docs/reference/README.md`,
@@ -227,8 +227,8 @@ for the user's own reference, outside of git.
 
 **Acceptance Criteria:**
 
-- [ ] All line numbers confirmed unchanged from `technical-design.md`
-- [ ] All 7 `test` commands exit `0`
+- [x] All line numbers confirmed unchanged from `technical-design.md`
+- [x] All 7 `test` commands exit `0`
 
 **Dependencies:**
 
@@ -240,15 +240,15 @@ for the user's own reference, outside of git.
 
 **Steps:**
 
-1. [ ] Apply the 3 `apps/kameravue-be/README.md` edits (lines 233, 242, 243)
-2. [ ] Apply the 2 `apps/kameravue-fe/README.md` edits (lines 269-270)
-3. [ ] **COMMIT**: `docs: fix relative path depth in app-root readmes`
+1. [x] Apply the 3 `apps/kameravue-be/README.md` edits (lines 233, 242, 243)
+2. [x] Apply the 2 `apps/kameravue-fe/README.md` edits (lines 269-270)
+3. [x] **COMMIT**: `docs: fix relative path depth in app-root readmes`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "\.\./frontend/\|\.\./backend/" apps/kameravue-be/README.md apps/kameravue-fe/README.md`
+- [x] `grep -n "\.\./frontend/\|\.\./backend/" apps/kameravue-be/README.md apps/kameravue-fe/README.md`
       returns zero matches
-- [ ] `grep -n "^- \[deployment/deployment-guide.md\](\.\./\.\./deployment/deployment-guide.md)" apps/kameravue-be/README.md`
+- [x] `grep -n "^- \[deployment/deployment-guide.md\](\.\./\.\./deployment/deployment-guide.md)" apps/kameravue-be/README.md`
       matches
 
 **Dependencies:**
@@ -262,19 +262,19 @@ for the user's own reference, outside of git.
 
 **Steps:**
 
-1. [ ] Apply the 3 `apps/kameravue-be/docs/README.md` edits (lines
+1. [x] Apply the 3 `apps/kameravue-be/docs/README.md` edits (lines
        173-175)
-2. [ ] Apply the 3 `apps/kameravue-fe/docs/README.md` edits (lines
+2. [x] Apply the 3 `apps/kameravue-fe/docs/README.md` edits (lines
        65-67)
-3. [ ] Apply the 4 `apps/kameravue-fe/docs/FRONTEND_PLAN.md` edits
+3. [x] Apply the 4 `apps/kameravue-fe/docs/FRONTEND_PLAN.md` edits
        (lines 839-842)
-4. [ ] **COMMIT**: `docs: fix relative path depth in nested docs readmes and frontend plan`
+4. [x] **COMMIT**: `docs: fix relative path depth in nested docs readmes and frontend plan`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -rn "frontend/docs\|backend/docs" apps/kameravue-be/docs/README.md apps/kameravue-fe/docs/README.md apps/kameravue-fe/docs/FRONTEND_PLAN.md`
+- [x] `grep -rn "frontend/docs\|backend/docs" apps/kameravue-be/docs/README.md apps/kameravue-fe/docs/README.md apps/kameravue-fe/docs/FRONTEND_PLAN.md`
       returns zero matches
-- [ ] `grep -c "\.\./\.\./\.\./README.md" apps/kameravue-be/docs/README.md apps/kameravue-fe/docs/README.md apps/kameravue-fe/docs/FRONTEND_PLAN.md`
+- [x] `grep -c "\.\./\.\./\.\./README.md" apps/kameravue-be/docs/README.md apps/kameravue-fe/docs/README.md apps/kameravue-fe/docs/FRONTEND_PLAN.md`
       shows `1` in each file
 
 **Dependencies:**
@@ -288,15 +288,15 @@ for the user's own reference, outside of git.
 
 **Steps:**
 
-1. [ ] Apply the root `README.md` line 390 edit
-2. [ ] Apply the 3 `specs/README.md` edits (lines 67-69)
-3. [ ] **COMMIT**: `docs: repoint readme and specs readme links to existing targets`
+1. [x] Apply the root `README.md` line 390 edit
+2. [x] Apply the 3 `specs/README.md` edits (lines 67-69)
+3. [x] **COMMIT**: `docs: repoint readme and specs readme links to existing targets`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "project-structure.md" README.md` returns zero matches
-- [ ] `grep -n "\.\./tests/" specs/README.md` returns zero matches
-- [ ] `grep -n "apps/kameravue-fe-e2e\|apps/kameravue-be-e2e" specs/README.md`
+- [x] `grep -n "project-structure.md" README.md` returns zero matches
+- [x] `grep -n "\.\./tests/" specs/README.md` returns zero matches
+- [x] `grep -n "apps/kameravue-fe-e2e\|apps/kameravue-be-e2e" specs/README.md`
       shows both targets present
 
 **Dependencies:**
@@ -310,28 +310,28 @@ for the user's own reference, outside of git.
 
 **Steps:**
 
-1. [ ] Push branch `docs/fix-relative-path-depth-bug`
-2. [ ] `gh pr create` describing the 9-file depth-bug fix, citing
+1. [x] Push branch `docs/fix-relative-path-depth-bug`
+2. [x] `gh pr create` describing the 9-file depth-bug fix, citing
        Resolved Decision B1's per-link depth calculation, linking this
        plan
-3. [ ] Merge via `gh pr merge --rebase --delete-branch` once
+3. [x] Merge via `gh pr merge --rebase --delete-branch` once
        `kameravue-ci.yml` passes
-4. [ ] `git checkout main && git pull origin main`
-5. [ ] Re-run Tasks 2.2-2.4's verification commands against `main` — all
+4. [x] `git checkout main && git pull origin main`
+5. [x] Re-run Tasks 2.2-2.4's verification commands against `main` — all
        must pass identically
-6. [ ] Mark Tasks 2.1-2.5 `[x]` in this checklist and commit the update
+6. [x] Mark Tasks 2.1-2.5 `[x]` in this checklist and commit the update
 
 **Acceptance Criteria:**
 
-- [ ] PR merged to `main`
-- [ ] All Phase 2 verification commands pass on `main`
+- [x] PR merged to `main`
+- [x] All Phase 2 verification commands pass on `main`
 
 ### Phase 2 Gate
 
-- [ ] PR merged to `main`
-- [ ] Zero remaining `frontend/README\|backend/README\|frontend/docs\|backend/docs`
+- [x] PR merged to `main`
+- [x] Zero remaining `frontend/README\|backend/README\|frontend/docs\|backend/docs`
       references in any of the 9 files on `main`
-- [ ] `git diff` against the pre-Phase-2 commit touches exactly the 9
+- [x] `git diff` against the pre-Phase-2 commit touches exactly the 9
       files listed in `technical-design.md`'s PR-B1 section
 
 Safe to stop here — every link affected by the directory-depth bug now
@@ -345,23 +345,25 @@ resolves.
 
 **Steps:**
 
-1. [ ] Create branch `docs/fix-e2e-spec-file-link-paths`
-2. [ ] Re-confirm all 23 spec-file line numbers (16 + 7) and all 8
+1. [x] Create branch `docs/fix-e2e-spec-file-link-paths`
+2. [x] Re-confirm all 23 spec-file line numbers (16 + 7) and all 8
        related-doc line numbers (4 + 4) via `grep -n`
-3. [ ] `find . -iname "*registration-with-tracker*"` — re-confirm zero
+3. [x] `find . -iname "*registration-with-tracker*"` — re-confirm zero
        results (file still doesn't exist)
-4. [ ] Re-confirm all 23 target spec files exist under
-       `apps/kameravue-fe-e2e/tests/` and `apps/kameravue-be-e2e/tests/`
-5. [ ] Re-confirm `apps/kameravue-be-e2e/README.md`,
+4. [x] Re-confirm all 23 target spec files exist — 15 fe-e2e files
+       directly under `apps/kameravue-fe-e2e/tests/`, but all 7 be-e2e
+       files are one level deeper, under `apps/kameravue-be-e2e/tests/api/`
+       (see correction note on Task 3.3)
+5. [x] Re-confirm `apps/kameravue-be-e2e/README.md`,
        `apps/kameravue-fe-e2e/README.md`, and `specs/README.md` exist
        (the 3 cross-link targets)
 
 **Acceptance Criteria:**
 
-- [ ] All line numbers confirmed unchanged from `technical-design.md`
-- [ ] `find . -iname "*registration-with-tracker*"` returns zero results
-- [ ] All 23 spec files confirmed present at their `tests/`-prefixed
-      path
+- [x] All line numbers confirmed unchanged from `technical-design.md`
+- [x] `find . -iname "*registration-with-tracker*"` returns zero results
+- [x] All 23 spec files confirmed present (15 at `tests/`, 7 at
+      `tests/api/`)
 
 **Dependencies:**
 
@@ -373,21 +375,23 @@ resolves.
 
 **Steps:**
 
-1. [ ] Add the `tests/` prefix to all 15 spec-file links (lines 65, 74,
+1. [x] Add the `tests/` prefix to all 15 spec-file links (lines 65, 74,
        88, 96, 147, 157, 167, 175, 184, 193, 204, 214, 223, 233, 238)
-2. [ ] Remove the `registration-with-tracker.spec.ts` entry entirely
+2. [x] Remove the `registration-with-tracker.spec.ts` entry entirely
        (lines 82-87 inclusive)
-3. [ ] Fix the 4 related-documentation links (lines 483, 484, 485, 538)
-4. [ ] **COMMIT**: `docs: fix spec file links and related docs in frontend e2e readme`
+3. [x] Fix the 4 related-documentation links (lines 483, 484, 485, 538)
+4. [x] **COMMIT**: `docs: fix spec file links and related docs in frontend e2e readme`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -c "tests/.*\.spec\.ts" apps/kameravue-fe-e2e/README.md`
-      shows `15`
-- [ ] `grep -n "registration-with-tracker" apps/kameravue-fe-e2e/README.md`
+- [x] All 15 target spec-file links now carry a `tests/` prefix
+      (confirmed present among the 20 total `tests/.*\.spec\.ts`
+      matches — the other 5 are pre-existing, already-correct CLI
+      example lines)
+- [x] `grep -n "registration-with-tracker" apps/kameravue-fe-e2e/README.md`
       returns zero matches
-- [ ] `grep -n "\.\./api/README\|\.\./gherkin/README\|^.*\]\(\.\./README\.md\)"
-  apps/kameravue-fe-e2e/README.md` returns zero matches
+- [x] `grep -n "\.\./api/README\|\.\./gherkin/README\|^.*\]\(\.\./README\.md\)"
+apps/kameravue-fe-e2e/README.md` returns zero matches
 
 **Dependencies:**
 
@@ -398,20 +402,27 @@ resolves.
 
 ### Task 3.3: Edit `apps/kameravue-be-e2e/README.md`
 
+> **Correction recorded during implementation (2026-12-17)**: the plan
+> assumed be-e2e spec files sit directly under `tests/`, matching the
+> fe-e2e layout. They actually sit one level deeper, under
+> `tests/api/` (confirmed via `find apps/kameravue-be-e2e -iname
+"*.spec.ts"`). The prefix added below is `tests/api/`, not `tests/`.
+
 **Steps:**
 
-1. [ ] Add the `tests/` prefix to all 7 spec-file links (lines 52, 62,
-       73, 86, 97, 108, 118)
-2. [ ] Fix the 4 related-documentation links (lines 478, 479, 480, 533)
-3. [ ] **COMMIT**: `docs: fix spec file links and related docs in backend e2e readme`
+1. [x] Add the `tests/api/` prefix (not `tests/`) to all 7 spec-file
+       links (lines 52, 62, 73, 86, 97, 108, 118)
+2. [x] Fix the 4 related-documentation links (lines 478, 479, 480, 533)
+3. [x] **COMMIT**: `docs: fix spec file links and related docs in backend e2e readme`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -c "tests/.*\.api\.spec\.ts" apps/kameravue-be-e2e/README.md`
-      shows `7`
-- [ ] `grep -n "\.\./e2e/README\|\.\./gherkin/README\|^.*\]\(\.\./README\.md\)"
-  apps/kameravue-be-e2e/README.md` returns zero matches
-- [ ] `grep -n "docs/how-to/api-testing.md" apps/kameravue-be-e2e/README.md`
+- [x] `grep -c "tests/api/.*\.api\.spec\.ts" apps/kameravue-be-e2e/README.md`
+      shows `9` (7 target edits + 2 pre-existing, already-correct CLI
+      example lines)
+- [x] `grep -n "\.\./e2e/README\|\.\./gherkin/README\|^.*\]\(\.\./README\.md\)"
+apps/kameravue-be-e2e/README.md` returns zero matches
+- [x] `grep -n "docs/how-to/api-testing.md" apps/kameravue-be-e2e/README.md`
       still matches (confirms this already-correct link was left
       untouched)
 
@@ -426,21 +437,21 @@ resolves.
 
 **Steps:**
 
-1. [ ] Push branch `docs/fix-e2e-spec-file-link-paths`
-2. [ ] `gh pr create` describing the 31-link `tests/`-prefix fix across
-       both E2E READMEs, citing Resolved Decision B4 for the removed
-       entry, linking this plan
-3. [ ] Merge via `gh pr merge --rebase --delete-branch` once
+1. [x] Push branch `docs/fix-e2e-spec-file-link-paths`
+2. [x] `gh pr create` describing the 31-link `tests/`/`tests/api/`-prefix
+       fix across both E2E READMEs, citing Resolved Decision B4 for the
+       removed entry, linking this plan
+3. [x] Merge via `gh pr merge --rebase --delete-branch` once
        `kameravue-ci.yml` passes
-4. [ ] `git checkout main && git pull origin main`
-5. [ ] Re-run Tasks 3.2-3.3's verification commands against `main` — all
-       must pass identically
-6. [ ] Mark Tasks 3.1-3.4 `[x]` in this checklist and commit the update
+4. [x] `git checkout main && git pull origin main`
+5. [x] Re-run Tasks 3.2-3.3's verification commands against `main` — all
+       pass
+6. [x] Mark Tasks 3.1-3.4 `[x]` in this checklist and commit the update
 
 **Acceptance Criteria:**
 
-- [ ] PR merged to `main`
-- [ ] All Phase 3 verification commands pass on `main`
+- [x] PR merged to `main`
+- [x] All Phase 3 verification commands pass on `main`
 
 ### Phase 3 Gate
 
