@@ -40,7 +40,7 @@ export const getUserFromToken = (): AuthUser | null => {
 
     return {
       email: payload.sub,
-      fullName: payload.fullName
+      fullName: payload.fullName,
     };
   } catch (error) {
     console.error('Failed to decode token:', error);
@@ -207,4 +207,4 @@ Click the logout button - you should be redirected to `/login` and unable to acc
 ## See Also
 
 - [Home Page Feature Spec](../../specs/authentication/home-page.feature) - Gherkin scenarios
-- [E2E Auth Flow Tests](../../tests/e2e/auth-flow.spec.ts) - Playwright test implementation
+- [E2E Auth Flow Tests](../../apps/kameravue-fe-e2e/tests/auth-flow.spec.ts) - Playwright test implementation
