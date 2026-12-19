@@ -1,7 +1,16 @@
 # Fix Broken Links: Part C1 (Miscategorized Paths) and Part C2 (Retroactive Docs)
 
-**Status**: 🏗️ **IN PROGRESS**
-**Created**: 2026-12-19
+**Status**: ✅ **COMPLETED**
+**Created**: 2026-12-19, **Completed**: 2026-12-19
+
+## Outcome
+
+All 4 implementation PRs merged to `main`: PR-C1 (#382), PR-C2a (#383), PR-C2b
+(#384), PR-C2c (#385). Plan-setup PR #381 and this archival PR close out the
+lifecycle. No scope corrections were needed during implementation — every
+grounding fact in `technical-design.md` held unchanged through to merge, and
+all `grep`/`test` verification commands passed on the first try on `main`
+after each PR.
 
 ## Summary
 
