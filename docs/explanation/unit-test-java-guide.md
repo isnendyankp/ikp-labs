@@ -219,22 +219,22 @@ private JwtUtil jwtUtil;  // ← Token generator palsu
 ### File Structure
 
 ```text
-backend/ikp-labs-api/
+apps/kameravue-be/ikp-labs-api/
 ├── src/main/java/
-│   └── com/registrationform/api/
+│   └── com/ikplabs/api/
 │       ├── controller/
 │       ├── service/
 │       │   └── AuthService.java         ← Code yang mau di-test
 │       └── repository/
 └── src/test/java/
-    └── com/registrationform/api/
+    └── com/ikplabs/api/
         └── service/
             └── AuthServiceTest.java     ← Unit test file
 ```
 
 ### Test Cases yang Sudah Dibuat
 
-File: [`AuthServiceTest.java`](../../backend/ikp-labs-api/src/test/java/com/registrationform/api/service/AuthServiceTest.java)
+File: [`AuthServiceTest.java`](../../apps/kameravue-be/ikp-labs-api/src/test/java/com/ikplabs/api/service/AuthServiceTest.java)
 
 #### Test 1: Login dengan Valid Credentials ✅
 
@@ -369,7 +369,7 @@ Atau:
 -------------------------------------------------------
  T E S T S
 -------------------------------------------------------
-Running com.registrationform.api.service.AuthServiceTest
+Running com.ikplabs.api.service.AuthServiceTest
 
 ✅ Test 1 PASSED: Login dengan valid credentials berhasil!
 ✅ Test 2 PASSED: Login dengan email tidak ada throw exception!
@@ -390,7 +390,7 @@ Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
 -------------------------------------------------------
  T E S T S
 -------------------------------------------------------
-Running com.registrationform.api.service.AuthServiceTest
+Running com.ikplabs.api.service.AuthServiceTest
 
 ❌ Test 1 FAILED: Expected token but got null!
 
@@ -803,7 +803,7 @@ mvn clean test jacoco:report
 ### 1. Run Test yang Sudah Dibuat
 
 ```bash
-cd backend/ikp-labs-api
+cd apps/kameravue-be/ikp-labs-api
 mvn test -Dtest=AuthServiceTest
 ```
 
