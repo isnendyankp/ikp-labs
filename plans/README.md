@@ -386,7 +386,12 @@ done/
 │   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
-└── 2026-12-16__fix-broken-links-domain-and-paths/
+├── 2026-12-16__fix-broken-links-domain-and-paths/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+└── 2026-12-19__fix-broken-links-part-c1-c2/
     ├── README.md
     ├── requirements.md
     ├── technical-design.md
@@ -539,8 +544,9 @@ For **permanent** documentation, see:
 
 ## 📊 Quick Stats
 
-**Completed Projects**: 63
+**Completed Projects**: 64
 
+- Fix Broken Links: Part C1 (Miscategorized Paths) and Part C2 (Retroactive Docs) (Dec 19, 2026)
 - Fix Broken Links: Domain Migration and Relative-Path Bugs (Dec 17, 2026)
 - Backfill plans/README.md Done Index (Dec 12, 2026)
 - Fix Stale Deployment Docs (Vercel Migration) (Dec 5, 2026)
