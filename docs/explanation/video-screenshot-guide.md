@@ -163,18 +163,18 @@ Explicitly capture screenshots in your test:
 // Full page screenshot
 await page.screenshot({
   path: 'screenshots/registration-page.png',
-  fullPage: true
+  fullPage: true,
 });
 
 // Viewport only (visible area)
 await page.screenshot({
   path: 'screenshots/above-fold.png',
-  fullPage: false
+  fullPage: false,
 });
 
 // Element screenshot
 await page.locator('form').screenshot({
-  path: 'screenshots/form-only.png'
+  path: 'screenshots/form-only.png',
 });
 ```
 
@@ -187,7 +187,7 @@ Captures entire scrollable page content:
 ```typescript
 await page.screenshot({
   path: 'full-page.png',
-  fullPage: true
+  fullPage: true,
 });
 ```
 
@@ -198,7 +198,7 @@ Captures only visible area (above the fold):
 ```typescript
 await page.screenshot({
   path: 'viewport.png',
-  fullPage: false
+  fullPage: false,
 });
 ```
 
@@ -209,7 +209,7 @@ Captures specific element only:
 ```typescript
 const element = page.locator('.error-message');
 await element.screenshot({
-  path: 'error-message.png'
+  path: 'error-message.png',
 });
 ```
 
@@ -224,8 +224,8 @@ await page.screenshot({
     x: 0,
     y: 0,
     width: 800,
-    height: 600
-  }
+    height: 600,
+  },
 });
 ```
 
@@ -258,7 +258,7 @@ npx playwright test demo-screenshot-capture --ui
 
 ### Current Playwright Configuration
 
-Location: [`playwright.config.ts`](../../playwright.config.ts)
+Location: [`playwright.config.ts`](../../apps/kameravue-fe-e2e/playwright.config.ts)
 
 ```typescript
 export default defineConfig({
@@ -269,13 +269,13 @@ export default defineConfig({
     // Screenshot settings
     screenshot: {
       mode: 'only-on-failure',
-      fullPage: true
+      fullPage: true,
     },
 
     // Video settings
     video: {
       mode: 'retain-on-failure',
-      size: { width: 1280, height: 720 }
+      size: { width: 1280, height: 720 },
     },
 
     // Viewport size (matches video)
@@ -287,14 +287,18 @@ export default defineConfig({
 ### Override in Test File
 
 ```typescript
-test.describe('My Tests', {
-  use: {
-    video: 'on',           // Force video for this suite
-    screenshot: 'on',      // Always capture screenshots
+test.describe(
+  'My Tests',
+  {
+    use: {
+      video: 'on', // Force video for this suite
+      screenshot: 'on', // Always capture screenshots
+    },
+  },
+  () => {
+    // Your tests here
   }
-}, () => {
-  // Your tests here
-});
+);
 ```
 
 ---
@@ -303,7 +307,7 @@ test.describe('My Tests', {
 
 ### 1. Video Recording Demo
 
-File: [`tests/e2e/demo-video-recording.spec.ts`](../../tests/e2e/demo-video-recording.spec.ts)
+File: [`tests/e2e/demo-video-recording.spec.ts`](../../apps/kameravue-fe-e2e/tests/demo-video-recording.spec.ts)
 
 **Scenarios:**
 
@@ -318,7 +322,7 @@ npx playwright test demo-video-recording --project=chromium
 
 ### 2. Screenshot Capture Demo
 
-File: [`tests/e2e/demo-screenshot-capture.spec.ts`](../../tests/e2e/demo-screenshot-capture.spec.ts)
+File: [`tests/e2e/demo-screenshot-capture.spec.ts`](../../apps/kameravue-fe-e2e/tests/demo-screenshot-capture.spec.ts)
 
 **Examples:**
 
@@ -379,15 +383,9 @@ npx playwright test demo-screenshot-capture --project=chromium
 
 ```typescript
 // Good naming (descriptive + timestamp)
-`1-registration-empty-${timestamp}.png`
-`compare-before-${timestamp}.png`
-`element-error-message-${timestamp}.png`
-`mobile-view-${timestamp}.png`
-
+`1-registration-empty-${timestamp}.png``compare-before-${timestamp}.png``element-error-message-${timestamp}.png``mobile-view-${timestamp}.png`
 // Bad naming (not descriptive)
-`screenshot1.png`
-`test.png`
-`image.png`
+`screenshot1.png``test.png``image.png`;
 ```
 
 ---
@@ -485,7 +483,7 @@ await page.screenshot({
   path: 'screenshot.jpg',
   type: 'jpeg',
   quality: 80, // 0-100
-  fullPage: false
+  fullPage: false,
 });
 ```
 
