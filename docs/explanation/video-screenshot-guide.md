@@ -549,8 +549,8 @@ npx playwright show-report
 
 ## Related Documentation
 
-- [E2E Testing Guide](./e2e-testing-guide.md)
-- [MCP Playwright Setup](../setup/mcp-playwright-setup.md)
+- [E2E Testing Guide](../how-to/run-e2e-tests.md)
+- [MCP Playwright Setup](../tutorials/mcp-playwright-setup.md)
 
 ## Last Updated
 
