@@ -82,23 +82,27 @@ RegistrationForm/
 
 ### Mode Video
 
-| Mode | Deskripsi | Kapan Digunakan |
-|------|-----------|-----------------|
-| `'on'` | Selalu rekam | Demo, tutorial, portfolio |
+| Mode                  | Deskripsi               | Kapan Digunakan                  |
+| --------------------- | ----------------------- | -------------------------------- |
+| `'on'`                | Selalu rekam            | Demo, tutorial, portfolio        |
 | `'retain-on-failure'` | Hanya simpan yang gagal | Testing, debugging (REKOMENDASI) |
-| `'off'` | Tidak rekam | Performance testing |
+| `'off'`               | Tidak rekam             | Performance testing              |
 
 ### Override Video Mode
 
 ```typescript
 // Paksa rekam video meskipun test berhasil
-test.describe('My Demo', {
-  use: { video: 'on' }
-}, () => {
-  test('demo test', async ({ page }) => {
-    // Video akan selalu tersimpan
-  });
-});
+test.describe(
+  'My Demo',
+  {
+    use: { video: 'on' },
+  },
+  () => {
+    test('demo test', async ({ page }) => {
+      // Video akan selalu tersimpan
+    });
+  }
+);
 ```
 
 ### Lihat Video
@@ -137,24 +141,24 @@ test('my test', async ({ page }) => {
   // Screenshot full page
   await page.screenshot({
     path: 'test-results/artifacts/screenshots/registration.png',
-    fullPage: true
+    fullPage: true,
   });
 
   // Screenshot element saja
   await page.locator('form').screenshot({
-    path: 'test-results/artifacts/screenshots/form.png'
+    path: 'test-results/artifacts/screenshots/form.png',
   });
 });
 ```
 
 ### Tipe Screenshot
 
-| Tipe | Kode | Kapan Digunakan |
-|------|------|-----------------|
-| **Full Page** | `fullPage: true` | Dokumentasi, bug report |
-| **Viewport** | `fullPage: false` | Above-the-fold testing |
-| **Element** | `element.screenshot()` | Component testing |
-| **Custom Area** | `clip: {x, y, w, h}` | Specific region |
+| Tipe            | Kode                   | Kapan Digunakan         |
+| --------------- | ---------------------- | ----------------------- |
+| **Full Page**   | `fullPage: true`       | Dokumentasi, bug report |
+| **Viewport**    | `fullPage: false`      | Above-the-fold testing  |
+| **Element**     | `element.screenshot()` | Component testing       |
+| **Custom Area** | `clip: {x, y, w, h}`   | Specific region         |
 
 ---
 
@@ -318,7 +322,7 @@ test('My Custom Test with Video', async ({ page }) => {
 
   // Screenshot manual
   await page.screenshot({
-    path: 'test-results/artifacts/screenshots/my-test.png'
+    path: 'test-results/artifacts/screenshots/my-test.png',
   });
 
   await page.click('button[type="submit"]');
@@ -381,7 +385,7 @@ await page.screenshot({
   path: 'screenshot.jpg',
   type: 'jpeg',
   quality: 80, // 0-100
-  fullPage: false // viewport only
+  fullPage: false, // viewport only
 });
 ```
 
@@ -392,8 +396,8 @@ await page.screenshot({
 Untuk panduan lengkap, baca:
 
 - **[Video & Screenshot Guide](./video-screenshot-guide.md)** - Complete documentation
-- **[MCP Playwright Setup](../setup/mcp-playwright-setup.md)** - MCP configuration
-- **[E2E Testing Guide](./e2e-testing-guide.md)** - General E2E testing
+- **[MCP Playwright Setup](../tutorials/mcp-playwright-setup.md)** - MCP configuration
+- **[E2E Testing Guide](../how-to/run-e2e-tests.md)** - General E2E testing
 
 ---
 
