@@ -656,6 +656,6 @@ Query reduction: **96%** (from 25 queries → 1 query per page)
 ## Related Documentation
 
 - [Authentication Architecture](../explanation/authentication-architecture.md) - Understand JWT flow
-- [How to Add API Endpoint](../how-to/add-api-endpoint.md) - Extend the API
+- How to Add API Endpoint (🔜 planned) - Extend the API
 - [Database Schema](./database-schema.md) - Database structure reference
 - [Gallery Sorting E2E Tests](./test-scenarios/e2e-gallery-scenarios.md) - Test scenarios reference
