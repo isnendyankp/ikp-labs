@@ -179,7 +179,7 @@ Test users are defined in `tests/fixtures/test-users.ts`:
 export const testUsers = {
   validUser: {
     email: 'testuser123@example.com',
-    password: 'TestPass123!'
+    password: 'TestPass123!',
   },
   // ... other test users
 };
@@ -300,6 +300,6 @@ See [MCP Playwright documentation](https://executeautomation.github.io/mcp-playw
 
 ## Next Steps
 
-- [Add New API Endpoint](./add-api-endpoint.md) - Extend backend functionality
-- [Setup Database](./setup-database.md) - Configure PostgreSQL
+- Add New API Endpoint (🔜 planned) - Extend backend functionality
+- Setup Database (🔜 planned) - Configure PostgreSQL
 - [Authentication Architecture](../explanation/authentication-architecture.md) - Understand auth flow
