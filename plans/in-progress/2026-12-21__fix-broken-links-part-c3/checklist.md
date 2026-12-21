@@ -13,24 +13,24 @@
 
 **Steps:**
 
-1. [ ] Create branch `docs/fix-broken-links-part-c3-plan`
-2. [ ] `git add plans/in-progress/2026-12-21__fix-broken-links-part-c3/`
-3. [ ] Run the post-write grill-me pass: re-read all 4 plan documents end to
+1. [x] Create branch `docs/fix-broken-links-part-c3-plan`
+2. [x] `git add plans/in-progress/2026-12-21__fix-broken-links-part-c3/`
+3. [x] Run the post-write grill-me pass: re-read all 4 plan documents end to
        end, checking for ambiguity, contradictions, unsupported assumptions,
        and whether a developer unfamiliar with this codebase could execute
        every task without further research. Record the outcome as a one-line
        note appended to this task.
-4. [ ] **COMMIT**: `docs(plan): add fix-broken-links-part-c3 implementation plan`
-5. [ ] Push branch, open PR, merge via `gh pr merge --rebase --delete-branch`
+4. [x] **COMMIT**: `docs(plan): add fix-broken-links-part-c3 implementation plan`
+5. [x] Push branch, open PR, merge via `gh pr merge --rebase --delete-branch`
        once `kameravue-ci.yml` passes
-6. [ ] `git checkout main && git pull origin main`
+6. [x] `git checkout main && git pull origin main`
 
 **Acceptance Criteria:**
 
-- [ ] All 4 plan documents exist under
+- [x] All 4 plan documents exist under
       `plans/in-progress/2026-12-21__fix-broken-links-part-c3/` on `main`
-- [ ] Post-write grill-me outcome recorded (no open contradictions)
-- [ ] PR merged to `main`
+- [x] Post-write grill-me outcome recorded (no open contradictions)
+- [x] PR merged to `main`
 
 **Verification:**
 
@@ -56,9 +56,9 @@ verification commands below — no external research required.
 
 > All checks below must pass before starting Phase 1.
 
-- [ ] `test -d plans/in-progress/2026-12-21__fix-broken-links-part-c3`
+- [x] `test -d plans/in-progress/2026-12-21__fix-broken-links-part-c3`
       succeeds on `main`
-- [ ] All 4 files present in that directory on `main`
+- [x] All 4 files present in that directory on `main`
 
 Safe to stop here — plan is committed and on `main`, no implementation
 changes yet. To resume: re-run the verification command above.
@@ -74,24 +74,24 @@ implementation starting.
 
 **Steps:**
 
-1. [ ] Create branch `docs/fix-c3a-redirect-path-anchor-links`
-2. [ ] `grep -n "e2e-testing-guide.md\|mcp-playwright-setup.md" docs/explanation/video-screenshot-guide.md`
+1. [x] Create branch `docs/fix-c3a-redirect-path-anchor-links`
+2. [x] `grep -n "e2e-testing-guide.md\|mcp-playwright-setup.md" docs/explanation/video-screenshot-guide.md`
        — re-confirm lines 552-553 still read exactly as described
-3. [ ] `grep -n "e2e-testing-guide.md\|mcp-playwright-setup.md" docs/explanation/README-VIDEO-SCREENSHOT.md`
+3. [x] `grep -n "e2e-testing-guide.md\|mcp-playwright-setup.md" docs/explanation/README-VIDEO-SCREENSHOT.md`
        — re-confirm lines 395-396 still read exactly as described
-4. [ ] `grep -n "run-automated-tests.md\|README.md" docs/explanation/test-plan-checklist-strategy.md`
+4. [x] `grep -n "run-automated-tests.md\|README.md" docs/explanation/test-plan-checklist-strategy.md`
        — re-confirm lines 488 and 491 still read exactly as described (lines
        489-490 are Group D, out of scope for this PR)
-5. [ ] `sed -n '15,22p;25p;55p;113p;217p;258p' docs/explanation/repository-test-explanation-pemula.md`
+5. [x] `sed -n '15,22p;25p;55p;113p;217p;258p' docs/explanation/repository-test-explanation-pemula.md`
        — re-confirm the 5 Daftar Isi lines (17-21) and the 5 headings they
        map to (25, 55, 113, 217, 258) still read exactly as described
-6. [ ] `(cd docs/explanation && test -f ../how-to/run-e2e-tests.md && test -f ../tutorials/mcp-playwright-setup.md)`
+6. [x] `(cd docs/explanation && test -f ../how-to/run-e2e-tests.md && test -f ../tutorials/mcp-playwright-setup.md)`
        — both must succeed
 
 **Acceptance Criteria:**
 
-- [ ] All line numbers confirmed unchanged from `technical-design.md`
-- [ ] Both redirect targets confirmed to exist
+- [x] All line numbers confirmed unchanged from `technical-design.md`
+- [x] Both redirect targets confirmed to exist
 
 **Dependencies:**
 
@@ -104,22 +104,22 @@ implementation starting.
 
 **Steps:**
 
-1. [ ] Apply the line 552 edit: `[E2E Testing Guide](./e2e-testing-guide.md)`
+1. [x] Apply the line 552 edit: `[E2E Testing Guide](./e2e-testing-guide.md)`
        → `[E2E Testing Guide](../how-to/run-e2e-tests.md)`
-2. [ ] Apply the line 553 edit:
+2. [x] Apply the line 553 edit:
        `[MCP Playwright Setup](../setup/mcp-playwright-setup.md)` →
        `[MCP Playwright Setup](../tutorials/mcp-playwright-setup.md)`
-3. [ ] `npx markdownlint-cli2 "docs/explanation/video-screenshot-guide.md"` —
+3. [x] `npx markdownlint-cli2 "docs/explanation/video-screenshot-guide.md"` —
        confirm 0 errors
-4. [ ] **COMMIT**: `docs: redirect e2e-testing-guide and mcp-playwright-setup links in video-screenshot-guide`
+4. [x] **COMMIT**: `docs: redirect e2e-testing-guide and mcp-playwright-setup links in video-screenshot-guide`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "e2e-testing-guide.md\|\.\./setup/mcp-playwright-setup.md" docs/explanation/video-screenshot-guide.md`
+- [x] `grep -n "e2e-testing-guide.md\|\.\./setup/mcp-playwright-setup.md" docs/explanation/video-screenshot-guide.md`
       returns 0 matches
-- [ ] `grep -c "\.\./how-to/run-e2e-tests.md\|\.\./tutorials/mcp-playwright-setup.md" docs/explanation/video-screenshot-guide.md`
+- [x] `grep -c "\.\./how-to/run-e2e-tests.md\|\.\./tutorials/mcp-playwright-setup.md" docs/explanation/video-screenshot-guide.md`
       shows 2
-- [ ] `npx markdownlint-cli2 "docs/explanation/video-screenshot-guide.md"` reports 0 errors
+- [x] `npx markdownlint-cli2 "docs/explanation/video-screenshot-guide.md"` reports 0 errors
 
 **Dependencies:**
 
@@ -132,23 +132,23 @@ implementation starting.
 
 **Steps:**
 
-1. [ ] Apply the line 395 edit:
+1. [x] Apply the line 395 edit:
        `**[MCP Playwright Setup](../setup/mcp-playwright-setup.md)** - MCP configuration`
        → `**[MCP Playwright Setup](../tutorials/mcp-playwright-setup.md)** - MCP configuration`
-2. [ ] Apply the line 396 edit:
+2. [x] Apply the line 396 edit:
        `**[E2E Testing Guide](./e2e-testing-guide.md)** - General E2E testing`
        → `**[E2E Testing Guide](../how-to/run-e2e-tests.md)** - General E2E testing`
-3. [ ] `npx markdownlint-cli2 "docs/explanation/README-VIDEO-SCREENSHOT.md"` —
+3. [x] `npx markdownlint-cli2 "docs/explanation/README-VIDEO-SCREENSHOT.md"` —
        confirm 0 errors
-4. [ ] **COMMIT**: `docs: redirect e2e-testing-guide and mcp-playwright-setup links in README-VIDEO-SCREENSHOT`
+4. [x] **COMMIT**: `docs: redirect e2e-testing-guide and mcp-playwright-setup links in README-VIDEO-SCREENSHOT`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "e2e-testing-guide.md\|\.\./setup/mcp-playwright-setup.md" docs/explanation/README-VIDEO-SCREENSHOT.md`
+- [x] `grep -n "e2e-testing-guide.md\|\.\./setup/mcp-playwright-setup.md" docs/explanation/README-VIDEO-SCREENSHOT.md`
       returns 0 matches
-- [ ] `grep -c "\.\./how-to/run-e2e-tests.md\|\.\./tutorials/mcp-playwright-setup.md" docs/explanation/README-VIDEO-SCREENSHOT.md`
+- [x] `grep -c "\.\./how-to/run-e2e-tests.md\|\.\./tutorials/mcp-playwright-setup.md" docs/explanation/README-VIDEO-SCREENSHOT.md`
       shows 2
-- [ ] `npx markdownlint-cli2 "docs/explanation/README-VIDEO-SCREENSHOT.md"` reports 0 errors
+- [x] `npx markdownlint-cli2 "docs/explanation/README-VIDEO-SCREENSHOT.md"` reports 0 errors
 
 **Dependencies:**
 
@@ -161,26 +161,26 @@ implementation starting.
 
 **Steps:**
 
-1. [ ] Apply the line 488 edit:
+1. [x] Apply the line 488 edit:
        `[Run Automated Tests](../../how-to/testing/run-automated-tests.md)` →
        `[Run Automated Tests](../how-to/testing/run-automated-tests.md)`
-2. [ ] Apply the line 491 edit: `[Main README](../../../README.md)` →
+2. [x] Apply the line 491 edit: `[Main README](../../../README.md)` →
        `[Main README](../../README.md)`
-3. [ ] Confirm lines 489-490 (Group D) are untouched by this task
-4. [ ] `npx markdownlint-cli2 "docs/explanation/test-plan-checklist-strategy.md"`
+3. [x] Confirm lines 489-490 (Group D) are untouched by this task
+4. [x] `npx markdownlint-cli2 "docs/explanation/test-plan-checklist-strategy.md"`
        — confirm 0 errors
-5. [ ] **COMMIT**: `docs: fix relative-path depth bug in test-plan-checklist-strategy`
+5. [x] **COMMIT**: `docs: fix relative-path depth bug in test-plan-checklist-strategy`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "\.\./\.\./how-to/testing/run-automated-tests.md\|\.\./\.\./\.\./README.md" docs/explanation/test-plan-checklist-strategy.md`
+- [x] `grep -n "\.\./\.\./how-to/testing/run-automated-tests.md\|\.\./\.\./\.\./README.md" docs/explanation/test-plan-checklist-strategy.md`
       returns 0 matches
-- [ ] `grep -c "](\.\./how-to/testing/run-automated-tests.md)\|](\.\./\.\./README.md)" docs/explanation/test-plan-checklist-strategy.md`
+- [x] `grep -c "](\.\./how-to/testing/run-automated-tests.md)\|](\.\./\.\./README.md)" docs/explanation/test-plan-checklist-strategy.md`
       shows 2
-- [ ] Lines 489-490 still contain `[Test Plan Tracker API]` and
+- [x] Lines 489-490 still contain `[Test Plan Tracker API]` and
       `[Getting Started with Testing]` link syntax (unchanged — Group D edits
       them, not this task)
-- [ ] `npx markdownlint-cli2 "docs/explanation/test-plan-checklist-strategy.md"` reports 0 errors
+- [x] `npx markdownlint-cli2 "docs/explanation/test-plan-checklist-strategy.md"` reports 0 errors
 
 **Dependencies:**
 
@@ -193,27 +193,27 @@ implementation starting.
 
 **Steps:**
 
-1. [ ] Apply the line 17 edit: `(#apa-yang-terjadi)` → `(#-apa-yang-terjadi)`
-2. [ ] Apply the line 18 edit: `(#kenapa-ada-trouble)` →
+1. [x] Apply the line 17 edit: `(#apa-yang-terjadi)` → `(#-apa-yang-terjadi)`
+2. [x] Apply the line 18 edit: `(#kenapa-ada-trouble)` →
        `(#-kenapa-ada-trouble)`
-3. [ ] Apply the line 19 edit: `(#solusi-yang-dicoba)` →
+3. [x] Apply the line 19 edit: `(#solusi-yang-dicoba)` →
        `(#-solusi-yang-dicoba)`
-4. [ ] Apply the line 20 edit: `(#solusi-final)` → `(#-solusi-final)`
-5. [ ] Apply the line 21 edit: `(#pelajaran-yang-didapat)` →
+4. [x] Apply the line 20 edit: `(#solusi-final)` → `(#-solusi-final)`
+5. [x] Apply the line 21 edit: `(#pelajaran-yang-didapat)` →
        `(#-pelajaran-yang-didapat)`
-6. [ ] `npx markdownlint-cli2 "docs/explanation/repository-test-explanation-pemula.md"`
+6. [x] `npx markdownlint-cli2 "docs/explanation/repository-test-explanation-pemula.md"`
        — confirm 0 errors (note: `MD051` is disabled repo-wide, so lint will
        not itself confirm anchor correctness — rely on the heading/slug
        mapping table in `technical-design.md` instead)
-7. [ ] **COMMIT**: `docs: fix same-file anchor links in repository-test-explanation-pemula`
+7. [x] **COMMIT**: `docs: fix same-file anchor links in repository-test-explanation-pemula`
 
 **Acceptance Criteria:**
 
-- [ ] `sed -n '17,21p' docs/explanation/repository-test-explanation-pemula.md`
+- [x] `sed -n '17,21p' docs/explanation/repository-test-explanation-pemula.md`
       shows all 5 anchors with a leading `-` (`#-apa-yang-terjadi`,
       `#-kenapa-ada-trouble`, `#-solusi-yang-dicoba`, `#-solusi-final`,
       `#-pelajaran-yang-didapat`)
-- [ ] `npx markdownlint-cli2 "docs/explanation/repository-test-explanation-pemula.md"` reports 0 errors
+- [x] `npx markdownlint-cli2 "docs/explanation/repository-test-explanation-pemula.md"` reports 0 errors
 
 **Dependencies:**
 
@@ -226,19 +226,19 @@ implementation starting.
 
 **Steps:**
 
-1. [ ] Push branch `docs/fix-c3a-redirect-path-anchor-links`
-2. [ ] `gh pr create` describing the 4-file, 11-edit redirect/path/anchor fix,
+1. [x] Push branch `docs/fix-c3a-redirect-path-anchor-links`
+2. [x] `gh pr create` describing the 4-file, 11-edit redirect/path/anchor fix,
        citing this plan and `requirements.md`'s Groups A/B/C scope
-3. [ ] Merge via `gh pr merge --rebase --delete-branch` once
+3. [x] Merge via `gh pr merge --rebase --delete-branch` once
        `kameravue-ci.yml` passes
-4. [ ] `git checkout main && git pull origin main`
-5. [ ] Re-run Tasks 1.2-1.5's verification commands against `main` — all must
+4. [x] `git checkout main && git pull origin main`
+5. [x] Re-run Tasks 1.2-1.5's verification commands against `main` — all must
        pass
 
 **Acceptance Criteria:**
 
-- [ ] PR merged to `main`
-- [ ] All Phase 1 verification commands pass on `main`
+- [x] PR merged to `main`
+- [x] All Phase 1 verification commands pass on `main`
 
 **Dependencies:**
 
@@ -251,16 +251,16 @@ implementation starting.
 
 **Steps:**
 
-1. [ ] Create branch `docs/fix-c3a-checklist-sync`
-2. [ ] Mark Tasks 1.1-1.7 `[x]` in this checklist
-3. [ ] **COMMIT**: `docs(plan): mark fix-broken-links-part-c3 phase 1 (pr-c3a) checklist complete`
-4. [ ] Push, open PR, merge via `gh pr merge --rebase --delete-branch` once
+1. [x] Create branch `docs/fix-c3a-checklist-sync`
+2. [x] Mark Tasks 1.1-1.7 `[x]` in this checklist
+3. [x] **COMMIT**: `docs(plan): mark fix-broken-links-part-c3 phase 1 (pr-c3a) checklist complete`
+4. [x] Push, open PR, merge via `gh pr merge --rebase --delete-branch` once
        `kameravue-ci.yml` passes
-5. [ ] `git checkout main && git pull origin main`
+5. [x] `git checkout main && git pull origin main`
 
 **Acceptance Criteria:**
 
-- [ ] Checklist update merged to `main`
+- [x] Checklist update merged to `main`
 
 **Dependencies:**
 
@@ -271,9 +271,9 @@ implementation starting.
 
 > All checks below must pass before starting Phase 2.
 
-- [ ] PR-C3a merged to `main`
-- [ ] All 4 Phase 1 file-level verification command blocks pass on `main`
-- [ ] `git diff` against the pre-Phase-1 commit touches only
+- [x] PR-C3a merged to `main`
+- [x] All 4 Phase 1 file-level verification command blocks pass on `main`
+- [x] `git diff` against the pre-Phase-1 commit touches only
       `docs/explanation/video-screenshot-guide.md`,
       `docs/explanation/README-VIDEO-SCREENSHOT.md`,
       `docs/explanation/test-plan-checklist-strategy.md` (lines 488, 491
@@ -316,7 +316,7 @@ implementation starting, across all 8 Group D files.
 9. [ ] `grep -n "add-api-endpoint.md\|setup-database.md" docs/how-to/run-e2e-tests.md`
        — re-confirm lines 303-304 still read exactly as described
 10. [ ] Re-confirm all 12 distinct targets still do not exist: `test -d
-    docs/testing || echo missing`, and `test -f` for each of the other 11
+docs/testing || echo missing`, and `test -f` for each of the other 11
         targets listed in `technical-design.md`'s "Group D distinct-target
         inventory" table — each `test -f` must fail (file does not exist)
 
@@ -585,7 +585,7 @@ implementation starting, across all 8 Group D files.
 
 1. [ ] Push branch `docs/fix-c3b-planned-marker-links`
 2. [ ] `gh pr create` describing the 8-file, 17-edit conversion to the `(🔜
-   planned)` marker convention, citing this plan, `requirements.md`'s
+planned)` marker convention, citing this plan, `requirements.md`'s
        Group D scope, and the ose-public convention source named in
        `technical-design.md`
 3. [ ] Merge via `gh pr merge --rebase --delete-branch` once
