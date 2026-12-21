@@ -1626,20 +1626,20 @@ jobs:
 
 ### Impact vs Effort Analysis
 
-| Feature | Impact | Effort | Priority | Learn Value | Timing |
-|---------|--------|--------|----------|-------------|--------|
-| **Photo Likes** | High | Low | 🔥 Immediate | ⭐⭐⭐ | Week 1-2 |
-| **Photo Comments** | High | Medium | 🔥 Immediate | ⭐⭐⭐⭐ | Week 3-5 |
-| **Photo Search** | High | Medium | 🔥 Immediate | ⭐⭐⭐⭐ | Week 6-7 |
-| **Photo Tags** | High | Medium-High | 🔥 High | ⭐⭐⭐⭐⭐ | Week 8-10 |
-| **Email System** | High | Medium-High | 🔥 High | ⭐⭐⭐⭐⭐ | Week 11-13 |
-| **Image Thumbnails** | High | High | 🔶 Medium | ⭐⭐⭐⭐ | Anytime |
-| **Redis Caching** | Medium | Medium-High | 🔶 Medium | ⭐⭐⭐⭐⭐ | After traffic grows |
-| **Photo Albums** | Medium | High | 🔶 Medium | ⭐⭐⭐⭐ | After Tags |
-| **WebSockets** | Medium | Very High | 🔷 Later | ⭐⭐⭐⭐⭐ | After social features |
-| **Logging/Monitoring** | High | Medium | 🔥 Before Deploy | ⭐⭐⭐⭐ | Week 14-16 |
-| **Cloud Deployment** | Very High | Very High | 🔥 Final Step | ⭐⭐⭐⭐⭐ | Week 17-21 |
-| **Advanced Search** | Low | High | 🔷 Later | ⭐⭐⭐ | After Tags + Albums |
+| Feature                | Impact    | Effort      | Priority         | Learn Value | Timing                |
+| ---------------------- | --------- | ----------- | ---------------- | ----------- | --------------------- |
+| **Photo Likes**        | High      | Low         | 🔥 Immediate     | ⭐⭐⭐      | Week 1-2              |
+| **Photo Comments**     | High      | Medium      | 🔥 Immediate     | ⭐⭐⭐⭐    | Week 3-5              |
+| **Photo Search**       | High      | Medium      | 🔥 Immediate     | ⭐⭐⭐⭐    | Week 6-7              |
+| **Photo Tags**         | High      | Medium-High | 🔥 High          | ⭐⭐⭐⭐⭐  | Week 8-10             |
+| **Email System**       | High      | Medium-High | 🔥 High          | ⭐⭐⭐⭐⭐  | Week 11-13            |
+| **Image Thumbnails**   | High      | High        | 🔶 Medium        | ⭐⭐⭐⭐    | Anytime               |
+| **Redis Caching**      | Medium    | Medium-High | 🔶 Medium        | ⭐⭐⭐⭐⭐  | After traffic grows   |
+| **Photo Albums**       | Medium    | High        | 🔶 Medium        | ⭐⭐⭐⭐    | After Tags            |
+| **WebSockets**         | Medium    | Very High   | 🔷 Later         | ⭐⭐⭐⭐⭐  | After social features |
+| **Logging/Monitoring** | High      | Medium      | 🔥 Before Deploy | ⭐⭐⭐⭐    | Week 14-16            |
+| **Cloud Deployment**   | Very High | Very High   | 🔥 Final Step    | ⭐⭐⭐⭐⭐  | Week 17-21            |
+| **Advanced Search**    | Low       | High        | 🔷 Later         | ⭐⭐⭐      | After Tags + Albums   |
 
 **Legend:**
 
@@ -1805,7 +1805,7 @@ This is a living document. Update it as you learn and grow. Each completed featu
 - [Main Project README](../../README.md) - Project overview
 - [Implementation Plans](/plans/README.md) - Detailed feature plans
 - [LinkedIn Progress Posts](/docs/linkedin/History/) - Weekly updates
-- [Testing Documentation](/docs/testing/) - Testing strategies
+- Testing Documentation (🔜 planned) - Testing strategies
 - [How-To Guides](/docs/how-to/) - Development guides
 
 ---
