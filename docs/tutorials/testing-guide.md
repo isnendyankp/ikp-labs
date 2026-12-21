@@ -138,7 +138,6 @@ Create a new file: `tests/api/my-first-test.api.spec.ts`
 import { test, expect } from '@playwright/test';
 
 test.describe('My First Test', () => {
-
   test('should check if API is alive', async ({ request }) => {
     // Step 1: Call the health check endpoint
     const response = await request.get('http://localhost:8081/api/auth/health');
@@ -155,7 +154,6 @@ test.describe('My First Test', () => {
 
     console.log('✅ API is alive and healthy!');
   });
-
 });
 ```
 
@@ -209,13 +207,16 @@ test('should register a new user', async ({ request }) => {
     fullName: 'Test User',
     email: `test${Date.now()}@example.com`, // Unique email
     password: 'SecurePass123!',
-    confirmPassword: 'SecurePass123!'
+    confirmPassword: 'SecurePass123!',
   };
 
   // Act: Perform the action
-  const response = await request.post('http://localhost:8081/api/auth/register', {
-    data: newUser
-  });
+  const response = await request.post(
+    'http://localhost:8081/api/auth/register',
+    {
+      data: newUser,
+    }
+  );
 
   // Assert: Check the result
   expect(response.status()).toBe(200);
@@ -233,12 +234,12 @@ test('should login existing user', async ({ request }) => {
   // Arrange
   const credentials = {
     email: 'existing@example.com',
-    password: 'SecurePass123!'
+    password: 'SecurePass123!',
   };
 
   // Act
   const response = await request.post('http://localhost:8081/api/auth/login', {
-    data: credentials
+    data: credentials,
   });
 
   // Assert
@@ -258,13 +259,16 @@ test('should reject invalid email', async ({ request }) => {
     fullName: 'Test User',
     email: 'invalid-email',
     password: 'SecurePass123!',
-    confirmPassword: 'SecurePass123!'
+    confirmPassword: 'SecurePass123!',
   };
 
   // Act
-  const response = await request.post('http://localhost:8081/api/auth/register', {
-    data: invalidUser
-  });
+  const response = await request.post(
+    'http://localhost:8081/api/auth/register',
+    {
+      data: invalidUser,
+    }
+  );
 
   // Assert: Should fail with 400
   expect(response.status()).toBe(400);
@@ -439,7 +443,7 @@ You've learned:
 - ✅ How to debug test failures
 - ✅ Best practices for testing
 
-**Next Tutorial**: [Writing Advanced Tests](./advanced-testing.md) (coming soon)
+**Next Tutorial**: Writing Advanced Tests (🔜 planned)
 
 ## Questions?
 
