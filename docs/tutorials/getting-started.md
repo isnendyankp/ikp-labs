@@ -196,7 +196,7 @@ curl http://localhost:8081/api/health
 Expected response:
 
 ```json
-{"status": "UP"}
+{ "status": "UP" }
 ```
 
 ✅ **Backend is running!**
@@ -350,18 +350,18 @@ Congratulations! You now have a working full-stack application. 🎉
 
 **Continue learning**:
 
-- [Your First Registration Tutorial](./first-registration.md) - Deep dive into registration flow
+- Your First Registration Tutorial (🔜 planned) - Deep dive into registration flow
 - [Run E2E Tests](../how-to/run-e2e-tests.md) - Run automated tests
 - [API Endpoints Reference](../reference/api-endpoints.md) - Explore backend API
 
 **Understand the system**:
 
 - [Authentication Architecture](../explanation/authentication-architecture.md) - How JWT auth works
-- [Project Architecture](../explanation/architecture.md) - System design overview
+- Project Architecture (🔜 planned) - System design overview
 
 **Extend the application**:
 
-- [Add New API Endpoint](../how-to/add-api-endpoint.md) - Add backend features
+- Add New API Endpoint (🔜 planned) - Add backend features
 - [Gherkin Specifications](../../specs/README.md) - Behavior documentation
 
 ## Summary
