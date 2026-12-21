@@ -675,7 +675,7 @@ Avg Task Atomicity: 88%
 
 ## Related Documentation
 
-- [Diátaxis Framework](../explanation/diataxis-framework.md) - Understanding documentation categories
+- Diátaxis Framework (🔜 planned) - Understanding documentation categories
 - [Test Coverage Rules](../../.claude/skills/test-coverage-rules/SKILL.md) - Coverage requirements
 - [Plan System](../../.claude/skills/plan-creating-project-plans/SKILL.md) - 4-document plan structure
 
