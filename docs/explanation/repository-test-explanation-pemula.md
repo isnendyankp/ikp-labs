@@ -14,11 +14,11 @@
 
 ## 📚 Daftar Isi
 
-1. [Apa yang Terjadi?](#apa-yang-terjadi)
-2. [Kenapa Ada Trouble?](#kenapa-ada-trouble)
-3. [Solusi yang Dicoba](#solusi-yang-dicoba)
-4. [Solusi Final](#solusi-final)
-5. [Pelajaran yang Didapat](#pelajaran-yang-didapat)
+1. [Apa yang Terjadi?](#-apa-yang-terjadi)
+2. [Kenapa Ada Trouble?](#-kenapa-ada-trouble)
+3. [Solusi yang Dicoba](#-solusi-yang-dicoba)
+4. [Solusi Final](#-solusi-final)
+5. [Pelajaran yang Didapat](#-pelajaran-yang-didapat)
 
 ---
 
