@@ -484,8 +484,8 @@ This approach strikes the perfect balance between **automation** (fast, consiste
 ## Related Documentation
 
 - **How-to:** [Run Automated Tests](../how-to/testing/run-automated-tests.md)
-- **Reference:** [Test Plan Tracker API](../../reference/testing/test-plan-tracker-api.md)
-- **Tutorial:** [Getting Started with Testing](../../tutorials/testing/getting-started.md)
+- **Reference:** Test Plan Tracker API (🔜 planned)
+- **Tutorial:** Getting Started with Testing (🔜 planned)
 - **Project:** [Main README](../../README.md)
 
 ---
