@@ -208,7 +208,7 @@ test('register user', async ({ request }) => {
   const email = 'test@example.com';
 
   const response = await request.post('/api/auth/register', {
-    data: { email, password: 'Test123@', fullName: 'Test' }
+    data: { email, password: 'Test123@', fullName: 'Test' },
   });
 
   expect(response.status()).toBe(201);
@@ -240,7 +240,7 @@ test('REG-001: Register user successfully', async ({ request }) => {
 
   try {
     const response = await request.post('/api/auth/register', {
-      data: { email, password: 'Test123@', fullName: 'Test' }
+      data: { email, password: 'Test123@', fullName: 'Test' },
     });
 
     tracker.trackUser(email, 'REG-001');
@@ -249,11 +249,9 @@ test('REG-001: Register user successfully', async ({ request }) => {
 
     testPassed = true;
     tracker.markCompleted('REG-001');
-
   } catch (error) {
     tracker.markFailed('REG-001', error);
     throw error;
-
   } finally {
     // Smart cleanup: only delete if test passed
     await tracker.cleanup(request, 'REG-001', testPassed);
@@ -415,16 +413,16 @@ test('REG-001: Register user successfully', async ({ request }) => {
 
 ## Comparison with Other Approaches
 
-| Aspect | Manual Testing | Traditional Automation | Our Approach ✅ |
-|--------|----------------|----------------------|----------------|
-| **Speed** | Slow (5 min/test) | Fast (30s/test) | Fast (30s/test) |
-| **Consistency** | Low (human error) | High | High |
-| **Progress Tracking** | Manual notes | None | Automatic checklist |
-| **Debugging** | Easy (manual access) | Hard (data deleted) | Easy (data preserved on fail) |
-| **Database** | Gets messy | Always clean OR always messy | Smart: clean on pass, preserve on fail |
-| **History** | Notes/spreadsheet | Test reports only | Plan files + reports |
-| **Scalability** | Poor | Good | Good |
-| **Learning Curve** | None | Medium | Medium |
+| Aspect                | Manual Testing       | Traditional Automation       | Our Approach ✅                        |
+| --------------------- | -------------------- | ---------------------------- | -------------------------------------- |
+| **Speed**             | Slow (5 min/test)    | Fast (30s/test)              | Fast (30s/test)                        |
+| **Consistency**       | Low (human error)    | High                         | High                                   |
+| **Progress Tracking** | Manual notes         | None                         | Automatic checklist                    |
+| **Debugging**         | Easy (manual access) | Hard (data deleted)          | Easy (data preserved on fail)          |
+| **Database**          | Gets messy           | Always clean OR always messy | Smart: clean on pass, preserve on fail |
+| **History**           | Notes/spreadsheet    | Test reports only            | Plan files + reports                   |
+| **Scalability**       | Poor                 | Good                         | Good                                   |
+| **Learning Curve**    | None                 | Medium                       | Medium                                 |
 
 ---
 
@@ -485,10 +483,10 @@ This approach strikes the perfect balance between **automation** (fast, consiste
 
 ## Related Documentation
 
-- **How-to:** [Run Automated Tests](../../how-to/testing/run-automated-tests.md)
+- **How-to:** [Run Automated Tests](../how-to/testing/run-automated-tests.md)
 - **Reference:** [Test Plan Tracker API](../../reference/testing/test-plan-tracker-api.md)
 - **Tutorial:** [Getting Started with Testing](../../tutorials/testing/getting-started.md)
-- **Project:** [Main README](../../../README.md)
+- **Project:** [Main README](../../README.md)
 
 ---
 
