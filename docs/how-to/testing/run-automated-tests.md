@@ -355,29 +355,29 @@ cp tests/plans/template.plan.json tests/plans/registration.plan.json
 
 ## Next Steps
 
-- **Learn to write tests:** [How to Write New Tests](./write-new-tests.md)
-- **Debug failures:** [How to Debug Failed Tests](./debug-failed-tests.md)
-- **Understand strategy:** [Test Plan Strategy Explanation](../../explanation/testing/test-plan-strategy.md)
-- **API Reference:** [Test Plan Tracker API](../../reference/testing/test-plan-tracker-api.md)
+- **Learn to write tests:** How to Write New Tests (🔜 planned)
+- **Debug failures:** How to Debug Failed Tests (🔜 planned)
+- **Understand strategy:** Test Plan Strategy Explanation (🔜 planned)
+- **API Reference:** Test Plan Tracker API (🔜 planned)
 
 ---
 
 ## Quick Reference
 
-| Command | Description |
-|---------|-------------|
-| `npx playwright test` | Run all tests |
-| `npx playwright test --ui` | Run with UI mode |
-| `npx playwright test FILE` | Run specific file |
-| `npx playwright show-report` | View HTML report |
-| `cat tests/plans/*.json` | Check test progress |
-| `ls tests/results/failed-*` | List failed tests |
+| Command                        | Description               |
+| ------------------------------ | ------------------------- |
+| `npx playwright test`          | Run all tests             |
+| `npx playwright test --ui`     | Run with UI mode          |
+| `npx playwright test FILE`     | Run specific file         |
+| `npx playwright show-report`   | View HTML report          |
+| `cat tests/plans/*.json`       | Check test progress       |
+| `ls tests/results/failed-*`    | List failed tests         |
 | `npm run cleanup:failed-tests` | Clean up failed test data |
 
 ---
 
 **Related:**
 
-- [Test Plan Tracker API Reference](../../reference/testing/test-plan-tracker-api.md)
-- [Test Strategy Explanation](../../explanation/testing/test-plan-strategy.md)
+- Test Plan Tracker API Reference (🔜 planned)
+- Test Strategy Explanation (🔜 planned)
 - [Project Testing Overview](../../../README.md#testing)
