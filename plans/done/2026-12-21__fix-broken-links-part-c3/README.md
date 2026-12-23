@@ -1,7 +1,31 @@
 # Fix Broken Links: Part C3 (Redirects, Path/Anchor Bugs, Planned-Marker Conversion)
 
-**Status**: 🏗️ **IN PROGRESS**
-**Created**: 2026-12-21
+**Status**: ✅ **COMPLETED**
+**Created**: 2026-12-21, **Completed**: 2026-12-23
+
+## Outcome
+
+Both implementation PRs merged to `main`: PR-C3a (`#388`, Groups A+B+C) and
+PR-C3b (`#390`, Group D). Plan-setup PR `#387`, 2 checklist-sync PRs
+(`#389`, `#391`), and this archival PR close out the lifecycle.
+
+On fresh re-verification during implementation, the original "Part C3"
+bucket turned out far more heterogeneous than its single "forward-reference"
+label suggested: 2 targets believed missing actually existed under different
+names (Group A, redirect), 1 more relative-path depth bug matched the
+already-known Part B/C1 pattern (Group B), 5 same-file anchors were broken
+by a GFM emoji-heading quirk (Group C), and only 12 targets across 8 files
+were genuinely never-written pages with no built feature behind them
+(Group D) — converted to the `(🔜 planned)` marker convention, adapted from
+the senior reference repo `github.com/wahidyankf/ose-public`.
+
+With this plan's completion, every finding from the original
+`generated-reports/link-audit-2026-12-12-1323.md` CRITICAL/HIGH forward-
+reference bucket is now either fixed, redirected, or explicitly marked
+planned — no dead links remain in that category. (MEDIUM false-positives and
+LOW-severity findings in archived/historical content were explicitly out of
+scope for this entire 3-plan series, per the project's established
+historical-content-preservation precedent.)
 
 ## Summary
 
