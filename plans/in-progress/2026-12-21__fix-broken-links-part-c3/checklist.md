@@ -294,37 +294,37 @@ implementation starting, across all 8 Group D files.
 
 **Steps:**
 
-1. [ ] Create branch `docs/fix-c3b-planned-marker-links`
-2. [ ] `grep -n "testing/)" docs/explanation/feature-roadmap-recommendations.md`
+1. [x] Create branch `docs/fix-c3b-planned-marker-links`
+2. [x] `grep -n "testing/)" docs/explanation/feature-roadmap-recommendations.md`
        — re-confirm line 1808 still reads exactly as described
-3. [ ] `grep -n "test-plan-tracker-api.md\|getting-started.md" docs/explanation/test-plan-checklist-strategy.md`
+3. [x] `grep -n "test-plan-tracker-api.md\|getting-started.md" docs/explanation/test-plan-checklist-strategy.md`
        — re-confirm lines 489-490 still read exactly as described (lines 488,
        491 are Group B, already fixed in Phase 1, not re-touched here)
-4. [ ] `grep -n "write-new-tests.md\|debug-failed-tests.md\|test-plan-strategy.md\|test-plan-tracker-api.md" docs/how-to/testing/run-automated-tests.md`
+4. [x] `grep -n "write-new-tests.md\|debug-failed-tests.md\|test-plan-strategy.md\|test-plan-tracker-api.md" docs/how-to/testing/run-automated-tests.md`
        — re-confirm lines 358-361 and 381-382 still read exactly as described
-5. [ ] `grep -n "diataxis-framework.md" docs/how-to/use-claude-validators.md`
+5. [x] `grep -n "diataxis-framework.md" docs/how-to/use-claude-validators.md`
        — re-confirm line 678 still reads exactly as described
-6. [ ] `grep -n "add-api-endpoint.md" docs/reference/api-endpoints.md` —
+6. [x] `grep -n "add-api-endpoint.md" docs/reference/api-endpoints.md` —
        re-confirm line 659 still reads exactly as described
-7. [ ] `grep -n "first-registration.md\|explanation/architecture.md\|how-to/add-api-endpoint.md" docs/tutorials/getting-started.md`
+7. [x] `grep -n "first-registration.md\|explanation/architecture.md\|how-to/add-api-endpoint.md" docs/tutorials/getting-started.md`
        — re-confirm lines 353, 360, 364 still read exactly as described (this
        file was specifically flagged at risk of having shifted — confirm
        fresh)
-8. [ ] `grep -n "advanced-testing.md" docs/tutorials/testing-guide.md` —
+8. [x] `grep -n "advanced-testing.md" docs/tutorials/testing-guide.md` —
        re-confirm line 442 still reads exactly as described, including the
        existing manual "(coming soon)" wording
-9. [ ] `grep -n "add-api-endpoint.md\|setup-database.md" docs/how-to/run-e2e-tests.md`
+9. [x] `grep -n "add-api-endpoint.md\|setup-database.md" docs/how-to/run-e2e-tests.md`
        — re-confirm lines 303-304 still read exactly as described
-10. [ ] Re-confirm all 12 distinct targets still do not exist: `test -d
+10. [x] Re-confirm all 12 distinct targets still do not exist: `test -d
 docs/testing || echo missing`, and `test -f` for each of the other 11
         targets listed in `technical-design.md`'s "Group D distinct-target
         inventory" table — each `test -f` must fail (file does not exist)
 
 **Acceptance Criteria:**
 
-- [ ] All line numbers across all 8 files confirmed unchanged from
+- [x] All line numbers across all 8 files confirmed unchanged from
       `technical-design.md`
-- [ ] All 12 distinct Group D targets confirmed still missing
+- [x] All 12 distinct Group D targets confirmed still missing
 
 **Dependencies:**
 
@@ -337,20 +337,20 @@ docs/testing || echo missing`, and `test -f` for each of the other 11
 
 **Steps:**
 
-1. [ ] Apply the line 1808 edit:
+1. [x] Apply the line 1808 edit:
        `[Testing Documentation](/docs/testing/) - Testing strategies` →
        `Testing Documentation (🔜 planned) - Testing strategies`
-2. [ ] `npx markdownlint-cli2 "docs/explanation/feature-roadmap-recommendations.md"`
+2. [x] `npx markdownlint-cli2 "docs/explanation/feature-roadmap-recommendations.md"`
        — confirm 0 errors
-3. [ ] **COMMIT**: `docs: convert testing-documentation forward-reference to planned marker in feature-roadmap-recommendations`
+3. [x] **COMMIT**: `docs: convert testing-documentation forward-reference to planned marker in feature-roadmap-recommendations`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "\[Testing Documentation\]" docs/explanation/feature-roadmap-recommendations.md`
+- [x] `grep -n "\[Testing Documentation\]" docs/explanation/feature-roadmap-recommendations.md`
       returns 0 matches
-- [ ] `grep -n "Testing Documentation (🔜 planned)" docs/explanation/feature-roadmap-recommendations.md`
+- [x] `grep -n "Testing Documentation (🔜 planned)" docs/explanation/feature-roadmap-recommendations.md`
       matches once
-- [ ] `npx markdownlint-cli2 "docs/explanation/feature-roadmap-recommendations.md"` reports 0 errors
+- [x] `npx markdownlint-cli2 "docs/explanation/feature-roadmap-recommendations.md"` reports 0 errors
 
 **Dependencies:**
 
@@ -363,27 +363,27 @@ docs/testing || echo missing`, and `test -f` for each of the other 11
 
 **Steps:**
 
-1. [ ] Apply the line 489 edit:
+1. [x] Apply the line 489 edit:
        `[Test Plan Tracker API](../../reference/testing/test-plan-tracker-api.md)`
        → `Test Plan Tracker API (🔜 planned)`
-2. [ ] Apply the line 490 edit:
+2. [x] Apply the line 490 edit:
        `[Getting Started with Testing](../../tutorials/testing/getting-started.md)`
        → `Getting Started with Testing (🔜 planned)`
-3. [ ] Confirm lines 488 and 491 (Group B, fixed in Phase 1) are untouched by
+3. [x] Confirm lines 488 and 491 (Group B, fixed in Phase 1) are untouched by
        this task
-4. [ ] `npx markdownlint-cli2 "docs/explanation/test-plan-checklist-strategy.md"`
+4. [x] `npx markdownlint-cli2 "docs/explanation/test-plan-checklist-strategy.md"`
        — confirm 0 errors
-5. [ ] **COMMIT**: `docs: convert test-plan-tracker-api and getting-started-with-testing forward-references to planned markers`
+5. [x] **COMMIT**: `docs: convert test-plan-tracker-api and getting-started-with-testing forward-references to planned markers`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "\[Test Plan Tracker API\]\|\[Getting Started with Testing\]" docs/explanation/test-plan-checklist-strategy.md`
+- [x] `grep -n "\[Test Plan Tracker API\]\|\[Getting Started with Testing\]" docs/explanation/test-plan-checklist-strategy.md`
       returns 0 matches
-- [ ] `grep -c "(🔜 planned)" docs/explanation/test-plan-checklist-strategy.md`
+- [x] `grep -c "(🔜 planned)" docs/explanation/test-plan-checklist-strategy.md`
       shows 2
-- [ ] Line 488 still contains `../how-to/testing/run-automated-tests.md` and
+- [x] Line 488 still contains `../how-to/testing/run-automated-tests.md` and
       line 491 still contains `../../README.md` (unchanged from Phase 1)
-- [ ] `npx markdownlint-cli2 "docs/explanation/test-plan-checklist-strategy.md"` reports 0 errors
+- [x] `npx markdownlint-cli2 "docs/explanation/test-plan-checklist-strategy.md"` reports 0 errors
 
 **Dependencies:**
 
@@ -396,34 +396,34 @@ docs/testing || echo missing`, and `test -f` for each of the other 11
 
 **Steps:**
 
-1. [ ] Apply the line 358 edit: `[How to Write New Tests](./write-new-tests.md)`
+1. [x] Apply the line 358 edit: `[How to Write New Tests](./write-new-tests.md)`
        → `How to Write New Tests (🔜 planned)`
-2. [ ] Apply the line 359 edit:
+2. [x] Apply the line 359 edit:
        `[How to Debug Failed Tests](./debug-failed-tests.md)` →
        `How to Debug Failed Tests (🔜 planned)`
-3. [ ] Apply the line 360 edit:
+3. [x] Apply the line 360 edit:
        `[Test Plan Strategy Explanation](../../explanation/testing/test-plan-strategy.md)`
        → `Test Plan Strategy Explanation (🔜 planned)`
-4. [ ] Apply the line 361 edit:
+4. [x] Apply the line 361 edit:
        `[Test Plan Tracker API](../../reference/testing/test-plan-tracker-api.md)`
        → `Test Plan Tracker API (🔜 planned)`
-5. [ ] Apply the line 381 edit:
+5. [x] Apply the line 381 edit:
        `[Test Plan Tracker API Reference](../../reference/testing/test-plan-tracker-api.md)`
        → `Test Plan Tracker API Reference (🔜 planned)`
-6. [ ] Apply the line 382 edit:
+6. [x] Apply the line 382 edit:
        `[Test Strategy Explanation](../../explanation/testing/test-plan-strategy.md)`
        → `Test Strategy Explanation (🔜 planned)`
-7. [ ] `npx markdownlint-cli2 "docs/how-to/testing/run-automated-tests.md"` —
+7. [x] `npx markdownlint-cli2 "docs/how-to/testing/run-automated-tests.md"` —
        confirm 0 errors
-8. [ ] **COMMIT**: `docs: convert 6 forward-references to planned markers in run-automated-tests`
+8. [x] **COMMIT**: `docs: convert 6 forward-references to planned markers in run-automated-tests`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "write-new-tests.md\|debug-failed-tests.md\|test-plan-strategy.md\|test-plan-tracker-api.md" docs/how-to/testing/run-automated-tests.md`
+- [x] `grep -n "write-new-tests.md\|debug-failed-tests.md\|test-plan-strategy.md\|test-plan-tracker-api.md" docs/how-to/testing/run-automated-tests.md`
       returns 0 matches
-- [ ] `grep -c "(🔜 planned)" docs/how-to/testing/run-automated-tests.md` shows
+- [x] `grep -c "(🔜 planned)" docs/how-to/testing/run-automated-tests.md` shows
       6
-- [ ] `npx markdownlint-cli2 "docs/how-to/testing/run-automated-tests.md"` reports 0 errors
+- [x] `npx markdownlint-cli2 "docs/how-to/testing/run-automated-tests.md"` reports 0 errors
 
 **Dependencies:**
 
@@ -436,20 +436,20 @@ docs/testing || echo missing`, and `test -f` for each of the other 11
 
 **Steps:**
 
-1. [ ] Apply the line 678 edit:
+1. [x] Apply the line 678 edit:
        `[Diátaxis Framework](../explanation/diataxis-framework.md) - Understanding documentation categories`
        → `Diátaxis Framework (🔜 planned) - Understanding documentation categories`
-2. [ ] `npx markdownlint-cli2 "docs/how-to/use-claude-validators.md"` —
+2. [x] `npx markdownlint-cli2 "docs/how-to/use-claude-validators.md"` —
        confirm 0 errors
-3. [ ] **COMMIT**: `docs: convert diataxis-framework forward-reference to planned marker in use-claude-validators`
+3. [x] **COMMIT**: `docs: convert diataxis-framework forward-reference to planned marker in use-claude-validators`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "\[Diátaxis Framework\]" docs/how-to/use-claude-validators.md`
+- [x] `grep -n "\[Diátaxis Framework\]" docs/how-to/use-claude-validators.md`
       returns 0 matches
-- [ ] `grep -n "Diátaxis Framework (🔜 planned)" docs/how-to/use-claude-validators.md`
+- [x] `grep -n "Diátaxis Framework (🔜 planned)" docs/how-to/use-claude-validators.md`
       matches once
-- [ ] `npx markdownlint-cli2 "docs/how-to/use-claude-validators.md"` reports 0 errors
+- [x] `npx markdownlint-cli2 "docs/how-to/use-claude-validators.md"` reports 0 errors
 
 **Dependencies:**
 
@@ -462,20 +462,20 @@ docs/testing || echo missing`, and `test -f` for each of the other 11
 
 **Steps:**
 
-1. [ ] Apply the line 659 edit:
+1. [x] Apply the line 659 edit:
        `[How to Add API Endpoint](../how-to/add-api-endpoint.md) - Extend the API`
        → `How to Add API Endpoint (🔜 planned) - Extend the API`
-2. [ ] `npx markdownlint-cli2 "docs/reference/api-endpoints.md"` — confirm 0
+2. [x] `npx markdownlint-cli2 "docs/reference/api-endpoints.md"` — confirm 0
        errors
-3. [ ] **COMMIT**: `docs: convert add-api-endpoint forward-reference to planned marker in api-endpoints`
+3. [x] **COMMIT**: `docs: convert add-api-endpoint forward-reference to planned marker in api-endpoints`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "\[How to Add API Endpoint\]" docs/reference/api-endpoints.md`
+- [x] `grep -n "\[How to Add API Endpoint\]" docs/reference/api-endpoints.md`
       returns 0 matches
-- [ ] `grep -n "How to Add API Endpoint (🔜 planned)" docs/reference/api-endpoints.md`
+- [x] `grep -n "How to Add API Endpoint (🔜 planned)" docs/reference/api-endpoints.md`
       matches once
-- [ ] `npx markdownlint-cli2 "docs/reference/api-endpoints.md"` reports 0 errors
+- [x] `npx markdownlint-cli2 "docs/reference/api-endpoints.md"` reports 0 errors
 
 **Dependencies:**
 
@@ -488,29 +488,29 @@ docs/testing || echo missing`, and `test -f` for each of the other 11
 
 **Steps:**
 
-1. [ ] Re-run `grep -n "first-registration.md\|explanation/architecture.md\|how-to/add-api-endpoint.md" docs/tutorials/getting-started.md`
+1. [x] Re-run `grep -n "first-registration.md\|explanation/architecture.md\|how-to/add-api-endpoint.md" docs/tutorials/getting-started.md`
        one more time immediately before editing — this file was specifically
        flagged as at risk of line-number drift; use whatever line numbers
        this fresh grep reports, not blindly 353/360/364, if they differ
-2. [ ] Apply the edit:
+2. [x] Apply the edit:
        `[Your First Registration Tutorial](./first-registration.md) - Deep dive into registration flow`
        → `Your First Registration Tutorial (🔜 planned) - Deep dive into registration flow`
-3. [ ] Apply the edit:
+3. [x] Apply the edit:
        `[Project Architecture](../explanation/architecture.md) - System design overview`
        → `Project Architecture (🔜 planned) - System design overview`
-4. [ ] Apply the edit:
+4. [x] Apply the edit:
        `[Add New API Endpoint](../how-to/add-api-endpoint.md) - Add backend features`
        → `Add New API Endpoint (🔜 planned) - Add backend features`
-5. [ ] `npx markdownlint-cli2 "docs/tutorials/getting-started.md"` — confirm 0
+5. [x] `npx markdownlint-cli2 "docs/tutorials/getting-started.md"` — confirm 0
        errors
-6. [ ] **COMMIT**: `docs: convert 3 forward-references to planned markers in getting-started`
+6. [x] **COMMIT**: `docs: convert 3 forward-references to planned markers in getting-started`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "first-registration.md\|explanation/architecture.md\|how-to/add-api-endpoint.md" docs/tutorials/getting-started.md`
+- [x] `grep -n "first-registration.md\|explanation/architecture.md\|how-to/add-api-endpoint.md" docs/tutorials/getting-started.md`
       returns 0 matches
-- [ ] `grep -c "(🔜 planned)" docs/tutorials/getting-started.md` shows 3
-- [ ] `npx markdownlint-cli2 "docs/tutorials/getting-started.md"` reports 0 errors
+- [x] `grep -c "(🔜 planned)" docs/tutorials/getting-started.md` shows 3
+- [x] `npx markdownlint-cli2 "docs/tutorials/getting-started.md"` reports 0 errors
 
 **Dependencies:**
 
@@ -523,23 +523,23 @@ docs/testing || echo missing`, and `test -f` for each of the other 11
 
 **Steps:**
 
-1. [ ] Apply the line 442 edit:
+1. [x] Apply the line 442 edit:
        `**Next Tutorial**: [Writing Advanced Tests](./advanced-testing.md) (coming soon)`
        → `**Next Tutorial**: Writing Advanced Tests (🔜 planned)` — this
        removes the file's pre-existing manual "(coming soon)" wording
        entirely, replacing it with the standardized marker (not appending
        both)
-2. [ ] `npx markdownlint-cli2 "docs/tutorials/testing-guide.md"` — confirm 0
+2. [x] `npx markdownlint-cli2 "docs/tutorials/testing-guide.md"` — confirm 0
        errors
-3. [ ] **COMMIT**: `docs: standardize advanced-testing forward-reference to planned marker in testing-guide`
+3. [x] **COMMIT**: `docs: standardize advanced-testing forward-reference to planned marker in testing-guide`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "\[Writing Advanced Tests\]\|(coming soon)" docs/tutorials/testing-guide.md`
+- [x] `grep -n "\[Writing Advanced Tests\]\|(coming soon)" docs/tutorials/testing-guide.md`
       returns 0 matches
-- [ ] `grep -n "Writing Advanced Tests (🔜 planned)" docs/tutorials/testing-guide.md`
+- [x] `grep -n "Writing Advanced Tests (🔜 planned)" docs/tutorials/testing-guide.md`
       matches once, with no trailing "(coming soon)" text on the same line
-- [ ] `npx markdownlint-cli2 "docs/tutorials/testing-guide.md"` reports 0 errors
+- [x] `npx markdownlint-cli2 "docs/tutorials/testing-guide.md"` reports 0 errors
 
 **Dependencies:**
 
@@ -552,25 +552,25 @@ docs/testing || echo missing`, and `test -f` for each of the other 11
 
 **Steps:**
 
-1. [ ] Apply the line 303 edit:
+1. [x] Apply the line 303 edit:
        `[Add New API Endpoint](./add-api-endpoint.md) - Extend backend functionality`
        → `Add New API Endpoint (🔜 planned) - Extend backend functionality`
-2. [ ] Apply the line 304 edit:
+2. [x] Apply the line 304 edit:
        `[Setup Database](./setup-database.md) - Configure PostgreSQL` →
        `Setup Database (🔜 planned) - Configure PostgreSQL`
-3. [ ] `npx markdownlint-cli2 "docs/how-to/run-e2e-tests.md"` — confirm 0
+3. [x] `npx markdownlint-cli2 "docs/how-to/run-e2e-tests.md"` — confirm 0
        errors (this file was also the Group A redirect target in Phase 1 —
        confirm lines 552-553-equivalent redirect content from Phase 1 is
        unaffected; this file has no Phase-1 edits of its own, it was only a
        target, so no overlap check is needed beyond the lint pass)
-4. [ ] **COMMIT**: `docs: convert add-api-endpoint and setup-database forward-references to planned markers in run-e2e-tests`
+4. [x] **COMMIT**: `docs: convert add-api-endpoint and setup-database forward-references to planned markers in run-e2e-tests`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n "\[Add New API Endpoint\]\|\[Setup Database\]" docs/how-to/run-e2e-tests.md`
+- [x] `grep -n "\[Add New API Endpoint\]\|\[Setup Database\]" docs/how-to/run-e2e-tests.md`
       returns 0 matches
-- [ ] `grep -c "(🔜 planned)" docs/how-to/run-e2e-tests.md` shows 2
-- [ ] `npx markdownlint-cli2 "docs/how-to/run-e2e-tests.md"` reports 0 errors
+- [x] `grep -c "(🔜 planned)" docs/how-to/run-e2e-tests.md` shows 2
+- [x] `npx markdownlint-cli2 "docs/how-to/run-e2e-tests.md"` reports 0 errors
 
 **Dependencies:**
 
@@ -583,24 +583,24 @@ docs/testing || echo missing`, and `test -f` for each of the other 11
 
 **Steps:**
 
-1. [ ] Push branch `docs/fix-c3b-planned-marker-links`
-2. [ ] `gh pr create` describing the 8-file, 17-edit conversion to the `(🔜
+1. [x] Push branch `docs/fix-c3b-planned-marker-links`
+2. [x] `gh pr create` describing the 8-file, 17-edit conversion to the `(🔜
 planned)` marker convention, citing this plan, `requirements.md`'s
        Group D scope, and the ose-public convention source named in
        `technical-design.md`
-3. [ ] Merge via `gh pr merge --rebase --delete-branch` once
+3. [x] Merge via `gh pr merge --rebase --delete-branch` once
        `kameravue-ci.yml` passes
-4. [ ] `git checkout main && git pull origin main`
-5. [ ] Re-run Tasks 2.2-2.9's verification commands against `main` — all must
+4. [x] `git checkout main && git pull origin main`
+5. [x] Re-run Tasks 2.2-2.9's verification commands against `main` — all must
        pass
-6. [ ] `grep -rn "🔜" docs/` on `main` — confirm exactly 17 matches across
+6. [x] `grep -rn "🔜" docs/` on `main` — confirm exactly 17 matches across
        exactly 8 files
 
 **Acceptance Criteria:**
 
-- [ ] PR merged to `main`
-- [ ] All Phase 2 verification commands pass on `main`
-- [ ] Exactly 17 `🔜` markers exist across exactly 8 files in `docs/`
+- [x] PR merged to `main`
+- [x] All Phase 2 verification commands pass on `main`
+- [x] Exactly 17 `🔜` markers exist across exactly 8 files in `docs/`
 
 **Dependencies:**
 
@@ -613,16 +613,16 @@ planned)` marker convention, citing this plan, `requirements.md`'s
 
 **Steps:**
 
-1. [ ] Create branch `docs/fix-c3b-checklist-sync`
-2. [ ] Mark Tasks 2.1-2.11 `[x]` in this checklist
-3. [ ] **COMMIT**: `docs(plan): mark fix-broken-links-part-c3 phase 2 (pr-c3b) checklist complete`
-4. [ ] Push, open PR, merge via `gh pr merge --rebase --delete-branch` once
+1. [x] Create branch `docs/fix-c3b-checklist-sync`
+2. [x] Mark Tasks 2.1-2.11 `[x]` in this checklist
+3. [x] **COMMIT**: `docs(plan): mark fix-broken-links-part-c3 phase 2 (pr-c3b) checklist complete`
+4. [x] Push, open PR, merge via `gh pr merge --rebase --delete-branch` once
        `kameravue-ci.yml` passes
-5. [ ] `git checkout main && git pull origin main`
+5. [x] `git checkout main && git pull origin main`
 
 **Acceptance Criteria:**
 
-- [ ] Checklist update merged to `main`
+- [x] Checklist update merged to `main`
 
 **Dependencies:**
 
@@ -633,11 +633,11 @@ planned)` marker convention, citing this plan, `requirements.md`'s
 
 > All checks below must pass before starting Phase 3.
 
-- [ ] PR-C3b merged to `main`
-- [ ] All 8 Phase 2 file-level verification command blocks pass on `main`
-- [ ] `grep -rn "🔜" docs/` on `main` shows exactly 17 matches across exactly
+- [x] PR-C3b merged to `main`
+- [x] All 8 Phase 2 file-level verification command blocks pass on `main`
+- [x] `grep -rn "🔜" docs/` on `main` shows exactly 17 matches across exactly
       8 files
-- [ ] `git diff` against the pre-Phase-2 commit touches only the 8 Group D
+- [x] `git diff` against the pre-Phase-2 commit touches only the 8 Group D
       files, and `test-plan-checklist-strategy.md`'s diff is limited to lines
       489-490
 
