@@ -1,12 +1,25 @@
 # Fix Journal Links
 
-**Status**: 🏗️ In Progress
-**Created**: 2026-12-25
+**Status**: ✅ **COMPLETED**
+**Created**: 2026-12-25, **Completed**: 2026-12-25
 
 ## Outcome
 
-Not yet started. This section is updated when the implementation PR and
-archival PR have merged.
+The implementation PR (`#394`) merged to `main`, fixing all 20 links across
+both journal files (19 redirects + 1 `(🔜 planned)` marker). Plan-setup PR
+(`#393`), checklist-sync PR (`#395`), and this archival PR close out the
+lifecycle.
+
+One correction surfaced during implementation (already recorded in
+`requirements.md`'s Resolved Decisions and carried through
+`technical-design.md`): the original audit claimed `tests/fixtures/README.md`
+"never existed," but independent re-verification found it does exist at
+`apps/kameravue-fe-e2e/fixtures/README.md` — reclassified from a
+`(🔜 planned)` marker to a redirect before any edit was applied.
+
+`docs/linkedin/History/**` (5 broken links, 2 files — "Part 2") remains
+deferred to a separate future plan, per this plan's explicitly stated scope
+boundary.
 
 ## Summary
 
