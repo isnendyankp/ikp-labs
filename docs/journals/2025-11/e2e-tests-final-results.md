@@ -17,61 +17,61 @@ Completed implementation and fixes for profile picture E2E automation tests. All
 
 - **Duration**: 4.2s
 - **Verifies**: JPEG file upload, image display, form behavior
-- **File**: [profile-picture.spec.ts:165](../tests/e2e/profile-picture.spec.ts#L165)
+- **File**: [profile-picture.spec.ts:165](../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts#L165)
 
 ### ✅ Test 2: Upload PNG Profile Picture
 
 - **Duration**: 4.0s
 - **Verifies**: PNG file upload, image display, form behavior
-- **File**: [profile-picture.spec.ts:191](../tests/e2e/profile-picture.spec.ts#L191)
+- **File**: [profile-picture.spec.ts:191](../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts#L191)
 
 ### ✅ Test 3: Delete Profile Picture
 
 - **Duration**: 6.0s
 - **Verifies**: Upload → Delete flow, avatar fallback, confirmation dialog
-- **File**: [profile-picture.spec.ts:214](../tests/e2e/profile-picture.spec.ts#L214)
+- **File**: [profile-picture.spec.ts:214](../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts#L214)
 
 ### ✅ Test 4: Complete End-to-End Flow
 
 - **Duration**: 6.1s
 - **Verifies**: Register → Login → Upload → Delete → Logout
-- **File**: [profile-picture.spec.ts:243](../tests/e2e/profile-picture.spec.ts#L243)
+- **File**: [profile-picture.spec.ts:243](../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts#L243)
 
 ### ✅ Test 5: Multiple Upload/Delete Cycles
 
 - **Duration**: 13.8s
 - **Verifies**: 3 consecutive upload/delete cycles, state consistency
-- **File**: [profile-picture.spec.ts:291](../tests/e2e/profile-picture.spec.ts#L291)
+- **File**: [profile-picture.spec.ts:291](../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts#L291)
 
 ### ✅ Test 6: Profile Picture Persistence
 
 - **Duration**: 4.7s
 - **Verifies**: Picture persists after page refresh
-- **File**: [profile-picture.spec.ts:327](../tests/e2e/profile-picture.spec.ts#L327)
+- **File**: [profile-picture.spec.ts:327](../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts#L327)
 
 ### ✅ Test 7: File Size Validation
 
 - **Duration**: 2.9s
 - **Verifies**: Files larger than 5MB are rejected
-- **File**: [profile-picture.spec.ts:353](../tests/e2e/profile-picture.spec.ts#L353)
+- **File**: [profile-picture.spec.ts:353](../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts#L353)
 
 ### ✅ Test 8: File Type Validation
 
 - **Duration**: 2.9s
 - **Verifies**: Non-image files (PDF) are rejected
-- **File**: [profile-picture.spec.ts:384](../tests/e2e/profile-picture.spec.ts#L384)
+- **File**: [profile-picture.spec.ts:384](../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts#L384)
 
 ### ✅ Test 9: Picture Replacement
 
 - **Duration**: 6.8s
 - **Verifies**: Replacing existing picture with new one
-- **File**: [profile-picture.spec.ts:415](../tests/e2e/profile-picture.spec.ts#L415)
+- **File**: [profile-picture.spec.ts:415](../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts#L415)
 
 ### ✅ Test 10: Authentication Requirement
 
 - **Duration**: 0.7s
 - **Verifies**: Unauthenticated users redirected to login
-- **File**: [profile-picture.spec.ts:448](../tests/e2e/profile-picture.spec.ts#L448)
+- **File**: [profile-picture.spec.ts:448](../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts#L448)
 
 ---
 
@@ -96,26 +96,26 @@ await verifyAvatarFallback(page, initials);
 
 ### 2. Robust Helper Functions
 
-**uploadProfilePicture()** - [Lines 64-94](../tests/e2e/profile-picture.spec.ts#L64-L94)
+**uploadProfilePicture()** - [Lines 64-94](../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts#L64-L94)
 
 - Handles both initial upload and re-upload scenarios
 - Try-catch for "Change Picture" button to handle form visibility
 - Improved wait times (800ms for form appearance)
 - Changed file input wait from 'visible' to 'attached' state
 
-**deleteProfilePicture()** - [Lines 96-112](../tests/e2e/profile-picture.spec.ts#L96-L112)
+**deleteProfilePicture()** - [Lines 96-112](../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts#L96-L112)
 
 - Clicks "Change Picture" to show controls
 - Handles confirmation dialog
 - Waits for deletion to complete
 
-**verifyProfilePictureDisplayed()** - [Lines 114-123](../tests/e2e/profile-picture.spec.ts#L114-L123)
+**verifyProfilePictureDisplayed()** - [Lines 114-123](../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts#L114-L123)
 
 - Verifies image element is visible
 - Checks src attribute contains upload path
 - Ensures avatar fallback is hidden
 
-**verifyAvatarFallback()** - [Lines 136-147](../tests/e2e/profile-picture.spec.ts#L136-L147)
+**verifyAvatarFallback()** - [Lines 136-147](../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts#L136-L147)
 
 - Uses CSS class selector instead of text-based selector
 - Checks for gradient background div (`div.bg-gradient-to-br`)
@@ -162,22 +162,22 @@ Validation tests (Test 7 & 8) now:
 
 ## Performance Metrics
 
-| Metric | Value |
-|--------|-------|
-| Total Tests | 10 |
-| Passing Tests | 10 (100%) |
-| Total Execution Time | 52.8 seconds |
-| Average Test Duration | 5.28 seconds |
-| Fastest Test | Test 10 (0.7s) |
-| Slowest Test | Test 5 (13.8s) |
-| Browser | Chromium |
-| Workers | 1 |
+| Metric                | Value          |
+| --------------------- | -------------- |
+| Total Tests           | 10             |
+| Passing Tests         | 10 (100%)      |
+| Total Execution Time  | 52.8 seconds   |
+| Average Test Duration | 5.28 seconds   |
+| Fastest Test          | Test 10 (0.7s) |
+| Slowest Test          | Test 5 (13.8s) |
+| Browser               | Chromium       |
+| Workers               | 1              |
 
 ---
 
 ## Test Fixtures Used
 
-Located in [tests/fixtures/](../tests/fixtures/):
+Located in [tests/fixtures/](../../../apps/kameravue-fe-e2e/fixtures/):
 
 - `valid-profile.jpg` - Valid JPEG image (< 5MB)
 - `valid-profile.png` - Valid PNG image (< 5MB)
@@ -264,6 +264,6 @@ The test suite provides confidence that the profile picture feature works correc
 
 ## Related Documentation
 
-- [Profile Picture Upload How-To Guide](../docs/how-to/profile-picture-upload.md)
-- [API Reference - Profile Picture Endpoints](../docs/reference/api/profile-picture-endpoints.md)
-- [Implementation Plan - Profile Picture E2E Tests](../plan-profile-picture-e2e-tests.md)
+- [Profile Picture Upload How-To Guide](../../how-to/upload-profile-picture.md)
+- API Reference - Profile Picture Endpoints (🔜 planned)
+- [Implementation Plan - Profile Picture E2E Tests](../../../plans/done/2024-11-04__profile-picture-e2e/README.md)
