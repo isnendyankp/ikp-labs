@@ -16,8 +16,8 @@ Implementasi comprehensive E2E test automation untuk fitur profile picture uploa
 
 ### 1. **Planning & Documentation** (2 commits)
 
-- ✅ [profile-picture-e2e-test-plan.md](../plans/profile-picture-e2e-test-plan.md) - Comprehensive test plan
-- ✅ [tests/fixtures/README.md](../../tests/fixtures/README.md) - Test fixtures documentation
+- ✅ [profile-picture-e2e-test-plan.md](../../../plans/done/2024-11-04__profile-picture-e2e/README.md) - Comprehensive test plan
+- ✅ [tests/fixtures/README.md](../../../apps/kameravue-fe-e2e/fixtures/README.md) - Test fixtures documentation
 
 ### 2. **Test Fixtures** (6 commits)
 
@@ -176,8 +176,8 @@ Implementasi comprehensive E2E test automation untuk fitur profile picture uploa
 
 - "Hide Upload" (toggle button)
 - "Upload Picture" (actual upload button)
-**Fix:** Use specific text `button:has-text("Upload Picture")`
-**Impact:** Removes strict mode violations
+  **Fix:** Use specific text `button:has-text("Upload Picture")`
+  **Impact:** Removes strict mode violations
 
 ---
 
