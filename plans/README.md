@@ -396,7 +396,12 @@ done/
 │   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
-└── 2026-12-21__fix-broken-links-part-c3/
+├── 2026-12-21__fix-broken-links-part-c3/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+└── 2026-12-25__fix-journal-links/
     ├── README.md
     ├── requirements.md
     ├── technical-design.md
@@ -549,8 +554,9 @@ For **permanent** documentation, see:
 
 ## 📊 Quick Stats
 
-**Completed Projects**: 65
+**Completed Projects**: 66
 
+- Fix Journal Links (Dec 25, 2026)
 - Fix Broken Links: Part C3 (Redirects, Path/Anchor Bugs, Planned-Marker Conversion) (Dec 23, 2026)
 - Fix Broken Links: Part C1 (Miscategorized Paths) and Part C2 (Retroactive Docs) (Dec 19, 2026)
 - Fix Broken Links: Domain Migration and Relative-Path Bugs (Dec 17, 2026)
