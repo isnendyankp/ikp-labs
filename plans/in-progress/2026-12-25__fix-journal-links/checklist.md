@@ -13,25 +13,25 @@
 
 **Steps:**
 
-1. [ ] Create branch `docs/fix-journal-links-plan`
-2. [ ] `git add plans/in-progress/2026-12-25__fix-journal-links/`
-3. [ ] Run the post-write grill-me pass: re-read all 4 plan documents end
+1. [x] Create branch `docs/fix-journal-links-plan`
+2. [x] `git add plans/in-progress/2026-12-25__fix-journal-links/`
+3. [x] Run the post-write grill-me pass: re-read all 4 plan documents end
        to end, checking for ambiguity, contradictions, unsupported
        assumptions, and whether a developer unfamiliar with this codebase
        could execute every task without further research. Record the
        outcome as a one-line note appended to this task.
-4. [ ] **COMMIT**: `docs(plan): add fix-journal-links implementation plan`
-5. [ ] Push branch, open PR, merge via
+4. [x] **COMMIT**: `docs(plan): add fix-journal-links implementation plan`
+5. [x] Push branch, open PR, merge via
        `gh pr merge --rebase --delete-branch` once `kameravue-ci.yml`
        passes
-6. [ ] `git checkout main && git pull origin main`
+6. [x] `git checkout main && git pull origin main`
 
 **Acceptance Criteria:**
 
-- [ ] All 4 plan documents exist under
+- [x] All 4 plan documents exist under
       `plans/in-progress/2026-12-25__fix-journal-links/` on `main`
-- [ ] Post-write grill-me outcome recorded (no open contradictions)
-- [ ] PR merged to `main`
+- [x] Post-write grill-me outcome recorded (no open contradictions)
+- [x] PR merged to `main`
 
 **Verification:**
 
@@ -47,9 +47,9 @@ ls plans/in-progress/2026-12-25__fix-journal-links/
 
 > All checks below must pass before starting Phase 1.
 
-- [ ] `test -d plans/in-progress/2026-12-25__fix-journal-links` succeeds on
+- [x] `test -d plans/in-progress/2026-12-25__fix-journal-links` succeeds on
       `main`
-- [ ] All 4 files present in that directory on `main`
+- [x] All 4 files present in that directory on `main`
 
 Safe to stop here — plan is committed and on `main`, no implementation
 changes yet. To resume: re-run the verification command above.
@@ -65,29 +65,29 @@ implementation starting.
 
 **Steps:**
 
-1. [ ] Create branch `docs/fix-journal-links`
-2. [ ] `grep -c '\.\./tests/e2e/profile-picture\.spec\.ts' docs/journals/2025-11/e2e-tests-final-results.md`
+1. [x] Create branch `docs/fix-journal-links`
+2. [x] `grep -c '\.\./tests/e2e/profile-picture\.spec\.ts' docs/journals/2025-11/e2e-tests-final-results.md`
        — must still show exactly 14
-3. [ ] `grep -n '\.\./tests/e2e/profile-picture\.spec\.ts' docs/journals/2025-11/e2e-tests-final-results.md`
+3. [x] `grep -n '\.\./tests/e2e/profile-picture\.spec\.ts' docs/journals/2025-11/e2e-tests-final-results.md`
        — re-confirm all 14 lines (20, 26, 32, 38, 44, 50, 56, 62, 68, 74,
        99, 106, 112, 118) still read exactly as described in
        `technical-design.md`
-4. [ ] `sed -n '180p;267,269p' docs/journals/2025-11/e2e-tests-final-results.md`
+4. [x] `sed -n '180p;267,269p' docs/journals/2025-11/e2e-tests-final-results.md`
        — re-confirm lines 180, 267, 268, 269 still read exactly as
        described in `technical-design.md`
-5. [ ] `sed -n '19,20p' docs/journals/2025-11/profile-picture-e2e-tests-implementation.md`
+5. [x] `sed -n '19,20p' docs/journals/2025-11/profile-picture-e2e-tests-implementation.md`
        — re-confirm lines 19-20 still read exactly as described
-6. [ ] `(cd docs/journals/2025-11 && test -f ../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts && test -d ../../../apps/kameravue-fe-e2e/fixtures && test -f ../../how-to/upload-profile-picture.md && test -f ../../../plans/done/2024-11-04__profile-picture-e2e/README.md && test -f ../../../apps/kameravue-fe-e2e/fixtures/README.md)`
+6. [x] `(cd docs/journals/2025-11 && test -f ../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts && test -d ../../../apps/kameravue-fe-e2e/fixtures && test -f ../../how-to/upload-profile-picture.md && test -f ../../../plans/done/2024-11-04__profile-picture-e2e/README.md && test -f ../../../apps/kameravue-fe-e2e/fixtures/README.md)`
        — all 5 must succeed
-7. [ ] `test -f docs/reference/api/profile-picture-endpoints.md; echo "exit=$?"`
+7. [x] `test -f docs/reference/api/profile-picture-endpoints.md; echo "exit=$?"`
        (from repo root) — must print a nonzero exit code (file does not
        exist)
 
 **Acceptance Criteria:**
 
-- [ ] All line numbers confirmed unchanged from `technical-design.md`
-- [ ] All 5 redirect targets confirmed to exist
-- [ ] The 1 marker-conversion target confirmed to not exist
+- [x] All line numbers confirmed unchanged from `technical-design.md`
+- [x] All 5 redirect targets confirmed to exist
+- [x] The 1 marker-conversion target confirmed to not exist
 
 **Dependencies:**
 
@@ -100,43 +100,43 @@ implementation starting.
 
 **Steps:**
 
-1. [ ] Apply edit group 1a: a single find-and-replace-all of the literal
+1. [x] Apply edit group 1a: a single find-and-replace-all of the literal
        substring `../tests/e2e/profile-picture.spec.ts` →
        `../../../apps/kameravue-fe-e2e/tests/profile-picture.spec.ts`
        across the whole file (handles all 14 occurrences on lines 20, 26,
        32, 38, 44, 50, 56, 62, 68, 74, 99, 106, 112, 118 — anchors
        unchanged)
-2. [ ] Apply edit group 1b (line 180):
+2. [x] Apply edit group 1b (line 180):
        `Located in [tests/fixtures/](../tests/fixtures/):` →
        `Located in [tests/fixtures/](../../../apps/kameravue-fe-e2e/fixtures/):`
-3. [ ] Apply edit group 1c (line 267):
+3. [x] Apply edit group 1c (line 267):
        `- [Profile Picture Upload How-To Guide](../docs/how-to/profile-picture-upload.md)`
        → `- [Profile Picture Upload How-To Guide](../../how-to/upload-profile-picture.md)`
-4. [ ] Apply edit group 1d (line 268):
+4. [x] Apply edit group 1d (line 268):
        `- [API Reference - Profile Picture Endpoints](../docs/reference/api/profile-picture-endpoints.md)`
        → `- API Reference - Profile Picture Endpoints (🔜 planned)`
-5. [ ] Apply edit group 1e (line 269):
+5. [x] Apply edit group 1e (line 269):
        `- [Implementation Plan - Profile Picture E2E Tests](../plan-profile-picture-e2e-tests.md)`
        → `- [Implementation Plan - Profile Picture E2E Tests](../../../plans/done/2024-11-04__profile-picture-e2e/README.md)`
-6. [ ] `npx markdownlint-cli2 "docs/journals/2025-11/e2e-tests-final-results.md"`
+6. [x] `npx markdownlint-cli2 "docs/journals/2025-11/e2e-tests-final-results.md"`
        — confirm 0 errors
-7. [ ] **COMMIT**: `docs: fix 18 broken links in e2e-tests-final-results journal`
+7. [x] **COMMIT**: `docs: fix 18 broken links in e2e-tests-final-results journal`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n '\.\./tests/e2e/profile-picture\.spec\.ts\|\.\./tests/fixtures/\|\.\./docs/how-to/profile-picture-upload\.md\|\.\./docs/reference/api/profile-picture-endpoints\.md\|\.\./plan-profile-picture-e2e-tests\.md' docs/journals/2025-11/e2e-tests-final-results.md`
+- [x] `grep -n '\.\./tests/e2e/profile-picture\.spec\.ts\|\.\./tests/fixtures/\|\.\./docs/how-to/profile-picture-upload\.md\|\.\./docs/reference/api/profile-picture-endpoints\.md\|\.\./plan-profile-picture-e2e-tests\.md' docs/journals/2025-11/e2e-tests-final-results.md`
       returns 0 matches
-- [ ] `grep -c '\.\./\.\./\.\./apps/kameravue-fe-e2e/tests/profile-picture\.spec\.ts' docs/journals/2025-11/e2e-tests-final-results.md`
+- [x] `grep -c '\.\./\.\./\.\./apps/kameravue-fe-e2e/tests/profile-picture\.spec\.ts' docs/journals/2025-11/e2e-tests-final-results.md`
       shows 14
-- [ ] `grep -c '\.\./\.\./\.\./apps/kameravue-fe-e2e/fixtures/' docs/journals/2025-11/e2e-tests-final-results.md`
+- [x] `grep -c '\.\./\.\./\.\./apps/kameravue-fe-e2e/fixtures/' docs/journals/2025-11/e2e-tests-final-results.md`
       shows 1
-- [ ] `grep -c '\.\./\.\./how-to/upload-profile-picture\.md' docs/journals/2025-11/e2e-tests-final-results.md`
+- [x] `grep -c '\.\./\.\./how-to/upload-profile-picture\.md' docs/journals/2025-11/e2e-tests-final-results.md`
       shows 1
-- [ ] `grep -c 'API Reference - Profile Picture Endpoints (🔜 planned)' docs/journals/2025-11/e2e-tests-final-results.md`
+- [x] `grep -c 'API Reference - Profile Picture Endpoints (🔜 planned)' docs/journals/2025-11/e2e-tests-final-results.md`
       shows 1
-- [ ] `grep -c '\.\./\.\./\.\./plans/done/2024-11-04__profile-picture-e2e/README\.md' docs/journals/2025-11/e2e-tests-final-results.md`
+- [x] `grep -c '\.\./\.\./\.\./plans/done/2024-11-04__profile-picture-e2e/README\.md' docs/journals/2025-11/e2e-tests-final-results.md`
       shows 1
-- [ ] `npx markdownlint-cli2 "docs/journals/2025-11/e2e-tests-final-results.md"`
+- [x] `npx markdownlint-cli2 "docs/journals/2025-11/e2e-tests-final-results.md"`
       reports 0 errors
 
 **Dependencies:**
@@ -150,25 +150,25 @@ implementation starting.
 
 **Steps:**
 
-1. [ ] Apply edit group 2a (line 19):
+1. [x] Apply edit group 2a (line 19):
        `- ✅ [profile-picture-e2e-test-plan.md](../plans/profile-picture-e2e-test-plan.md) - Comprehensive test plan`
        → `- ✅ [profile-picture-e2e-test-plan.md](../../../plans/done/2024-11-04__profile-picture-e2e/README.md) - Comprehensive test plan`
-2. [ ] Apply edit group 2b (line 20):
+2. [x] Apply edit group 2b (line 20):
        `- ✅ [tests/fixtures/README.md](../../tests/fixtures/README.md) - Test fixtures documentation`
        → `- ✅ [tests/fixtures/README.md](../../../apps/kameravue-fe-e2e/fixtures/README.md) - Test fixtures documentation`
-3. [ ] `npx markdownlint-cli2 "docs/journals/2025-11/profile-picture-e2e-tests-implementation.md"`
+3. [x] `npx markdownlint-cli2 "docs/journals/2025-11/profile-picture-e2e-tests-implementation.md"`
        — confirm 0 errors
-4. [ ] **COMMIT**: `docs: fix 2 broken links in profile-picture-e2e-tests-implementation journal`
+4. [x] **COMMIT**: `docs: fix 2 broken links in profile-picture-e2e-tests-implementation journal`
 
 **Acceptance Criteria:**
 
-- [ ] `grep -n '\.\./plans/profile-picture-e2e-test-plan\.md\|\.\./\.\./tests/fixtures/README\.md' docs/journals/2025-11/profile-picture-e2e-tests-implementation.md`
+- [x] `grep -n '\.\./plans/profile-picture-e2e-test-plan\.md\|\.\./\.\./tests/fixtures/README\.md' docs/journals/2025-11/profile-picture-e2e-tests-implementation.md`
       returns 0 matches
-- [ ] `grep -c '\.\./\.\./\.\./plans/done/2024-11-04__profile-picture-e2e/README\.md' docs/journals/2025-11/profile-picture-e2e-tests-implementation.md`
+- [x] `grep -c '\.\./\.\./\.\./plans/done/2024-11-04__profile-picture-e2e/README\.md' docs/journals/2025-11/profile-picture-e2e-tests-implementation.md`
       shows 1
-- [ ] `grep -c '\.\./\.\./\.\./apps/kameravue-fe-e2e/fixtures/README\.md' docs/journals/2025-11/profile-picture-e2e-tests-implementation.md`
+- [x] `grep -c '\.\./\.\./\.\./apps/kameravue-fe-e2e/fixtures/README\.md' docs/journals/2025-11/profile-picture-e2e-tests-implementation.md`
       shows 1
-- [ ] `npx markdownlint-cli2 "docs/journals/2025-11/profile-picture-e2e-tests-implementation.md"`
+- [x] `npx markdownlint-cli2 "docs/journals/2025-11/profile-picture-e2e-tests-implementation.md"`
       reports 0 errors
 
 **Dependencies:**
@@ -182,27 +182,27 @@ implementation starting.
 
 **Steps:**
 
-1. [ ] Push branch `docs/fix-journal-links`
-2. [ ] `gh pr create` describing the 2-file, 20-edit link fix, citing this
+1. [x] Push branch `docs/fix-journal-links`
+2. [x] `gh pr create` describing the 2-file, 20-edit link fix, citing this
        plan and `requirements.md`'s In-Scope section, and explicitly
        noting that `docs/linkedin/History/**` is out of scope (deferred to
        a future "Part 2" plan)
-3. [ ] Merge via `gh pr merge --rebase --delete-branch` once
+3. [x] Merge via `gh pr merge --rebase --delete-branch` once
        `kameravue-ci.yml` passes
-4. [ ] `git checkout main && git pull origin main`
-5. [ ] Re-run Tasks 1.2-1.3's verification commands against `main` — all
+4. [x] `git checkout main && git pull origin main`
+5. [x] Re-run Tasks 1.2-1.3's verification commands against `main` — all
        must pass
-6. [ ] `git diff --name-only HEAD~2 HEAD` on `main` (or equivalent range
+6. [x] `git diff --name-only HEAD~2 HEAD` on `main` (or equivalent range
        covering just this PR's 2 commits) — confirm it touches exactly the
        2 journal files and nothing else
-7. [ ] `git diff --name-only -- docs/linkedin/` — confirm no output
+7. [x] `git diff --name-only -- docs/linkedin/` — confirm no output
        (`docs/linkedin/History/**` has zero diff)
 
 **Acceptance Criteria:**
 
-- [ ] PR merged to `main`
-- [ ] All Phase 1 verification commands pass on `main`
-- [ ] Exactly 2 files touched by this PR; `docs/linkedin/` untouched
+- [x] PR merged to `main`
+- [x] All Phase 1 verification commands pass on `main`
+- [x] Exactly 2 files touched by this PR; `docs/linkedin/` untouched
 
 **Dependencies:**
 
@@ -215,16 +215,16 @@ implementation starting.
 
 **Steps:**
 
-1. [ ] Create branch `docs/fix-journal-links-checklist-sync`
-2. [ ] Mark Tasks 1.1-1.5 `[x]` in this checklist
-3. [ ] **COMMIT**: `docs(plan): mark fix-journal-links phase 1 checklist complete`
-4. [ ] Push, open PR, merge via `gh pr merge --rebase --delete-branch`
+1. [x] Create branch `docs/fix-journal-links-checklist-sync`
+2. [x] Mark Tasks 1.1-1.5 `[x]` in this checklist
+3. [x] **COMMIT**: `docs(plan): mark fix-journal-links phase 1 checklist complete`
+4. [x] Push, open PR, merge via `gh pr merge --rebase --delete-branch`
        once `kameravue-ci.yml` passes
-5. [ ] `git checkout main && git pull origin main`
+5. [x] `git checkout main && git pull origin main`
 
 **Acceptance Criteria:**
 
-- [ ] Checklist update merged to `main`
+- [x] Checklist update merged to `main`
 
 **Dependencies:**
 
@@ -235,12 +235,12 @@ implementation starting.
 
 > All checks below must pass before starting Phase 2.
 
-- [ ] Implementation PR merged to `main`
-- [ ] Both Phase 1 file-level verification command blocks pass on `main`
-- [ ] `git diff` against the pre-Phase-1 commit touches only
+- [x] Implementation PR merged to `main`
+- [x] Both Phase 1 file-level verification command blocks pass on `main`
+- [x] `git diff` against the pre-Phase-1 commit touches only
       `docs/journals/2025-11/e2e-tests-final-results.md` and
       `docs/journals/2025-11/profile-picture-e2e-tests-implementation.md`
-- [ ] `grep -c "🔜 planned" docs/journals/2025-11/e2e-tests-final-results.md`
+- [x] `grep -c "🔜 planned" docs/journals/2025-11/e2e-tests-final-results.md`
       shows exactly 1 on `main`
 
 Safe to stop here — all 20 journal links now either resolve correctly or
