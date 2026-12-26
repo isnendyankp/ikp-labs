@@ -401,7 +401,12 @@ done/
 │   ├── requirements.md
 │   ├── technical-design.md
 │   └── checklist.md
-└── 2026-12-25__fix-journal-links/
+├── 2026-12-25__fix-journal-links/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── technical-design.md
+│   └── checklist.md
+└── 2026-12-26__fix-linkedin-history-links/
     ├── README.md
     ├── requirements.md
     ├── technical-design.md
@@ -554,8 +559,9 @@ For **permanent** documentation, see:
 
 ## 📊 Quick Stats
 
-**Completed Projects**: 66
+**Completed Projects**: 67
 
+- Fix LinkedIn History Links (Dec 26, 2026)
 - Fix Journal Links (Dec 25, 2026)
 - Fix Broken Links: Part C3 (Redirects, Path/Anchor Bugs, Planned-Marker Conversion) (Dec 23, 2026)
 - Fix Broken Links: Part C1 (Miscategorized Paths) and Part C2 (Retroactive Docs) (Dec 19, 2026)

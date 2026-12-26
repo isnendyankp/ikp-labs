@@ -1,7 +1,52 @@
 # Fix LinkedIn History Links
 
-**Status**: 🚧 **IN PROGRESS**
-**Created**: 2026-12-26
+**Status**: ✅ **COMPLETED**
+**Created**: 2026-12-26, **Completed**: 2026-12-26
+
+## Outcome
+
+All 5 links fixed (1 relative-path redirect + 4 `(🔜 planned)` markers)
+across `docs/linkedin/History/2024/week-5-8.md` and
+`docs/linkedin/History/2025/week-21-24.md`.
+
+**Major scope correction, discovered mid-implementation**: this plan
+assumed a normal branch → commit → PR → merge workflow for the content
+fix, matching every prior plan in this series. That assumption was wrong.
+`docs/linkedin/` is listed in `.gitignore` ("Documentation -
+Private/Internal folders") and has been untracked since commit `ffe77dc`
+(2025-12-14) — the user's own earlier commit explicitly removed it from
+the public repo because "these folders contain personal/generated content
+that should not be in the public repository... following best practices
+from senior's repo" (referencing `ose-public`, whose own `.gitignore`
+confirms the same general pattern for machine-local/personal content).
+`git ls-files docs/linkedin` returns zero files; the GitHub API confirms
+404 for this path — the folder has never been visible on the public repo
+and was never meant to be. Its own `docs/linkedin/README.md` states a
+purpose of "recruiter visibility," which is stale: that visibility
+happens via the actual LinkedIn.com posts (this folder is draft/archive
+material for drafting those posts, also used as reference by the
+`social-linkedin-post-maker` agent), not via this GitHub repository.
+
+Committing a fix here (via `git add -f`) would have reversed the
+2025-12-14 privacy decision, re-exposing ~1,200+ lines of personal content
+in the public commit history. The user, informed of this mid-task,
+explicitly confirmed: fix the links, keep the directory private exactly
+as it already is, do not delete it locally. The fix was applied as a
+direct edit to the local working copy only — no `git add`, no commit, no
+branch, no PR for the 2 content files. This plan's own tracked documents
+(this `README.md`, `checklist.md`, etc.) still go through the normal
+plan-setup → archival PR lifecycle, since those files are not gitignored.
+
+**Knowledge Capture**: before assuming a normal branch/PR workflow applies
+to any file a future plan in this series touches, check whether it's
+gitignored first (`git ls-files <path>`). This series ran 4 prior plans
+without ever hitting a gitignored target, so the assumption went
+unexamined until this plan surfaced it.
+
+With this plan's completion, the entire 5-plan broken-link-remediation
+series (started by the 2026-12-12 link audit) is closed — zero known
+broken links remain anywhere in the repo's documentation (public or
+private).
 
 ## Summary
 
