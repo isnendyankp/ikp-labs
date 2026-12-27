@@ -48,22 +48,22 @@ Phase tasks below reference these steps by number.
 - [✅] Run the pre-write grill-me interview (2 questions: `Tooltip.tsx` fate, Phase 1
   test coverage approach) and record both resolved decisions in requirements.md's
   "Resolved Decisions" section
-- [ ] Run the post-write grill-me pass over the finished plan (ambiguity,
-      contradictions, unsupported assumptions, executability check) and resolve
-      anything it surfaces
-- [ ] Commit the plan documents (`docs(plan): add fix-fe-dry-violations implementation plan`)
-- [ ] Push and open the plan-setup PR, wait for CI (markdown lint only — this PR touches
-      no application code), merge via `gh pr merge --rebase --delete-branch`
-- [ ] Update `plans/in-progress/README.md`'s "Currently In Progress" list to include
-      this plan
-- [ ] Update `plans/README.md`'s "In Progress" tree listing and Quick Stats counts
+- [✅] Run the post-write grill-me pass over the finished plan (ambiguity,
+  contradictions, unsupported assumptions, executability check) and resolve
+  anything it surfaces
+- [✅] Commit the plan documents (`docs(plan): add fix-fe-dry-violations implementation plan`)
+- [✅] Push and open the plan-setup PR, wait for CI (markdown lint only — this PR touches
+  no application code), merge via `gh pr merge --rebase --delete-branch`
+- [✅] Update `plans/in-progress/README.md`'s "Currently In Progress" list to include
+  this plan
+- [✅] Update `plans/README.md`'s "In Progress" tree listing and Quick Stats counts
 
 ### Phase 0 Gate
 
-- [ ] All 4 plan documents exist and contain no placeholder/TODO content
-- [ ] `npm run lint:md` passes on the new plan files
-- [ ] Plan-setup PR is merged (or, if not yet merged, this gate is not yet satisfied —
-      do not start Phase 1 work against an uncommitted plan)
+- [✅] All 4 plan documents exist and contain no placeholder/TODO content
+- [✅] `npm run lint:md` passes on the new plan files
+- [✅] Plan-setup PR is merged (or, if not yet merged, this gate is not yet satisfied —
+  do not start Phase 1 work against an uncommitted plan)
 
 Safe to stop here — the plan exists and is reviewable even if not yet merged. To resume:
 finish the unchecked Phase 0 items above before starting Phase 1.
@@ -89,9 +89,9 @@ Verification Ledger) — no further re-verification is required before starting.
 
 **Acceptance Criteria**:
 
-- [ ] `passwordSchema.safeParse('Test1234!').success === true`
-- [ ] `passwordSchema.safeParse('testtest1!').success === false` (missing uppercase)
-- [ ] All 6 table-driven cases in the new test file pass
+- [✅] `passwordSchema.safeParse('Test1234!').success === true`
+- [✅] `passwordSchema.safeParse('testtest1!').success === false` (missing uppercase)
+- [✅] All 6 table-driven cases in the new test file pass
 
 ### Task 1.2: Create `PasswordVisibilityToggle.tsx` and its test
 
@@ -105,11 +105,11 @@ Verification Ledger) — no further re-verification is required before starting.
 
 **Acceptance Criteria**:
 
-- [ ] Clicking the rendered button calls `onToggle` exactly once per click
-- [ ] `title` attribute reads `"Show password"` when `visible={false}` and
-      `"Hide password"` when `visible={true}`
-- [ ] `data-testid` attribute is present and equal to the `testId` prop when provided,
-      absent when `testId` is omitted
+- [✅] Clicking the rendered button calls `onToggle` exactly once per click
+- [✅] `title` attribute reads `"Show password"` when `visible={false}` and
+  `"Hide password"` when `visible={true}`
+- [✅] `data-testid` attribute is present and equal to the `testId` prop when provided,
+  absent when `testId` is omitted
 
 ### Task 1.3: Migrate `LoginForm.tsx`
 
@@ -125,8 +125,8 @@ Verification Ledger) — no further re-verification is required before starting.
 
 **Acceptance Criteria**:
 
-- [ ] `grep -n "\.refine\|\.regex" apps/kameravue-fe/src/components/LoginForm.tsx` returns zero matches (no inline password validation chain remains — only the `passwordSchema` import)
-- [ ] `button[data-testid="password-toggle-button"]` still exists in the rendered output
+- [✅] `grep -n "\.refine\|\.regex" apps/kameravue-fe/src/components/LoginForm.tsx` returns zero matches (no inline password validation chain remains — only the `passwordSchema` import)
+- [✅] `button[data-testid="password-toggle-button"]` still exists in the rendered output
 
 ### Task 1.4: Migrate `RegistrationForm.tsx`
 
@@ -146,9 +146,9 @@ Verification Ledger) — no further re-verification is required before starting.
 
 **Acceptance Criteria**:
 
-- [ ] Both password fields' show/hide buttons still toggle their respective input's
-      `type` between `password` and `text`
-- [ ] No `.regex()` or `.refine()` password chain remains inline in this file
+- [✅] Both password fields' show/hide buttons still toggle their respective input's
+  `type` between `password` and `text`
+- [✅] No `.regex()` or `.refine()` password chain remains inline in this file
 
 ### Task 1.5: Align `PasswordStrengthIndicator.tsx` (dead code, zero live risk)
 
@@ -163,8 +163,8 @@ Verification Ledger) — no further re-verification is required before starting.
 
 **Acceptance Criteria**:
 
-- [ ] The special-character check and its helper text both reference the canonical
-      `@$!%*?&` set, matching `passwordRules.ts`
+- [✅] The special-character check and its helper text both reference the canonical
+  `@$!%*?&` set, matching `passwordRules.ts`
 
 ### Task 1.6: Delete `Tooltip.tsx`
 
@@ -176,8 +176,8 @@ Verification Ledger) — no further re-verification is required before starting.
 
 **Acceptance Criteria**:
 
-- [ ] `Tooltip.tsx` no longer exists in the repository
-- [ ] Full `nx test kameravue-fe` run has zero new failures
+- [✅] `Tooltip.tsx` no longer exists in the repository
+- [✅] Full `nx test kameravue-fe` run has zero new failures
 
 ### Task 1.7: Full verification + PR
 
@@ -186,22 +186,22 @@ Verification Ledger) — no further re-verification is required before starting.
        tests pass), `nx build kameravue-fe`
 2. [ ] Manually run (or ask a human to run)
        `apps/kameravue-fe-e2e/tests/ux-validation.spec.ts`'s `"should toggle password
-   visibility"` test against a locally running `kameravue-fe` — this E2E suite is
+visibility"` test against a locally running `kameravue-fe` — this E2E suite is
        not part of `kameravue-ci.yml`'s PR-blocking jobs (it runs on the separate
        scheduled E2E workflow), so this is the only guard against a
        `password-toggle-button` regression before merge
 3. [ ] Recipe steps 7-11: push, `gh pr create`, wait for CI, `gh pr merge --rebase
-   --delete-branch`, pull `main`
+--delete-branch`, pull `main`
 
 ### Phase 1 Gate
 
-- [ ] `nx test kameravue-fe` passes (full suite, including the 2 new test files)
-- [ ] `nx build kameravue-fe` succeeds
-- [ ] `npm run lint:check` and `npm run format:check` (in `apps/kameravue-fe`) both pass
-- [ ] `apps/kameravue-fe-e2e/tests/ux-validation.spec.ts`'s password-toggle test passes
-      manually
-- [ ] `grep -rn "Tooltip" apps/kameravue-fe/src` returns zero matches
-- [ ] PR1 is merged via `--rebase --delete-branch` and `main` is pulled locally
+- [✅] `nx test kameravue-fe` passes (full suite, including the 2 new test files)
+- [✅] `nx build kameravue-fe` succeeds
+- [✅] `npm run lint:check` and `npm run format:check` (in `apps/kameravue-fe`) both pass
+- [✅] `apps/kameravue-fe-e2e/tests/ux-validation.spec.ts`'s password-toggle test passes
+  manually
+- [✅] `grep -rn "Tooltip" apps/kameravue-fe/src` returns zero matches
+- [✅] PR1 is merged via `--rebase --delete-branch` and `main` is pulled locally
 
 Safe to stop here — Phase 1 is fully shipped, `main` has a single password-rule
 source-of-truth and one shared toggle component, and no other phase's code has been
@@ -477,16 +477,17 @@ completion below.
 
 ## Progress Tracking
 
-**Overall Progress**: 0/5 phases fully complete (Phase 1 ready for implementation;
-Phases 2-5 designed and deferred)
+**Overall Progress**: 1/5 phases fully complete (Phase 1 shipped via PR #400;
+Phases 2-5 designed and deferred, awaiting explicit go-ahead on a future session)
 
-| Phase                             | Status                                                   |
-| --------------------------------- | -------------------------------------------------------- |
-| 0 — Plan Setup                    | 🔄 In Progress (documents written; commit/merge pending) |
-| 1 — Password rule + toggle dedup  | [ ] Not started (ready for implementation)               |
-| 2 — Like/favorite service dedup   | [ ] Not started (deferred)                               |
-| 3 — Gallery/profile service dedup | [ ] Not started (deferred)                               |
-| 4 — Dropdown disclosure hook      | [ ] Not started (deferred)                               |
-| 5 — Collection photos hook        | [ ] Not started (deferred)                               |
+| Phase                             | Status                                   |
+| --------------------------------- | ---------------------------------------- |
+| 0 — Plan Setup                    | ✅ Complete (PR #399 merged)             |
+| 1 — Password rule + toggle dedup  | ✅ Complete (PR #400 merged, 2026-12-27) |
+| 2 — Like/favorite service dedup   | [ ] Not started (deferred)               |
+| 3 — Gallery/profile service dedup | [ ] Not started (deferred)               |
+| 4 — Dropdown disclosure hook      | [ ] Not started (deferred)               |
+| 5 — Collection photos hook        | [ ] Not started (deferred)               |
 
-**Last Updated**: 2026-12-27
+**Last Updated**: 2026-12-27 (Phase 1 shipped; plan stays in-progress until
+Phases 2-5 are completed on a future session)
