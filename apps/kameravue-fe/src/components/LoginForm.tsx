@@ -9,22 +9,12 @@ import { loginUser } from '../services/api';
 import { LoginRequest, LoginFormData } from '../types/api';
 import { isAuthenticated } from '../lib/auth';
 import { FormField } from './ui/FormField';
+import { PasswordVisibilityToggle } from './ui/PasswordVisibilityToggle';
+import { passwordSchema } from '../lib/validation/passwordRules';
 
 const loginSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
-  password: z
-    .string()
-    .min(8, 'At least 8 characters')
-    .refine((val) => /[a-z]/.test(val), {
-      message: 'One lowercase letter (a-z)',
-    })
-    .refine((val) => /[A-Z]/.test(val), {
-      message: 'One uppercase letter (A-Z)',
-    })
-    .refine((val) => /[0-9]/.test(val), { message: 'One number (0-9)' })
-    .refine((val) => /[@$!%*?&]/.test(val), {
-      message: 'One special character (@$!%*?&)',
-    }),
+  password: passwordSchema,
 });
 
 export default function LoginForm() {
@@ -294,49 +284,11 @@ export default function LoginForm() {
                   className="w-full border-0 border-b-2 border-gray-300 focus:border-black focus:ring-0 pb-2 pr-10 bg-gray-100 text-gray-900 placeholder-gray-500 focus:outline-none transition-colors"
                   required
                 />
-                <button
-                  type="button"
-                  data-testid="password-toggle-button"
-                  className="absolute inset-y-0 right-0 flex items-center px-2 text-gray-400 hover:text-gray-600"
-                  onClick={() => setShowPassword(!showPassword)}
-                  title={showPassword ? 'Hide password' : 'Show password'}
-                >
-                  {showPassword ? (
-                    <svg
-                      className="w-5 h-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L6.187 6.187m7.032 7.032l3.71 3.71M9.878 9.878L6.187 6.187m0 0L3 3m18 18l-3-3"
-                      />
-                    </svg>
-                  ) : (
-                    <svg
-                      className="w-5 h-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                      />
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                      />
-                    </svg>
-                  )}
-                </button>
+                <PasswordVisibilityToggle
+                  visible={showPassword}
+                  onToggle={() => setShowPassword(!showPassword)}
+                  testId="password-toggle-button"
+                />
               </div>
             </FormField>
 
