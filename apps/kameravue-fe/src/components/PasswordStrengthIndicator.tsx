@@ -18,6 +18,7 @@
  */
 
 import { useMemo } from 'react';
+import { PASSWORD_REGEX } from '../lib/validation/passwordRules';
 
 export interface PasswordStrengthIndicatorProps {
   /** Password string to analyze */
@@ -52,7 +53,7 @@ export function PasswordStrengthIndicator({
     if (/[a-z]/.test(password)) score += 12.5; // Has lowercase
     if (/[A-Z]/.test(password)) score += 12.5; // Has uppercase
     if (/[0-9]/.test(password)) score += 12.5; // Has number
-    if (/[^a-zA-Z0-9]/.test(password)) score += 12.5; // Has special char
+    if (PASSWORD_REGEX.special.test(password)) score += 12.5; // Has special char
 
     // Determine level
     let level: StrengthLevel;
@@ -114,8 +115,8 @@ export function PasswordStrengthIndicator({
         {password.length >= 12 && !/[0-9]/.test(password) && (
           <p className="text-yellow-600">• Add numbers</p>
         )}
-        {password.length >= 12 && !/[^a-zA-Z0-9]/.test(password) && (
-          <p className="text-yellow-600">• Add special characters (!@#$%^&*)</p>
+        {password.length >= 12 && !PASSWORD_REGEX.special.test(password) && (
+          <p className="text-yellow-600">• Add special characters (@$!%*?&)</p>
         )}
         {strength.level === 'strong' && (
           <p className="text-green-600">✓ Great password! Very secure.</p>
