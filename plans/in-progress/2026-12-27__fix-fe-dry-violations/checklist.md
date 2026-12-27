@@ -78,14 +78,14 @@ Verification Ledger) — no further re-verification is required before starting.
 
 ### Task 1.1: Create `passwordRules.ts` and its test
 
-1. [ ] Create `apps/kameravue-fe/src/lib/validation/passwordRules.ts` exporting
-       `PASSWORD_REGEX`, `PASSWORD_MESSAGES`, and `passwordSchema` exactly as specified
-       in technical-design.md's "`passwordRules.ts` — Design" section
-2. [ ] Create `apps/kameravue-fe/src/__tests__/lib/validation/passwordRules.test.ts`
-       with the table-driven test cases from technical-design.md's Test Plan
-3. [ ] Run `nx test kameravue-fe -- passwordRules` — new test file passes
-4. [ ] Recipe steps 1, 3-6 (branch `refactor/password-rule-ssot`, lint, test, build,
-       commit): **COMMIT 1**: `refactor(auth): add shared password rules module`
+1. [✅] Create `apps/kameravue-fe/src/lib/validation/passwordRules.ts` exporting
+   `PASSWORD_REGEX`, `PASSWORD_MESSAGES`, and `passwordSchema` exactly as specified
+   in technical-design.md's "`passwordRules.ts` — Design" section
+2. [✅] Create `apps/kameravue-fe/src/__tests__/lib/validation/passwordRules.test.ts`
+   with the table-driven test cases from technical-design.md's Test Plan
+3. [✅] Run `nx test kameravue-fe -- passwordRules` — new test file passes
+4. [✅] Recipe steps 1, 3-6 (branch `refactor/password-rule-ssot`, lint, test, build,
+   commit): **COMMIT 1**: `refactor(auth): add shared password rules module`
 
 **Acceptance Criteria**:
 
@@ -95,13 +95,13 @@ Verification Ledger) — no further re-verification is required before starting.
 
 ### Task 1.2: Create `PasswordVisibilityToggle.tsx` and its test
 
-1. [ ] Create `apps/kameravue-fe/src/components/ui/PasswordVisibilityToggle.tsx`
-       exactly as specified in technical-design.md's "`PasswordVisibilityToggle.tsx` —
-       Design" section, using the exact SVG path data quoted there
-2. [ ] Create `apps/kameravue-fe/src/__tests__/components/ui/PasswordVisibilityToggle.test.tsx`
-       with the render + interaction tests from technical-design.md's Test Plan
-3. [ ] Run `nx test kameravue-fe -- PasswordVisibilityToggle` — new test file passes
-4. [ ] **COMMIT 2**: `refactor(ui): add shared password visibility toggle component`
+1. [✅] Create `apps/kameravue-fe/src/components/ui/PasswordVisibilityToggle.tsx`
+   exactly as specified in technical-design.md's "`PasswordVisibilityToggle.tsx` —
+   Design" section, using the exact SVG path data quoted there
+2. [✅] Create `apps/kameravue-fe/src/__tests__/components/ui/PasswordVisibilityToggle.test.tsx`
+   with the render + interaction tests from technical-design.md's Test Plan
+3. [✅] Run `nx test kameravue-fe -- PasswordVisibilityToggle` — new test file passes
+4. [✅] **COMMIT 2**: `refactor(ui): add shared password visibility toggle component`
 
 **Acceptance Criteria**:
 
@@ -113,15 +113,15 @@ Verification Ledger) — no further re-verification is required before starting.
 
 ### Task 1.3: Migrate `LoginForm.tsx`
 
-1. [ ] Add `import { passwordSchema } from '../lib/validation/passwordRules';` and
-       `import { PasswordVisibilityToggle } from './ui/PasswordVisibilityToggle';`
-2. [ ] Replace `loginSchema`'s inline `.refine()` password chain (lines 13-28) with
-       `password: passwordSchema`
-3. [ ] Replace the lines 297-339 toggle `<button>` block with
-       `<PasswordVisibilityToggle visible={showPassword} onToggle={() => setShowPassword(!showPassword)} testId="password-toggle-button" />`
-4. [ ] Run `nx test kameravue-fe -- LoginForm` — existing `LoginForm.test.tsx` still
-       passes unchanged
-5. [ ] **COMMIT 3**: `refactor(auth): migrate loginform to shared password modules`
+1. [✅] Add `import { passwordSchema } from '../lib/validation/passwordRules';` and
+   `import { PasswordVisibilityToggle } from './ui/PasswordVisibilityToggle';`
+2. [✅] Replace `loginSchema`'s inline `.refine()` password chain (lines 13-28) with
+   `password: passwordSchema`
+3. [✅] Replace the lines 297-339 toggle `<button>` block with
+   `<PasswordVisibilityToggle visible={showPassword} onToggle={() => setShowPassword(!showPassword)} testId="password-toggle-button" />`
+4. [✅] Run `nx test kameravue-fe -- LoginForm` — existing `LoginForm.test.tsx` still
+   passes unchanged
+5. [✅] **COMMIT 3**: `refactor(auth): migrate loginform to shared password modules`
 
 **Acceptance Criteria**:
 
@@ -130,19 +130,19 @@ Verification Ledger) — no further re-verification is required before starting.
 
 ### Task 1.4: Migrate `RegistrationForm.tsx`
 
-1. [ ] Add the same `passwordSchema` import and a `PasswordVisibilityToggle` import
-2. [ ] Remove `import Tooltip from './Tooltip';` (line 7)
-3. [ ] Replace `registrationSchema`'s inline `.regex()` password chain (lines 13-29)
-       with `password: passwordSchema`
-4. [ ] Replace the lines 302-347 `<Tooltip>...</Tooltip>` wrapper with
-       `<PasswordVisibilityToggle visible={showPassword} onToggle={() => setShowPassword(!showPassword)} />`
-5. [ ] Replace the lines 375-424 `<Tooltip>...</Tooltip>` wrapper with
-       `<PasswordVisibilityToggle visible={showConfirmPassword} onToggle={() => setShowConfirmPassword(!showConfirmPassword)} />`
-6. [ ] `grep -n "Tooltip" apps/kameravue-fe/src/components/RegistrationForm.tsx` returns
-       zero matches
-7. [ ] Run `nx test kameravue-fe -- RegistrationForm` — existing
-       `RegistrationForm.test.tsx` still passes unchanged
-8. [ ] **COMMIT 4**: `refactor(auth): migrate registrationform to shared password modules`
+1. [✅] Add the same `passwordSchema` import and a `PasswordVisibilityToggle` import
+2. [✅] Remove `import Tooltip from './Tooltip';` (line 7)
+3. [✅] Replace `registrationSchema`'s inline `.regex()` password chain (lines 13-29)
+   with `password: passwordSchema`
+4. [✅] Replace the lines 302-347 `<Tooltip>...</Tooltip>` wrapper with
+   `<PasswordVisibilityToggle visible={showPassword} onToggle={() => setShowPassword(!showPassword)} />`
+5. [✅] Replace the lines 375-424 `<Tooltip>...</Tooltip>` wrapper with
+   `<PasswordVisibilityToggle visible={showConfirmPassword} onToggle={() => setShowConfirmPassword(!showConfirmPassword)} />`
+6. [✅] `grep -n "Tooltip" apps/kameravue-fe/src/components/RegistrationForm.tsx` returns
+   zero matches
+7. [✅] Run `nx test kameravue-fe -- RegistrationForm` — existing
+   `RegistrationForm.test.tsx` still passes unchanged
+8. [✅] **COMMIT 4**: `refactor(auth): migrate registrationform to shared password modules`
 
 **Acceptance Criteria**:
 
@@ -152,14 +152,14 @@ Verification Ledger) — no further re-verification is required before starting.
 
 ### Task 1.5: Align `PasswordStrengthIndicator.tsx` (dead code, zero live risk)
 
-1. [ ] Add `import { PASSWORD_REGEX } from '../lib/validation/passwordRules';`
-2. [ ] Replace line 55's `if (/[^a-zA-Z0-9]/.test(password)) score += 12.5;` with
-       `if (PASSWORD_REGEX.special.test(password)) score += 12.5;`
-3. [ ] Replace line 118's `'• Add special characters (!@#$%^&*)'` with
-       `'• Add special characters (@$!%*?&)'`
-4. [ ] Confirm via `grep -rn "PasswordStrengthIndicator" apps/kameravue-fe/src` that
-       this component still has zero consumers (no behavior-change risk introduced)
-5. [ ] **COMMIT 5**: `refactor(auth): align password strength indicator to shared regex`
+1. [✅] Add `import { PASSWORD_REGEX } from '../lib/validation/passwordRules';`
+2. [✅] Replace line 55's `if (/[^a-zA-Z0-9]/.test(password)) score += 12.5;` with
+   `if (PASSWORD_REGEX.special.test(password)) score += 12.5;`
+3. [✅] Replace line 118's `'• Add special characters (!@#$%^&*)'` with
+   `'• Add special characters (@$!%*?&)'`
+4. [✅] Confirm via `grep -rn "PasswordStrengthIndicator" apps/kameravue-fe/src` that
+   this component still has zero consumers (no behavior-change risk introduced)
+5. [✅] **COMMIT 5**: `refactor(auth): align password strength indicator to shared regex`
 
 **Acceptance Criteria**:
 
@@ -168,11 +168,11 @@ Verification Ledger) — no further re-verification is required before starting.
 
 ### Task 1.6: Delete `Tooltip.tsx`
 
-1. [ ] `grep -rn "Tooltip" apps/kameravue-fe/src` — confirm zero remaining references
-       anywhere (Task 1.4 already removed the only consumer)
-2. [ ] `git rm apps/kameravue-fe/src/components/Tooltip.tsx`
-3. [ ] Run `nx test kameravue-fe` (full suite) — no test references the deleted file
-4. [ ] **COMMIT 6**: `refactor(ui): remove unused tooltip component`
+1. [✅] `grep -rn "Tooltip" apps/kameravue-fe/src` — confirm zero remaining references
+   anywhere (Task 1.4 already removed the only consumer)
+2. [✅] `git rm apps/kameravue-fe/src/components/Tooltip.tsx`
+3. [✅] Run `nx test kameravue-fe` (full suite) — no test references the deleted file
+4. [✅] **COMMIT 6**: `refactor(ui): remove unused tooltip component`
 
 **Acceptance Criteria**:
 
@@ -181,16 +181,16 @@ Verification Ledger) — no further re-verification is required before starting.
 
 ### Task 1.7: Full verification + PR
 
-1. [ ] Recipe steps 3-5 against the full accumulated diff: `npm run lint:check`,
-       `npm run format:check`, `nx test kameravue-fe` (full suite, all existing +new
-       tests pass), `nx build kameravue-fe`
-2. [ ] Manually run (or ask a human to run)
-       `apps/kameravue-fe-e2e/tests/ux-validation.spec.ts`'s `"should toggle password
+1. [✅] Recipe steps 3-5 against the full accumulated diff: `npm run lint:check`,
+   `npm run format:check`, `nx test kameravue-fe` (full suite, all existing +new
+   tests pass), `nx build kameravue-fe`
+2. [✅] Manually run (or ask a human to run)
+   `apps/kameravue-fe-e2e/tests/ux-validation.spec.ts`'s `"should toggle password
 visibility"` test against a locally running `kameravue-fe` — this E2E suite is
-       not part of `kameravue-ci.yml`'s PR-blocking jobs (it runs on the separate
-       scheduled E2E workflow), so this is the only guard against a
-       `password-toggle-button` regression before merge
-3. [ ] Recipe steps 7-11: push, `gh pr create`, wait for CI, `gh pr merge --rebase
+   not part of `kameravue-ci.yml`'s PR-blocking jobs (it runs on the separate
+   scheduled E2E workflow), so this is the only guard against a
+   `password-toggle-button` regression before merge
+3. [✅] Recipe steps 7-11: push, `gh pr create`, wait for CI, `gh pr merge --rebase
 --delete-branch`, pull `main`
 
 ### Phase 1 Gate
