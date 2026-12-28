@@ -38,29 +38,41 @@ const DEFAULT_HEADERS: HeadersInit = {
 
 /**
  * Generic API request handler with error handling
+ *
+ * Content-Type is only forced to `application/json` when the request body is
+ * not `FormData` — a `FormData` body needs the browser to set its own
+ * `multipart/form-data; boundary=...` header. Response parsing only attempts
+ * `JSON.parse()` when the response actually has a body and that body is
+ * non-empty; empty bodies (e.g. 201/204 responses) resolve with `data: undefined`.
  */
-async function apiRequest<T>(
+export async function apiRequest<T>(
   url: string,
   options: RequestInit = {}
 ): Promise<ApiResponse<T>> {
   try {
+    const isFormData = options.body instanceof FormData;
+
     const response = await fetch(`${API_BASE_URL}${url}`, {
       ...options,
       credentials: 'include', // Important for CORS with cookies/auth
       headers: {
-        ...DEFAULT_HEADERS,
+        ...(isFormData ? { Accept: 'application/json' } : DEFAULT_HEADERS),
         ...options.headers,
       },
     });
 
+    const contentType = response.headers.get('content-type') || '';
+    const isJson = contentType.includes('application/json');
     const responseText = await response.text();
-    let data: T | ApiError;
 
-    try {
+    let data: T | ApiError | undefined;
+
+    if (responseText) {
+      if (!isJson) {
+        // If response has a body but it's not JSON, treat as error
+        throw new Error('Invalid response format');
+      }
       data = JSON.parse(responseText);
-    } catch {
-      // If response is not JSON, treat as error
-      throw new Error('Invalid response format');
     }
 
     if (response.ok) {
@@ -70,7 +82,10 @@ async function apiRequest<T>(
       };
     } else {
       return {
-        error: data as ApiError,
+        error: (data as ApiError | undefined) ?? {
+          message: response.statusText || 'Request failed',
+          errorCode: 'UNKNOWN_ERROR',
+        },
         status: response.status,
       };
     }
