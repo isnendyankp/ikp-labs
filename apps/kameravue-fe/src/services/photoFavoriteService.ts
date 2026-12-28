@@ -31,13 +31,9 @@
  * - Endpoint: /api/gallery/photo/{id}/favorite
  */
 
-import { GalleryListResponse, ApiResponse, ApiError } from '../types/api';
+import { GalleryListResponse, ApiResponse } from '../types/api';
 import { createAuthHeaders } from '../lib/apiClient';
-
-// === CONFIGURATION ===
-
-// Use environment variable for production, fallback to localhost for development
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8081';
+import { apiRequest } from './api';
 
 // === API FUNCTIONS ===
 
@@ -66,37 +62,21 @@ export async function favoritePhoto(
 ): Promise<ApiResponse<void>> {
   console.log('⭐ Favoriting photo:', photoId);
 
-  try {
-    const response = await fetch(
-      `${API_BASE_URL}/api/gallery/photo/${photoId}/favorite`,
-      {
-        method: 'POST',
-        headers: createAuthHeaders(),
-        credentials: 'include',
-      }
-    );
-
-    // Backend returns 201 Created with empty body
-    if (response.ok) {
-      console.log('✅ Photo favorited successfully:', photoId);
-      return { data: undefined, status: response.status };
-    } else {
-      // Error responses have JSON body
-      const errorData = await response.json();
-      console.error('❌ Favorite failed:', errorData);
-      return { error: errorData as ApiError, status: response.status };
+  const response = await apiRequest<void>(
+    `/api/gallery/photo/${photoId}/favorite`,
+    {
+      method: 'POST',
+      headers: createAuthHeaders(),
     }
-  } catch (error) {
-    console.error('❌ Favorite error:', error);
-    return {
-      error: {
-        message:
-          error instanceof Error ? error.message : 'Failed to favorite photo',
-        errorCode: 'FAVORITE_ERROR',
-      },
-      status: 0,
-    };
+  );
+
+  if (response.error) {
+    console.error('❌ Favorite failed:', response.error);
+  } else {
+    console.log('✅ Photo favorited successfully:', photoId);
   }
+
+  return response;
 }
 
 /**
@@ -121,37 +101,21 @@ export async function unfavoritePhoto(
 ): Promise<ApiResponse<void>> {
   console.log('⭐→☆ Unfavoriting photo:', photoId);
 
-  try {
-    const response = await fetch(
-      `${API_BASE_URL}/api/gallery/photo/${photoId}/favorite`,
-      {
-        method: 'DELETE',
-        headers: createAuthHeaders(),
-        credentials: 'include',
-      }
-    );
-
-    // Backend returns 204 No Content with empty body
-    if (response.ok) {
-      console.log('✅ Photo unfavorited successfully:', photoId);
-      return { data: undefined, status: response.status };
-    } else {
-      // Error responses have JSON body
-      const errorData = await response.json();
-      console.error('❌ Unfavorite failed:', errorData);
-      return { error: errorData as ApiError, status: response.status };
+  const response = await apiRequest<void>(
+    `/api/gallery/photo/${photoId}/favorite`,
+    {
+      method: 'DELETE',
+      headers: createAuthHeaders(),
     }
-  } catch (error) {
-    console.error('❌ Unfavorite error:', error);
-    return {
-      error: {
-        message:
-          error instanceof Error ? error.message : 'Failed to unfavorite photo',
-        errorCode: 'UNFAVORITE_ERROR',
-      },
-      status: 0,
-    };
+  );
+
+  if (response.error) {
+    console.error('❌ Unfavorite failed:', response.error);
+  } else {
+    console.log('✅ Photo unfavorited successfully:', photoId);
   }
+
+  return response;
 }
 
 /**
@@ -193,46 +157,28 @@ export async function getFavoritedPhotos(
 ): Promise<ApiResponse<GalleryListResponse>> {
   console.log('🚀 Fetching favorited photos:', { page, size, sortBy });
 
-  try {
-    const response = await fetch(
-      `${API_BASE_URL}/api/gallery/favorited-photos?page=${page}&size=${size}&sortBy=${sortBy}`,
-      {
-        method: 'GET',
-        headers: createAuthHeaders(),
-        credentials: 'include',
-      }
-    );
-
-    const listResponse = await response.json();
-
-    if (response.ok) {
-      // Backend returns GalleryListResponse with photos array and pagination metadata
-      console.log(
-        '✅ Favorited photos fetched:',
-        listResponse.photos?.length || 0,
-        'Page:',
-        listResponse.currentPage,
-        'Total:',
-        listResponse.totalPhotos
-      );
-      return { data: listResponse, status: response.status };
-    } else {
-      console.error('❌ Fetch favorited photos failed:', listResponse);
-      return { error: listResponse as ApiError, status: response.status };
+  const response = await apiRequest<GalleryListResponse>(
+    `/api/gallery/favorited-photos?page=${page}&size=${size}&sortBy=${sortBy}`,
+    {
+      method: 'GET',
+      headers: createAuthHeaders(),
     }
-  } catch (error) {
-    console.error('❌ Fetch favorited photos error:', error);
-    return {
-      error: {
-        message:
-          error instanceof Error
-            ? error.message
-            : 'Failed to fetch favorited photos',
-        errorCode: 'FETCH_ERROR',
-      },
-      status: 0,
-    };
+  );
+
+  if (response.error) {
+    console.error('❌ Fetch favorited photos failed:', response.error);
+  } else {
+    console.log(
+      '✅ Favorited photos fetched:',
+      response.data?.photos?.length || 0,
+      'Page:',
+      response.data?.currentPage,
+      'Total:',
+      response.data?.totalItems
+    );
   }
+
+  return response;
 }
 
 // === EXPORT DEFAULT ===
