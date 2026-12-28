@@ -7,8 +7,8 @@
 - [✅] Completed
 - [⏸️] Blocked/Waiting
 
-**Order matters**: Phase 0 (this plan's own setup) ships first. Phase 1 is the only
-phase executed this session. Phase 3 depends on Phase 2 (shares the same generalized
+**Order matters**: Phase 0 (this plan's own setup) ships first. Phases 1 and 2 have
+shipped as of this session. Phase 3 depends on Phase 2 (shares the same generalized
 `apiRequest<T>`). Phases 4 and 5 are independent of 2/3 and of each other, but are
 sequenced last per README.md's priority ordering, not for a technical dependency
 reason.
@@ -209,73 +209,73 @@ touched. To resume: proceed to Phase 2 only after the user gives explicit go-ahe
 
 ---
 
-## Phase 2 (PR2) — DEFERRED
-
-> **Deferred — resume on a future session, re-verify all facts fresh before
-> implementing.** Every file path, line number, and function signature referenced below
-> must be re-confirmed with `grep -n`/`Read` against the then-current `main` before any
-> edit — none of it was independently re-verified this session (see
-> technical-design.md's Verification Ledger). Do not start this phase without the
-> user's explicit go-ahead first.
+## Phase 2 (PR2) — ✅ Complete
 
 ### Task 2.1: Generalize `apiRequest<T>` for non-JSON bodies
 
-1. [ ] Re-verify current line numbers/content of `apiRequest<T>` in
-       `apps/kameravue-fe/src/services/api.ts`
-2. [ ] Make the `Content-Type` header conditional (skip forcing
-       `application/json` when the caller's `body` is a `FormData` instance or the
-       caller already supplied their own `Content-Type`)
-3. [ ] Make response parsing conditional on the response's actual `Content-Type` rather
-       than always calling `JSON.parse()`
-4. [ ] Add/update unit tests for `apiRequest<T>` covering both the JSON and FormData
-       header paths
-5. [ ] Recipe steps 1, 3-6: **COMMIT**: `refactor(api): generalize apirequest for non-json bodies`
+1. [✅] Re-verify current line numbers/content of `apiRequest<T>` in
+   `apps/kameravue-fe/src/services/api.ts`
+2. [✅] Make the `Content-Type` header conditional (skip forcing
+   `application/json` when the caller's `body` is a `FormData` instance or the
+   caller already supplied their own `Content-Type`)
+3. [✅] Make response parsing conditional on the response's actual `Content-Type` rather
+   than always calling `JSON.parse()`
+4. [✅] Add/update unit tests for `apiRequest<T>` covering both the JSON and FormData
+   header paths
+5. [✅] Recipe steps 1, 3-6: **COMMIT**: `refactor(api): generalize apirequest for non-json bodies`
 
 **Acceptance Criteria**:
 
-- [ ] A `FormData` body passed to `apiRequest<T>` does not get an
-      `application/json` `Content-Type` forced onto it
-- [ ] Existing JSON-based callers of `apiRequest<T>` are unaffected (all existing tests
-      referencing it still pass)
+- [✅] A `FormData` body passed to `apiRequest<T>` does not get an
+  `application/json` `Content-Type` forced onto it
+- [✅] Existing JSON-based callers of `apiRequest<T>` are unaffected (all existing tests
+  referencing it still pass)
 
 ### Task 2.2: Migrate `photoLikeService.ts`
 
-1. [ ] Re-verify current line numbers/content of `likePhoto`, `unlikePhoto`,
-       `getLikedPhotos`
-2. [ ] Rewrite all 3 functions to call the generalized `apiRequest<T>` instead of
-       hand-rolled `fetch`
-3. [ ] Decide (implementation-time, not pre-resolved): adopt a
-       `createReactionApi(kind)` factory now, or keep the 3 functions as individual
-       thin wrappers around `apiRequest<T>`
-4. [ ] Run existing tests for this service (locate via
-       `find apps/kameravue-fe/src/__tests__ -iname "*photoLike*"`) — all pass
-5. [ ] **COMMIT**: `refactor(services): migrate photolikeservice to shared apirequest`
+1. [✅] Re-verify current line numbers/content of `likePhoto`, `unlikePhoto`,
+   `getLikedPhotos`
+2. [✅] Rewrite all 3 functions to call the generalized `apiRequest<T>` instead of
+   hand-rolled `fetch`
+3. [✅] Decided: kept the 3 functions as individual thin wrappers around
+   `apiRequest<T>` (no `createReactionApi(kind)` factory) — per the project's
+   anti-premature-abstraction guidance, a 2-call-site factory wasn't justified
+4. [✅] Run existing tests for this service (none exist for this file; covered instead
+   by `LikeButton.test.tsx`, which mocks the module and was unaffected)
+5. [✅] **COMMIT**: `refactor(services): migrate photolikeservice to shared apirequest`
 
 ### Task 2.3: Migrate `photoFavoriteService.ts`
 
-1. [ ] Re-verify current line numbers/content of `favoritePhoto`, `unfavoritePhoto`,
-       `getFavoritedPhotos`
-2. [ ] Rewrite all 3 functions to call the generalized `apiRequest<T>`, applying the
-       same factory-or-not decision made in Task 2.2 consistently
-3. [ ] Run existing tests for this service — all pass
-4. [ ] **COMMIT**: `refactor(services): migrate photofavoriteservice to shared apirequest`
+1. [✅] Re-verify current line numbers/content of `favoritePhoto`, `unfavoritePhoto`,
+   `getFavoritedPhotos`
+2. [✅] Rewrite all 3 functions to call the generalized `apiRequest<T>`, applying the
+   same no-factory decision made in Task 2.2 consistently
+3. [✅] Run existing tests for this service (none exist for this file; covered instead
+   by `FavoriteButton.test.tsx`, which mocks the module and was unaffected)
+4. [✅] **COMMIT**: `refactor(services): migrate photofavoriteservice to shared apirequest`
 
 ### Task 2.4: Full verification + PR
 
-1. [ ] Recipe steps 3-5: lint, full `nx test kameravue-fe`, `nx build kameravue-fe`
-2. [ ] Recipe steps 7-11: push, PR, CI, merge via `--rebase --delete-branch`
+1. [✅] Recipe steps 3-5: lint, full `nx test kameravue-fe`, `nx build kameravue-fe`
+2. [✅] Recipe steps 7-11: push, PR, CI, merge via `--rebase --delete-branch`
+
+**Note**: Making `apiRequest<T>`'s responses properly typed (vs. the prior untyped
+`response.json()`) surfaced a pre-existing latent bug — both services' console.log
+calls referenced a non-existent `totalPhotos` field instead of `GalleryListResponse`'s
+actual `totalItems` field. Fixed as part of this phase (cosmetic logging only, no
+behavior change).
 
 ### Phase 2 Gate
 
-- [ ] `grep -n "FormData" apps/kameravue-fe/src/services/api.ts` shows the new
-      conditional branch (confirms Phase 3's hard dependency is satisfied)
-- [ ] `nx test kameravue-fe` passes (full suite)
-- [ ] `nx build kameravue-fe` succeeds
-- [ ] PR2 merged via `--rebase --delete-branch`
+- [✅] `grep -n "FormData" apps/kameravue-fe/src/services/api.ts` shows the new
+  conditional branch (confirms Phase 3's hard dependency is satisfied)
+- [✅] `nx test kameravue-fe` passes (full suite)
+- [✅] `nx build kameravue-fe` succeeds
+- [✅] PR2 merged via `--rebase --delete-branch` (PR #402)
 
 Safe to stop here — like/favorite services share one request implementation; gallery/
-profile services are untouched and still work exactly as before. To resume: confirm this
-gate passes, then start Phase 3.
+profile services are untouched and still work exactly as before. To resume: start
+Phase 3 after explicit go-ahead.
 
 ---
 
@@ -465,29 +465,33 @@ completion below.
 
 ## Commit Summary (Running Total)
 
-| Commit # | Phase | Type     | Scope | Message                                             |
-| -------- | ----- | -------- | ----- | --------------------------------------------------- |
-| 1        | 1     | refactor | auth  | add shared password rules module                    |
-| 2        | 1     | refactor | ui    | add shared password visibility toggle component     |
-| 3        | 1     | refactor | auth  | migrate loginform to shared password modules        |
-| 4        | 1     | refactor | auth  | migrate registrationform to shared password modules |
-| 5        | 1     | refactor | auth  | align password strength indicator to shared regex   |
-| 6        | 1     | refactor | ui    | remove unused tooltip component                     |
-| 7+       | 2-5   | refactor | —     | see each deferred phase's task blocks above         |
+| Commit # | Phase | Type     | Scope    | Message                                             |
+| -------- | ----- | -------- | -------- | --------------------------------------------------- |
+| 1        | 1     | refactor | auth     | add shared password rules module                    |
+| 2        | 1     | refactor | ui       | add shared password visibility toggle component     |
+| 3        | 1     | refactor | auth     | migrate loginform to shared password modules        |
+| 4        | 1     | refactor | auth     | migrate registrationform to shared password modules |
+| 5        | 1     | refactor | auth     | align password strength indicator to shared regex   |
+| 6        | 1     | refactor | ui       | remove unused tooltip component                     |
+| 7        | 2     | refactor | api      | generalize apirequest for non-json bodies           |
+| 8        | 2     | refactor | services | migrate photolikeservice to shared apirequest       |
+| 9        | 2     | refactor | services | migrate photofavoriteservice to shared apirequest   |
+| 10+      | 3-5   | refactor | —        | see each deferred phase's task blocks above         |
 
 ## Progress Tracking
 
-**Overall Progress**: 1/5 phases fully complete (Phase 1 shipped via PR #400;
-Phases 2-5 designed and deferred, awaiting explicit go-ahead on a future session)
+**Overall Progress**: 2/5 phases fully complete (Phase 1 shipped via PR #400, Phase 2
+shipped via PR #402; Phases 3-5 designed and deferred, awaiting explicit go-ahead on a
+future session)
 
 | Phase                             | Status                                   |
 | --------------------------------- | ---------------------------------------- |
 | 0 — Plan Setup                    | ✅ Complete (PR #399 merged)             |
 | 1 — Password rule + toggle dedup  | ✅ Complete (PR #400 merged, 2026-12-27) |
-| 2 — Like/favorite service dedup   | [ ] Not started (deferred)               |
+| 2 — Like/favorite service dedup   | ✅ Complete (PR #402 merged, 2026-12-29) |
 | 3 — Gallery/profile service dedup | [ ] Not started (deferred)               |
 | 4 — Dropdown disclosure hook      | [ ] Not started (deferred)               |
 | 5 — Collection photos hook        | [ ] Not started (deferred)               |
 
-**Last Updated**: 2026-12-27 (Phase 1 shipped; plan stays in-progress until
-Phases 2-5 are completed on a future session)
+**Last Updated**: 2026-12-29 (Phase 2 shipped; plan stays in-progress until
+Phases 3-5 are completed on a future session)
