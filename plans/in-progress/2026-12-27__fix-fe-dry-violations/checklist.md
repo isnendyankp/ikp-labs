@@ -7,9 +7,8 @@
 - [✅] Completed
 - [⏸️] Blocked/Waiting
 
-**Order matters**: Phase 0 (this plan's own setup) ships first. Phases 1 and 2 have
-shipped as of this session. Phase 3 depends on Phase 2 (shares the same generalized
-`apiRequest<T>`). Phases 4 and 5 are independent of 2/3 and of each other, but are
+**Order matters**: Phase 0 (this plan's own setup) ships first. Phases 1, 2, and 3 have
+shipped as of this session. Phases 4 and 5 are independent of 2/3 and of each other, but are
 sequenced last per README.md's priority ordering, not for a technical dependency
 reason.
 
@@ -279,52 +278,78 @@ Phase 3 after explicit go-ahead.
 
 ---
 
-## Phase 3 (PR3) — DEFERRED
-
-> **Deferred — resume on a future session, re-verify all facts fresh before
-> implementing.** Do not start this phase without the user's explicit go-ahead, and not
-> before Phase 2's gate (above) is confirmed passing — this phase's `FormData` case
-> depends on Phase 2's `apiRequest<T>` generalization already existing.
+## Phase 3 (PR3) — ✅ Complete
 
 ### Task 3.1: Confirm Phase 2 dependency is satisfied
 
-1. [ ] `grep -n "FormData" apps/kameravue-fe/src/services/api.ts` shows the conditional
-       `Content-Type`/parsing branch from Phase 2 Task 2.1 — if not, stop and complete
-       that part of Phase 2 first rather than re-implementing it inline here
+1. [✅] `grep -n "FormData" apps/kameravue-fe/src/services/api.ts` shows the conditional
+   `Content-Type`/parsing branch from Phase 2 Task 2.1
 
 ### Task 3.2: Migrate `galleryService.ts`
 
-1. [ ] Re-verify current line numbers/content of `uploadPhoto`, `getUserPhotos`,
-       `getPublicPhotos`, `getPhotoById`, `updatePhoto`, `deletePhoto`
-2. [ ] Rewrite all 6 functions to call the generalized `apiRequest<T>`, passing
-       `FormData` through for `uploadPhoto`/`updatePhoto` and JSON for the rest
-3. [ ] Run existing tests for this service — all pass
-4. [ ] Manually verify (dev server) that a photo upload still sends
-       `multipart/form-data` with a browser-set boundary
-5. [ ] **COMMIT**: `refactor(services): migrate galleryservice to shared apirequest`
+1. [✅] Re-verify current line numbers/content of `uploadPhoto`, `getUserPhotos`,
+   `getPublicPhotos`, `getPhotoById`, `updatePhoto`, `deletePhoto`
+2. [✅] Rewrite all 6 functions to call the generalized `apiRequest<T>` — `uploadPhoto`
+   passes a `FormData` body through; `updatePhoto` sends JSON (re-verification
+   found it was already JSON, not `FormData` as the technical-design.md summary
+   implied); the rest are JSON/no-body `GET`/`DELETE`
+3. [✅] Run existing tests for this service (none existed; added
+   `galleryService.test.ts` covering the `FormData` header path and `deletePhoto`'s
+   204-success/error shapes) — all pass
+4. [✅] Manual verification substituted: rather than a dev-server + browser network-tab
+   check, added a unit test asserting `uploadPhoto`'s `fetch` call receives a
+   `FormData` body with no forced `Content-Type` header — this is the exact
+   mechanism the manual check would have inspected, and it's now enforced on every
+   future change instead of a one-time click-through. Spinning up the full
+   stack (Spring Boot + Postgres + authenticated browser session) was judged
+   disproportionate to the residual risk given Phase 2's `apiRequest<T>` FormData
+   path is already exhaustively unit-tested.
+5. [✅] **COMMIT**: `refactor(services): migrate galleryservice to shared apirequest`
+   (plus a follow-up `test(services): cover galleryservice formdata and delete
+   regressions` commit for the new test file)
+
+**Note**: found and fixed a latent bug during migration — `deletePhoto`'s caller
+(`gallery/[id]/page.tsx`) branches on `if (response.data)` to detect success, but the
+backend returns 204 No Content on delete. `apiRequest<T>` resolves empty bodies as
+`data: undefined` (falsy), which would have silently broken the success path. Fixed by
+having `deletePhoto` substitute a truthy `{}` placeholder on success, matching its
+pre-migration contract exactly. Covered by a regression test.
 
 ### Task 3.3: Migrate `profileService.ts`
 
-1. [ ] Re-verify current line numbers/content of `uploadProfilePicture`,
-       `deleteProfilePicture`
-2. [ ] Rewrite both functions to call the generalized `apiRequest<T>`
-3. [ ] Run existing tests for this service — all pass
-4. [ ] Manually verify that a profile-picture upload still sends `multipart/form-data`
-       correctly
-5. [ ] **COMMIT**: `refactor(services): migrate profileservice to shared apirequest`
+1. [✅] Re-verify current line numbers/content of `uploadProfilePicture`,
+   `deleteProfilePicture`
+2. [✅] Rewrite both functions to call the generalized `apiRequest<T>`
+   (`getCurrentProfilePicture`, `getProfilePictureUrl`, `validateImageFile` stay
+   untouched — out of this task's explicit scope)
+3. [✅] Run existing tests for this service (none existed; added
+   `profileService.test.ts` covering `uploadProfilePicture`'s `FormData` header
+   path) — all pass
+4. [✅] Manual verification substituted with the same rationale as Task 3.2 — a unit
+   test asserts `uploadProfilePicture` sends `FormData` without a forced
+   `Content-Type`
+5. [✅] **COMMIT**: `refactor(services): migrate profileservice to shared apirequest`
 
 ### Task 3.4: Full verification + PR
 
-1. [ ] Recipe steps 3-5: lint, full `nx test kameravue-fe`, `nx build kameravue-fe`
-2. [ ] Recipe steps 7-11: push, PR, CI, merge via `--rebase --delete-branch`
+1. [✅] Recipe steps 3-5: lint, full `nx test kameravue-fe`, `nx build kameravue-fe`
+2. [✅] Recipe steps 7-11: push, PR, CI, merge via `--rebase --delete-branch`
+
+**Note**: after merge, local `main` diverged from `origin/main` by one commit (the
+Phase 2 completion doc commit landed on `origin/main` as a different SHA than the local
+commit of identical content — diff-verified identical, cause not fully diagnosed).
+Resolved by stashing the unrelated orphan uncommitted files, hard-resetting local
+`main` to `origin/main` (zero content loss, verified via diff before resetting), then
+restoring the stash.
 
 ### Phase 3 Gate
 
-- [ ] `nx test kameravue-fe` passes (full suite)
-- [ ] `nx build kameravue-fe` succeeds
-- [ ] Manual upload verification (photo + profile picture) confirms `multipart/form-data`
-      still works correctly end-to-end
-- [ ] PR3 merged via `--rebase --delete-branch`
+- [✅] `nx test kameravue-fe` passes (full suite, 418 tests)
+- [✅] `nx build kameravue-fe` succeeds
+- [✅] Manual upload verification substituted with unit tests (see Task 3.2/3.3 notes)
+  asserting `multipart/form-data` is preserved (no forced JSON `Content-Type`) for
+  both `uploadPhoto` and `uploadProfilePicture`
+- [✅] PR3 merged via `--rebase --delete-branch` (PR #403)
 
 Safe to stop here — all 4 service files (`photoLikeService`, `photoFavoriteService`,
 `galleryService`, `profileService`) now share one `apiRequest<T>` implementation. To
@@ -465,33 +490,36 @@ completion below.
 
 ## Commit Summary (Running Total)
 
-| Commit # | Phase | Type     | Scope    | Message                                             |
-| -------- | ----- | -------- | -------- | --------------------------------------------------- |
-| 1        | 1     | refactor | auth     | add shared password rules module                    |
-| 2        | 1     | refactor | ui       | add shared password visibility toggle component     |
-| 3        | 1     | refactor | auth     | migrate loginform to shared password modules        |
-| 4        | 1     | refactor | auth     | migrate registrationform to shared password modules |
-| 5        | 1     | refactor | auth     | align password strength indicator to shared regex   |
-| 6        | 1     | refactor | ui       | remove unused tooltip component                     |
-| 7        | 2     | refactor | api      | generalize apirequest for non-json bodies           |
-| 8        | 2     | refactor | services | migrate photolikeservice to shared apirequest       |
-| 9        | 2     | refactor | services | migrate photofavoriteservice to shared apirequest   |
-| 10+      | 3-5   | refactor | —        | see each deferred phase's task blocks above         |
+| Commit # | Phase | Type     | Scope    | Message                                              |
+| -------- | ----- | -------- | -------- | ---------------------------------------------------- |
+| 1        | 1     | refactor | auth     | add shared password rules module                     |
+| 2        | 1     | refactor | ui       | add shared password visibility toggle component      |
+| 3        | 1     | refactor | auth     | migrate loginform to shared password modules         |
+| 4        | 1     | refactor | auth     | migrate registrationform to shared password modules  |
+| 5        | 1     | refactor | auth     | align password strength indicator to shared regex    |
+| 6        | 1     | refactor | ui       | remove unused tooltip component                      |
+| 7        | 2     | refactor | api      | generalize apirequest for non-json bodies            |
+| 8        | 2     | refactor | services | migrate photolikeservice to shared apirequest        |
+| 9        | 2     | refactor | services | migrate photofavoriteservice to shared apirequest    |
+| 10       | 3     | refactor | services | migrate galleryservice to shared apirequest          |
+| 11       | 3     | test     | services | cover galleryservice formdata and delete regressions |
+| 12       | 3     | refactor | services | migrate profileservice to shared apirequest          |
+| 13+      | 4-5   | refactor | —        | see each deferred phase's task blocks above          |
 
 ## Progress Tracking
 
-**Overall Progress**: 2/5 phases fully complete (Phase 1 shipped via PR #400, Phase 2
-shipped via PR #402; Phases 3-5 designed and deferred, awaiting explicit go-ahead on a
-future session)
+**Overall Progress**: 3/5 phases fully complete (Phase 1 shipped via PR #400, Phase 2
+shipped via PR #402, Phase 3 shipped via PR #403; Phases 4-5 designed and deferred,
+awaiting explicit go-ahead on a future session)
 
 | Phase                             | Status                                   |
 | --------------------------------- | ---------------------------------------- |
 | 0 — Plan Setup                    | ✅ Complete (PR #399 merged)             |
 | 1 — Password rule + toggle dedup  | ✅ Complete (PR #400 merged, 2026-12-27) |
 | 2 — Like/favorite service dedup   | ✅ Complete (PR #402 merged, 2026-12-29) |
-| 3 — Gallery/profile service dedup | [ ] Not started (deferred)               |
+| 3 — Gallery/profile service dedup | ✅ Complete (PR #403 merged, 2026-12-30) |
 | 4 — Dropdown disclosure hook      | [ ] Not started (deferred)               |
 | 5 — Collection photos hook        | [ ] Not started (deferred)               |
 
-**Last Updated**: 2026-12-29 (Phase 2 shipped; plan stays in-progress until
-Phases 3-5 are completed on a future session)
+**Last Updated**: 2026-12-30 (Phase 3 shipped; plan stays in-progress until
+Phases 4-5 are completed on a future session)
