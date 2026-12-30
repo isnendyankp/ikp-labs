@@ -17,9 +17,9 @@ import {
   GalleryListResponse,
   GalleryUpdateRequest,
   ApiResponse,
-  ApiError,
 } from '../types/api';
 import { createAuthHeaders, createFormDataHeaders } from '../lib/apiClient';
+import { apiRequest } from './api';
 
 // === CONFIGURATION ===
 
@@ -45,39 +45,28 @@ export async function uploadPhoto(
 ): Promise<ApiResponse<GalleryPhotoResponse>> {
   console.log('🚀 Uploading photo:', { fileName: file.name, title, isPublic });
 
-  try {
-    const formData = new FormData();
-    formData.append('file', file);
-    if (title) formData.append('title', title);
-    if (description) formData.append('description', description);
-    formData.append('isPublic', String(isPublic));
+  const formData = new FormData();
+  formData.append('file', file);
+  if (title) formData.append('title', title);
+  if (description) formData.append('description', description);
+  formData.append('isPublic', String(isPublic));
 
-    const response = await fetch(`${API_BASE_URL}/api/gallery/upload`, {
+  const response = await apiRequest<GalleryPhotoResponse>(
+    '/api/gallery/upload',
+    {
       method: 'POST',
       headers: createFormDataHeaders(),
       body: formData,
-      credentials: 'include',
-    });
-
-    const data = await response.json();
-
-    if (response.ok) {
-      console.log('✅ Photo uploaded successfully:', data);
-      return { data, status: response.status };
-    } else {
-      console.error('❌ Upload failed:', data);
-      return { error: data as ApiError, status: response.status };
     }
-  } catch (error) {
-    console.error('❌ Upload error:', error);
-    return {
-      error: {
-        message: error instanceof Error ? error.message : 'Upload failed',
-        errorCode: 'UPLOAD_ERROR',
-      },
-      status: 0,
-    };
+  );
+
+  if (response.error) {
+    console.error('❌ Upload failed:', response.error);
+  } else {
+    console.log('✅ Photo uploaded successfully:', response.data);
   }
+
+  return response;
 }
 
 /**
@@ -99,44 +88,29 @@ export async function getUserPhotos(
 ): Promise<ApiResponse<GalleryListResponse>> {
   console.log('🚀 Fetching user photos:', { userId, page, size, sortBy });
 
-  try {
-    const response = await fetch(
-      `${API_BASE_URL}/api/gallery/my-photos?page=${page}&size=${size}&sortBy=${sortBy}`,
-      {
-        method: 'GET',
-        headers: createFormDataHeaders(),
-        credentials: 'include',
-      }
-    );
-
-    const listResponse = await response.json();
-
-    if (response.ok) {
-      // Backend returns GalleryListResponse object with photos array AND pagination metadata
-      console.log(
-        '✅ Photos fetched:',
-        listResponse.photos?.length || 0,
-        'Page:',
-        listResponse.currentPage,
-        'Total pages:',
-        listResponse.totalPages
-      );
-      return { data: listResponse, status: response.status };
-    } else {
-      console.error('❌ Fetch failed:', listResponse);
-      return { error: listResponse as ApiError, status: response.status };
+  const response = await apiRequest<GalleryListResponse>(
+    `/api/gallery/my-photos?page=${page}&size=${size}&sortBy=${sortBy}`,
+    {
+      method: 'GET',
+      headers: createFormDataHeaders(),
     }
-  } catch (error) {
-    console.error('❌ Fetch error:', error);
-    return {
-      error: {
-        message:
-          error instanceof Error ? error.message : 'Failed to fetch photos',
-        errorCode: 'FETCH_ERROR',
-      },
-      status: 0,
-    };
+  );
+
+  if (response.error) {
+    console.error('❌ Fetch failed:', response.error);
+  } else {
+    // Backend returns GalleryListResponse object with photos array AND pagination metadata
+    console.log(
+      '✅ Photos fetched:',
+      response.data?.photos?.length || 0,
+      'Page:',
+      response.data?.currentPage,
+      'Total pages:',
+      response.data?.totalPages
+    );
   }
+
+  return response;
 }
 
 /**
@@ -156,44 +130,29 @@ export async function getPublicPhotos(
 ): Promise<ApiResponse<GalleryListResponse>> {
   console.log('🚀 Fetching public photos:', { page, size, sortBy });
 
-  try {
-    const response = await fetch(
-      `${API_BASE_URL}/api/gallery/public?page=${page}&size=${size}&sortBy=${sortBy}`,
-      {
-        method: 'GET',
-        headers: createFormDataHeaders(),
-        credentials: 'include',
-      }
-    );
-
-    const listResponse = await response.json();
-
-    if (response.ok) {
-      // Backend returns GalleryListResponse object with photos array AND pagination metadata
-      console.log(
-        '✅ Public photos fetched:',
-        listResponse.photos?.length || 0,
-        'Page:',
-        listResponse.currentPage,
-        'Total pages:',
-        listResponse.totalPages
-      );
-      return { data: listResponse, status: response.status };
-    } else {
-      console.error('❌ Fetch failed:', listResponse);
-      return { error: listResponse as ApiError, status: response.status };
+  const response = await apiRequest<GalleryListResponse>(
+    `/api/gallery/public?page=${page}&size=${size}&sortBy=${sortBy}`,
+    {
+      method: 'GET',
+      headers: createFormDataHeaders(),
     }
-  } catch (error) {
-    console.error('❌ Fetch error:', error);
-    return {
-      error: {
-        message:
-          error instanceof Error ? error.message : 'Failed to fetch photos',
-        errorCode: 'FETCH_ERROR',
-      },
-      status: 0,
-    };
+  );
+
+  if (response.error) {
+    console.error('❌ Fetch failed:', response.error);
+  } else {
+    // Backend returns GalleryListResponse object with photos array AND pagination metadata
+    console.log(
+      '✅ Public photos fetched:',
+      response.data?.photos?.length || 0,
+      'Page:',
+      response.data?.currentPage,
+      'Total pages:',
+      response.data?.totalPages
+    );
   }
+
+  return response;
 }
 
 /**
@@ -207,36 +166,21 @@ export async function getPhotoById(
 ): Promise<ApiResponse<GalleryPhotoDetailResponse>> {
   console.log('🚀 Fetching photo:', photoId);
 
-  try {
-    const response = await fetch(
-      `${API_BASE_URL}/api/gallery/photo/${photoId}`,
-      {
-        method: 'GET',
-        headers: createFormDataHeaders(),
-        credentials: 'include',
-      }
-    );
-
-    const data = await response.json();
-
-    if (response.ok) {
-      console.log('✅ Photo fetched:', data);
-      return { data, status: response.status };
-    } else {
-      console.error('❌ Fetch failed:', data);
-      return { error: data as ApiError, status: response.status };
+  const response = await apiRequest<GalleryPhotoDetailResponse>(
+    `/api/gallery/photo/${photoId}`,
+    {
+      method: 'GET',
+      headers: createFormDataHeaders(),
     }
-  } catch (error) {
-    console.error('❌ Fetch error:', error);
-    return {
-      error: {
-        message:
-          error instanceof Error ? error.message : 'Failed to fetch photo',
-        errorCode: 'FETCH_ERROR',
-      },
-      status: 0,
-    };
+  );
+
+  if (response.error) {
+    console.error('❌ Fetch failed:', response.error);
+  } else {
+    console.log('✅ Photo fetched:', response.data);
   }
+
+  return response;
 }
 
 /**
@@ -252,37 +196,22 @@ export async function updatePhoto(
 ): Promise<ApiResponse<GalleryPhotoResponse>> {
   console.log('🚀 Updating photo:', { photoId, updates });
 
-  try {
-    const response = await fetch(
-      `${API_BASE_URL}/api/gallery/photo/${photoId}`,
-      {
-        method: 'PUT',
-        headers: createAuthHeaders(),
-        body: JSON.stringify(updates),
-        credentials: 'include',
-      }
-    );
-
-    const data = await response.json();
-
-    if (response.ok) {
-      console.log('✅ Photo updated:', data);
-      return { data, status: response.status };
-    } else {
-      console.error('❌ Update failed:', data);
-      return { error: data as ApiError, status: response.status };
+  const response = await apiRequest<GalleryPhotoResponse>(
+    `/api/gallery/photo/${photoId}`,
+    {
+      method: 'PUT',
+      headers: createAuthHeaders(),
+      body: JSON.stringify(updates),
     }
-  } catch (error) {
-    console.error('❌ Update error:', error);
-    return {
-      error: {
-        message:
-          error instanceof Error ? error.message : 'Failed to update photo',
-        errorCode: 'UPDATE_ERROR',
-      },
-      status: 0,
-    };
+  );
+
+  if (response.error) {
+    console.error('❌ Update failed:', response.error);
+  } else {
+    console.log('✅ Photo updated:', response.data);
   }
+
+  return response;
 }
 
 /**
@@ -298,37 +227,24 @@ export async function deletePhoto(
 ): Promise<ApiResponse<GalleryPhotoResponse>> {
   console.log('🚀 Deleting photo:', photoId);
 
-  try {
-    const response = await fetch(
-      `${API_BASE_URL}/api/gallery/photo/${photoId}`,
-      {
-        method: 'DELETE',
-        headers: createFormDataHeaders(),
-        credentials: 'include',
-      }
-    );
-
-    if (response.ok) {
-      // Backend returns 204 No Content - no JSON body to parse
-      console.log('✅ Photo deleted successfully');
-      return { data: {} as GalleryPhotoResponse, status: response.status };
-    } else {
-      // Error responses should have JSON body
-      const data = await response.json();
-      console.error('❌ Delete failed:', data);
-      return { error: data as ApiError, status: response.status };
+  const response = await apiRequest<GalleryPhotoResponse>(
+    `/api/gallery/photo/${photoId}`,
+    {
+      method: 'DELETE',
+      headers: createFormDataHeaders(),
     }
-  } catch (error) {
-    console.error('❌ Delete error:', error);
-    return {
-      error: {
-        message:
-          error instanceof Error ? error.message : 'Failed to delete photo',
-        errorCode: 'DELETE_ERROR',
-      },
-      status: 0,
-    };
+  );
+
+  if (response.error) {
+    console.error('❌ Delete failed:', response.error);
+    return response;
   }
+
+  // Backend returns 204 No Content - apiRequest resolves data as undefined,
+  // but callers check truthiness of `data` to detect success, so substitute
+  // a truthy placeholder here (same contract as before this migration).
+  console.log('✅ Photo deleted successfully');
+  return { data: {} as GalleryPhotoResponse, status: response.status };
 }
 
 /**
