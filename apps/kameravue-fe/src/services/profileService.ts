@@ -9,8 +9,13 @@
  * - Type safety
  */
 
-import { ProfilePictureResponse, ApiResponse, ApiError } from '../types/api';
-import { getToken, createFormDataHeaders } from '../lib/apiClient';
+import { ProfilePictureResponse, ApiResponse } from '../types/api';
+import {
+  getToken,
+  createAuthHeaders,
+  createFormDataHeaders,
+} from '../lib/apiClient';
+import { apiRequest } from './api';
 
 // === CONFIGURATION ===
 
@@ -46,51 +51,26 @@ export async function uploadProfilePicture(
     };
   }
 
-  try {
-    // Create FormData untuk multipart/form-data request
-    const formData = new FormData();
-    formData.append('file', file);
+  // Create FormData untuk multipart/form-data request
+  const formData = new FormData();
+  formData.append('file', file);
 
-    const response = await fetch(`${API_BASE_URL}/api/profile/upload-picture`, {
+  const response = await apiRequest<ProfilePictureResponse>(
+    '/api/profile/upload-picture',
+    {
       method: 'POST',
       headers: createFormDataHeaders(), // Browser akan set Content-Type otomatis dengan boundary
       body: formData,
-      credentials: 'include',
-    });
-
-    const responseText = await response.text();
-    let data: ProfilePictureResponse | ApiError;
-
-    try {
-      data = JSON.parse(responseText);
-    } catch {
-      throw new Error('Invalid response format');
     }
+  );
 
-    if (response.ok) {
-      console.log('✅ Profile picture uploaded successfully:', data);
-      return {
-        data: data as ProfilePictureResponse,
-        status: response.status,
-      };
-    } else {
-      console.error('❌ Upload failed:', data);
-      return {
-        error: data as ApiError,
-        status: response.status,
-      };
-    }
-  } catch (error) {
-    console.error('❌ Upload request failed:', error);
-    return {
-      error: {
-        message:
-          error instanceof Error ? error.message : 'Network error occurred',
-        errorCode: 'NETWORK_ERROR',
-      },
-      status: 0,
-    };
+  if (response.error) {
+    console.error('❌ Upload failed:', response.error);
+  } else {
+    console.log('✅ Profile picture uploaded successfully:', response.data);
   }
+
+  return response;
 }
 
 /**
@@ -115,49 +95,21 @@ export async function deleteProfilePicture(): Promise<
     };
   }
 
-  try {
-    const response = await fetch(`${API_BASE_URL}/api/profile/picture`, {
+  const response = await apiRequest<ProfilePictureResponse>(
+    '/api/profile/picture',
+    {
       method: 'DELETE',
-      headers: {
-        ...createFormDataHeaders(),
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
-    });
-
-    const responseText = await response.text();
-    let data: ProfilePictureResponse | ApiError;
-
-    try {
-      data = JSON.parse(responseText);
-    } catch {
-      throw new Error('Invalid response format');
+      headers: createAuthHeaders(),
     }
+  );
 
-    if (response.ok) {
-      console.log('✅ Profile picture deleted successfully:', data);
-      return {
-        data: data as ProfilePictureResponse,
-        status: response.status,
-      };
-    } else {
-      console.error('❌ Delete failed:', data);
-      return {
-        error: data as ApiError,
-        status: response.status,
-      };
-    }
-  } catch (error) {
-    console.error('❌ Delete request failed:', error);
-    return {
-      error: {
-        message:
-          error instanceof Error ? error.message : 'Network error occurred',
-        errorCode: 'NETWORK_ERROR',
-      },
-      status: 0,
-    };
+  if (response.error) {
+    console.error('❌ Delete failed:', response.error);
+  } else {
+    console.log('✅ Profile picture deleted successfully:', response.data);
   }
+
+  return response;
 }
 
 /**
