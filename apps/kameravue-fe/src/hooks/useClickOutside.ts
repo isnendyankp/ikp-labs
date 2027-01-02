@@ -5,7 +5,9 @@
  * Useful for closing dropdowns, modals, and other dismissible UI elements.
  *
  * @param ref - React ref to the component element
- * @param callback - Function to call when click is detected outside
+ * @param callback - Function to call when click is detected outside. Receives
+ * the triggering `MouseEvent` so callers can inspect `event.target` (e.g. to
+ * ignore clicks on an external trigger button).
  *
  * @example
  * ```tsx
@@ -23,8 +25,8 @@
 import { useEffect, RefObject } from 'react';
 
 export function useClickOutside(
-  ref: RefObject<HTMLElement>,
-  callback: () => void
+  ref: RefObject<HTMLElement | null>,
+  callback: (event: MouseEvent) => void
 ): void {
   useEffect(() => {
     /**
@@ -34,7 +36,7 @@ export function useClickOutside(
     const handleClick = (event: MouseEvent) => {
       // If ref exists and click target is NOT inside the ref, call callback
       if (ref.current && !ref.current.contains(event.target as Node)) {
-        callback();
+        callback(event);
       }
     };
 
