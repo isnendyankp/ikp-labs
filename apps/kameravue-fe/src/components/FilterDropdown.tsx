@@ -14,7 +14,7 @@
 
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useControlledDisclosure } from '../hooks/useControlledDisclosure';
 
 export type FilterOption = 'all' | 'my-photos' | 'liked' | 'favorited';
 
@@ -65,83 +65,25 @@ export default function FilterDropdown({
   onOpenChange,
   triggerRef,
 }: FilterDropdownProps) {
-  // Use controlled state if provided, otherwise use internal state
-  const [internalIsOpen, setInternalIsOpen] = useState(false);
-  const isOpen =
-    controlledIsOpen !== undefined ? controlledIsOpen : internalIsOpen;
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const {
+    isOpen,
+    toggle: toggleDropdown,
+    close: closeDropdown,
+    ref: dropdownRef,
+  } = useControlledDisclosure({
+    isOpen: controlledIsOpen,
+    onOpenChange,
+    triggerRef,
+  });
 
   // Get current filter config
   const currentFilterConfig =
     FILTER_OPTIONS.find((opt) => opt.value === currentFilter) ||
     FILTER_OPTIONS[0];
 
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      // Ignore clicks on the trigger button (let button handle toggle)
-      if (triggerRef?.current?.contains(event.target as Node)) {
-        return;
-      }
-
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        if (controlledIsOpen !== undefined) {
-          onOpenChange?.(false);
-        } else {
-          setInternalIsOpen(false);
-        }
-      }
-    };
-
-    if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [isOpen, controlledIsOpen, onOpenChange, triggerRef]);
-
-  // Close dropdown on Escape key
-  useEffect(() => {
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        if (controlledIsOpen !== undefined) {
-          onOpenChange?.(false);
-        } else {
-          setInternalIsOpen(false);
-        }
-      }
-    };
-
-    if (isOpen) {
-      document.addEventListener('keydown', handleEscape);
-    }
-
-    return () => {
-      document.removeEventListener('keydown', handleEscape);
-    };
-  }, [isOpen, controlledIsOpen, onOpenChange]);
-
   const handleFilterSelect = (filter: FilterOption) => {
     onFilterChange(filter);
-    if (controlledIsOpen !== undefined) {
-      onOpenChange?.(false);
-    } else {
-      setInternalIsOpen(false);
-    }
-  };
-
-  const toggleDropdown = () => {
-    const newState = !isOpen;
-    if (controlledIsOpen !== undefined) {
-      onOpenChange?.(newState);
-    } else {
-      setInternalIsOpen(newState);
-    }
+    closeDropdown();
   };
 
   return (
