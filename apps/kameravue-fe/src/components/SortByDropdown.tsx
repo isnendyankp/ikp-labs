@@ -38,7 +38,7 @@
 
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useControlledDisclosure } from '../hooks/useControlledDisclosure';
 
 /**
  * Available sort options for gallery photos.
@@ -152,61 +152,24 @@ export default function SortByDropdown({
   onOpenChange,
   triggerRef,
 }: SortByDropdownProps) {
-  // Use controlled state if provided, otherwise use internal state
-  const [internalIsOpen, setInternalIsOpen] = useState(false);
-  const isOpen =
-    controlledIsOpen !== undefined ? controlledIsOpen : internalIsOpen;
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const {
+    isOpen,
+    toggle: toggleDropdown,
+    close: closeDropdown,
+    ref: dropdownRef,
+  } = useControlledDisclosure({
+    isOpen: controlledIsOpen,
+    onOpenChange,
+    triggerRef,
+  });
 
   // Get current sort option details
   const currentOption =
     SORT_OPTIONS.find((opt) => opt.value === currentSort) || SORT_OPTIONS[0];
 
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      // Ignore clicks on the trigger button (let button handle toggle)
-      if (triggerRef?.current?.contains(event.target as Node)) {
-        return;
-      }
-
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        if (controlledIsOpen !== undefined) {
-          onOpenChange?.(false);
-        } else {
-          setInternalIsOpen(false);
-        }
-      }
-    }
-
-    if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [isOpen, controlledIsOpen, onOpenChange, triggerRef]);
-
   const handleSortSelect = (sort: SortByOption) => {
     onSortChange(sort);
-    if (controlledIsOpen !== undefined) {
-      onOpenChange?.(false);
-    } else {
-      setInternalIsOpen(false);
-    }
-  };
-
-  const toggleDropdown = () => {
-    const newState = !isOpen;
-    if (controlledIsOpen !== undefined) {
-      onOpenChange?.(newState);
-    } else {
-      setInternalIsOpen(newState);
-    }
+    closeDropdown();
   };
 
   return (

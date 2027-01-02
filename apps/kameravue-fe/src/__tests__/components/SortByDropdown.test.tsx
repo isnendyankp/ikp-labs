@@ -127,6 +127,20 @@ describe('SortByDropdown', () => {
       await user.click(screen.getByTestId('outside'));
       expect(button).toHaveAttribute('aria-expanded', 'false');
     });
+
+    it('should close dropdown when Escape key is pressed', async () => {
+      const user = userEvent.setup();
+      render(
+        <SortByDropdown currentSort="newest" onSortChange={mockOnSortChange} />
+      );
+
+      const button = screen.getByRole('button');
+      await user.click(button);
+      expect(button).toHaveAttribute('aria-expanded', 'true');
+
+      await user.keyboard('{Escape}');
+      expect(button).toHaveAttribute('aria-expanded', 'false');
+    });
   });
 
   // ============================================
