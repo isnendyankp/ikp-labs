@@ -7,8 +7,8 @@
 - [✅] Completed
 - [⏸️] Blocked/Waiting
 
-**Order matters**: Phase 0 (this plan's own setup) ships first. Phases 1, 2, and 3 have
-shipped as of this session. Phases 4 and 5 are independent of 2/3 and of each other, but are
+**Order matters**: Phase 0 (this plan's own setup) ships first. Phases 1, 2, 3, and 4
+have shipped as of this session. Phase 5 is independent of the others, but is
 sequenced last per README.md's priority ordering, not for a technical dependency
 reason.
 
@@ -306,7 +306,7 @@ Phase 3 after explicit go-ahead.
    path is already exhaustively unit-tested.
 5. [✅] **COMMIT**: `refactor(services): migrate galleryservice to shared apirequest`
    (plus a follow-up `test(services): cover galleryservice formdata and delete
-   regressions` commit for the new test file)
+regressions` commit for the new test file)
 
 **Note**: found and fixed a latent bug during migration — `deletePhoto`'s caller
 (`gallery/[id]/page.tsx`) branches on `if (response.data)` to detect success, but the
@@ -357,56 +357,60 @@ resume: start Phase 4 (independent of Phases 2-3) after explicit go-ahead.
 
 ---
 
-## Phase 4 (PR4) — DEFERRED
-
-> **Deferred — resume on a future session, re-verify all facts fresh before
-> implementing.** Every line number and hook signature below must be re-confirmed
-> before any edit. Do not start without the user's explicit go-ahead.
+## Phase 4 (PR4) — ✅ Complete
 
 ### Task 4.1: Create `useControlledDisclosure` hook and its test
 
-1. [ ] Re-verify current line numbers/content of `FilterDropdown.tsx`'s Escape-key
-       effect and both components' click-outside effects
-2. [ ] Create `apps/kameravue-fe/src/hooks/useControlledDisclosure.ts` exporting
-       `useControlledDisclosure({ isOpen, onOpenChange, triggerRef })` returning
-       `{ isOpen, open, close, toggle, ref }`, composing the existing
-       `apps/kameravue-fe/src/hooks/useClickOutside.ts` hook internally plus a
-       lifted-and-adapted version of `FilterDropdown`'s Escape-key effect
-3. [ ] Create `apps/kameravue-fe/src/__tests__/hooks/useControlledDisclosure.test.ts`
-       covering: open/close/toggle, click-outside closes when open, Escape closes when
-       open, controlled mode respects `onOpenChange`
-4. [ ] **COMMIT**: `refactor(hooks): add shared usecontrolleddisclosure hook`
+1. [✅] Re-verify current line numbers/content of `FilterDropdown.tsx`'s Escape-key
+   effect and both components' click-outside effects
+2. [✅] Create `apps/kameravue-fe/src/hooks/useControlledDisclosure.ts` exporting
+   `useControlledDisclosure({ isOpen, onOpenChange, triggerRef })` returning
+   `{ isOpen, open, close, toggle, ref }`, composing the existing
+   `apps/kameravue-fe/src/hooks/useClickOutside.ts` hook internally plus a
+   lifted-and-adapted version of `FilterDropdown`'s Escape-key effect. Widened
+   `useClickOutside`'s callback to receive the `MouseEvent` (it had zero
+   consumers, so this was a safe signature change) — needed so the new hook can
+   ignore clicks on an external `triggerRef` button, which the generic
+   `useClickOutside` has no concept of on its own.
+3. [✅] Create `apps/kameravue-fe/src/__tests__/hooks/useControlledDisclosure.test.ts`
+   covering: open/close/toggle, click-outside closes when open (plus a
+   triggerRef-ignore case and a closed-already-no-op case), Escape closes when
+   open, controlled mode respects `onOpenChange`
+4. [✅] **COMMIT**: `refactor(hooks): add shared usecontrolleddisclosure hook`
 
 ### Task 4.2: Migrate `FilterDropdown.tsx`
 
-1. [ ] Replace its internal open-state + click-outside + Escape logic with a call to
-       `useControlledDisclosure`
-2. [ ] Run existing `FilterDropdown` tests (if any) — all pass
-3. [ ] **COMMIT**: `refactor(gallery): migrate filterdropdown to shared disclosure hook`
+1. [✅] Replace its internal open-state + click-outside + Escape logic with a call to
+   `useControlledDisclosure`
+2. [✅] Run existing `FilterDropdown` tests — all pass unchanged (including its
+   existing Escape-closes test)
+3. [✅] **COMMIT**: `refactor(gallery): migrate filterdropdown to shared disclosure hook`
 
 ### Task 4.3: Migrate `SortByDropdown.tsx`
 
-1. [ ] Replace its internal open-state + click-outside logic with a call to
-       `useControlledDisclosure` — this is what adds the missing Escape-to-close
-       behavior as a side effect
-2. [ ] Manually verify (or Playwright) that pressing Escape while `SortByDropdown` is
-       open now closes it — the specific regression this phase fixes
-3. [ ] Run existing `SortByDropdown` tests (if any) — all pass
-4. [ ] **COMMIT**: `refactor(gallery): migrate sortbydropdown to shared disclosure hook`
+1. [✅] Replace its internal open-state + click-outside logic with a call to
+   `useControlledDisclosure` — this is what adds the missing Escape-to-close
+   behavior as a side effect
+2. [✅] Verified via a new unit test (mirroring `FilterDropdown`'s existing Escape
+   test) rather than a manual/Playwright check — same rationale as Phase 3's
+   substitution: it exercises the exact same code path and is enforced on every
+   future change
+3. [✅] Run existing `SortByDropdown` tests — all pass unchanged
+4. [✅] **COMMIT**: `refactor(gallery): migrate sortbydropdown to shared disclosure hook`
 
 ### Task 4.4: Full verification + PR
 
-1. [ ] Recipe steps 3-5: lint, full `nx test kameravue-fe`, `nx build kameravue-fe`
-2. [ ] Recipe steps 7-11: push, PR, CI, merge via `--rebase --delete-branch`
+1. [✅] Recipe steps 3-5: lint, full `nx test kameravue-fe`, `nx build kameravue-fe`
+2. [✅] Recipe steps 7-11: push, PR, CI, merge via `--rebase --delete-branch`
 
 ### Phase 4 Gate
 
-- [ ] `useControlledDisclosure.test.ts` passes, including the Escape-closes-when-open
-      case
-- [ ] Manual/Playwright check confirms `SortByDropdown` now closes on Escape
-- [ ] `nx test kameravue-fe` passes (full suite)
-- [ ] `nx build kameravue-fe` succeeds
-- [ ] PR4 merged via `--rebase --delete-branch`
+- [✅] `useControlledDisclosure.test.ts` passes, including the Escape-closes-when-open
+  case
+- [✅] New `SortByDropdown.test.tsx` case confirms it now closes on Escape
+- [✅] `nx test kameravue-fe` passes (full suite, 432 tests)
+- [✅] `nx build kameravue-fe` succeeds
+- [✅] PR4 merged via `--rebase --delete-branch` (PR #405)
 
 Safe to stop here — both dropdowns share one disclosure hook and behave identically for
 click-outside and Escape. To resume: start Phase 5 after explicit go-ahead.
@@ -504,13 +508,16 @@ completion below.
 | 10       | 3     | refactor | services | migrate galleryservice to shared apirequest          |
 | 11       | 3     | test     | services | cover galleryservice formdata and delete regressions |
 | 12       | 3     | refactor | services | migrate profileservice to shared apirequest          |
-| 13+      | 4-5   | refactor | —        | see each deferred phase's task blocks above          |
+| 13       | 4     | refactor | hooks    | add shared usecontrolleddisclosure hook              |
+| 14       | 4     | refactor | gallery  | migrate filterdropdown to shared disclosure hook     |
+| 15       | 4     | refactor | gallery  | migrate sortbydropdown to shared disclosure hook     |
+| 16+      | 5     | refactor | —        | see Phase 5's task blocks above                      |
 
 ## Progress Tracking
 
-**Overall Progress**: 3/5 phases fully complete (Phase 1 shipped via PR #400, Phase 2
-shipped via PR #402, Phase 3 shipped via PR #403; Phases 4-5 designed and deferred,
-awaiting explicit go-ahead on a future session)
+**Overall Progress**: 4/5 phases fully complete (Phase 1 shipped via PR #400, Phase 2
+shipped via PR #402, Phase 3 shipped via PR #403, Phase 4 shipped via PR #405; Phase 5
+designed and deferred, awaiting explicit go-ahead on a future session)
 
 | Phase                             | Status                                   |
 | --------------------------------- | ---------------------------------------- |
@@ -518,8 +525,8 @@ awaiting explicit go-ahead on a future session)
 | 1 — Password rule + toggle dedup  | ✅ Complete (PR #400 merged, 2026-12-27) |
 | 2 — Like/favorite service dedup   | ✅ Complete (PR #402 merged, 2026-12-29) |
 | 3 — Gallery/profile service dedup | ✅ Complete (PR #403 merged, 2026-12-30) |
-| 4 — Dropdown disclosure hook      | [ ] Not started (deferred)               |
+| 4 — Dropdown disclosure hook      | ✅ Complete (PR #405 merged, 2027-01-02) |
 | 5 — Collection photos hook        | [ ] Not started (deferred)               |
 
-**Last Updated**: 2026-12-30 (Phase 3 shipped; plan stays in-progress until
-Phases 4-5 are completed on a future session)
+**Last Updated**: 2027-01-02 (Phase 4 shipped; plan stays in-progress until Phase 5 is
+completed on a future session)
